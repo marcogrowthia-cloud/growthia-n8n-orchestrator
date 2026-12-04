@@ -1,0 +1,22 @@
+# Variables de entorno de n8n para el modo Node (equivalentes a docker-compose.yml). Se carga desde start-n8n.ps1.
+$root = $PSScriptRoot
+$env:N8N_ENCRYPTION_KEY = (Get-Content "$root\secrets\encryption.key" -Raw).Trim()
+$env:N8N_USER_FOLDER = "$root\data"          # n8n guarda en data\.n8n
+$env:N8N_HOST = "localhost"
+$env:N8N_PORT = "5678"
+$env:N8N_LISTEN_ADDRESS = "127.0.0.1"         # solo este PC; nunca expuesto a la red
+$env:N8N_PROTOCOL = "http"
+$env:N8N_SECURE_COOKIE = "false"
+$env:N8N_DIAGNOSTICS_ENABLED = "false"
+$env:N8N_VERSION_NOTIFICATIONS_ENABLED = "false"
+$env:N8N_PERSONALIZATION_ENABLED = "false"
+$env:N8N_TEMPLATES_ENABLED = "false"
+$env:N8N_PUBLIC_API_SWAGGERUI_DISABLED = "true"
+$env:N8N_BLOCK_ENV_ACCESS_IN_NODE = "true"
+$env:NODE_FUNCTION_ALLOW_BUILTIN = "crypto"
+$env:EXECUTIONS_DATA_SAVE_ON_SUCCESS = "all"
+$env:EXECUTIONS_DATA_SAVE_ON_ERROR = "all"
+$env:EXECUTIONS_DATA_PRUNE = "true"
+$env:EXECUTIONS_DATA_MAX_AGE = "336"
+$env:GENERIC_TIMEZONE = "America/Santiago"
+$env:TZ = "America/Santiago"
