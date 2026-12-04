@@ -4,6 +4,8 @@ JS = open(sys.argv[1]).read().split("//@@")
 S = {s.split("\n",1)[0].strip(): s.split("\n",1)[1] for s in JS if s.strip()}
 F01, F02 = "1rbPW7IjfPwGFXvq6ggWWOB5STmBS-Cqx", "1kbNruKGtUoankAqFyVetmVc_-iuDtgHt"
 SHEET_RES, SHEET_AUD = "1PlMgkIVsYqgnbsk6QITmdTFUL1YyWn3tdTbcdcMI3UE", "1tySxed4L47ZjUUojXxtSsH-hVetiWzD30w3f2KZgji8"
+# gid real de la pestaña (la primera pestaña NO tiene gid 0 en estas hojas; verificado con exportación HTML)
+GID = {SHEET_RES: "1086187967", SHEET_AUD: "2063690773"}
 G = {"googleApi": {"id": "__CRED_GOOGLE_ID__", "name": "GROWTHIA Google cuenta de servicio"}}
 N = {"n8nApi": {"id": "__CRED_N8N_ID__", "name": "GROWTHIA n8n API solo lectura (integridad)"}}
 def nid(): return str(uuid.uuid4())
@@ -91,7 +93,7 @@ save("GROWTHIA-MC11-GATE-002.json", "GROWTHIA-MC11-GATE-002", [
 # ---- ORCHESTRATOR ----
 def gd(name, params, pos, **kw): return node(name, "n8n-nodes-base.googleDrive", 3, {"authentication": "serviceAccount", **params}, pos, credentials=G, **kw)
 def gs(name, sheet, pos): return node(name, "n8n-nodes-base.googleSheets", 4.7, {"authentication": "serviceAccount", "resource": "sheet", "operation": "append",
-    "documentId": rl(sheet), "sheetName": rl("0"), "columns": {"mappingMode": "autoMapInputData", "value": {}, "schema": []}, "options": {"handlingExtraData": "ignoreIt"}}, pos, credentials=G)
+    "documentId": rl(sheet), "sheetName": rl(GID[sheet]), "columns": {"mappingMode": "autoMapInputData", "value": {}, "schema": []}, "options": {"handlingExtraData": "ignoreIt"}}, pos, credentials=G, retryOnFail=True, maxTries=3, waitBetweenTries=3000)
 def n8nget(name, wid, pos): return node(name, "n8n-nodes-base.n8n", 1, {"resource": "workflow", "operation": "get", "workflowId": rl(wid), "requestOptions": {}}, pos, credentials=N)
 AUD = lambda ev, rid, aid, det: "return " + "$input.all().map((i) => ({ json: { fecha: new Date().toISOString(), evento: " + ev + ", id_solicitud: " + rid + ", archivo_id: " + aid + ", detalle: " + det + ", execution_id: String($execution.id) } }));"
 save("GROWTHIA-ORCHESTRATOR-001.json", "GROWTHIA-ORCHESTRATOR-001", [
