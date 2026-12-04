@@ -27,7 +27,10 @@ $installed = $null
 if (Test-Path runtime\node_modules\n8n\package.json) { $installed = (Get-Content runtime\node_modules\n8n\package.json -Raw | ConvertFrom-Json).version }
 if ($installed -ne $ver) {
   Write-Host "Instalando n8n $ver (varios minutos)..."
-  if (-not (Test-Path runtime\package.json)) { '{"name":"growthia-n8n-runtime","private":true}' | Set-Content runtime\package.json }
+  # typescript 7.0.2 (publicado 2026-12-04) fue bloqueado por Avast como malicioso: se fuerza una versión estable conocida.
+  # No usar --legacy-peer-deps: omite peers que n8n necesita (date-fns, ts-toolbelt) y rompe workflows.
+  $pkg = '{"name":"growthia-n8n-runtime","private":true,"dependencies":{"n8n":"' + $ver + '"},"overrides":{"typescript":"5.9.3"}}'
+  Set-Content -Path runtime\package.json -Value $pkg
   npm install --prefix runtime "n8n@$ver" --omit=dev --no-audit --no-fund
   if ($LASTEXITCODE -ne 0) { throw "npm install falló" }
 }

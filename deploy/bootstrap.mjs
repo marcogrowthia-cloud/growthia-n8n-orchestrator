@@ -45,8 +45,15 @@ async function api(method, path, body) {
 }
 
 async function waitHealthy() {
-  for (let i = 0; i < 90; i++) { try { const r = await fetch(URL_ + '/healthz'); if (r.ok) return; } catch {} await new Promise((r) => setTimeout(r, 2000)); }
-  throw new Error('n8n no respondió en /healthz');
+  // En 2.49.9 /healthz responde antes de que exista la API /rest: se espera también a /rest/settings (JSON).
+  for (let i = 0; i < 90; i++) {
+    try {
+      const r = await fetch(URL_ + '/healthz');
+      if (r.ok) { const r2 = await fetch(URL_ + '/rest/settings'); if (r2.ok && (r2.headers.get('content-type') || '').includes('json')) return; }
+    } catch {}
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  throw new Error('n8n no respondió en /healthz y /rest/settings');
 }
 
 async function ownerLogin() {

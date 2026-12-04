@@ -19,3 +19,6 @@
 Tablas de datos: `orq_solicitudes`, `orq_autorizaciones`, `orq_integridad`, `orq_log` (Fase 2); `poc_log`, `mc11_autorizaciones` (Fase 1).
 
 Nodos usados (verificados contra n8n-io/n8n y `validate_node_config`): Schedule Trigger 1.2, Execute Workflow Trigger 1.3, Execute Workflow 1.2, Data Table 1.1, Switch 3.2, If, Code, n8n (API), Google Drive 3, Google Sheets 4.7, Extract From File, Webhook, Respond to Webhook.
+
+## Nota de cadena de suministro (2026-12-04)
+`typescript 7.0.2` (modificado en npm el 2026-12-04 18:25 UTC) fue bloqueado por Avast WebShield como amenaza. Es dependencia peer opcional de n8n; el instalador Node fija `typescript 5.9.3` con `overrides`. No usar `--legacy-peer-deps`. Escaneo Avast del runtime resultante: 276.924 archivos, 0 infectados. Cuando npm o Avast aclaren, reevaluar.
