@@ -1,0 +1,99 @@
+[
+ {
+  "prueba": "10b Recuperación posterior (>2 min): reejecuta con nuevo ticket",
+  "esperado": "EJECUTADA",
+  "obtenido": "EJECUTADA",
+  "ok": true,
+  "ms": 25306,
+  "solicitud": {
+   "protocolo": "GROWTHIA-ORQ/1",
+   "id_solicitud": "GRW-20261204-143821INT",
+   "proyecto": "DEMO-PRUEBAS",
+   "fecha_creacion": "2026-12-04T14:37:21Z",
+   "objetivo": "Resumen de ventas ficticias para validar el orquestador",
+   "workflow": "resumen_ventas",
+   "parametros": {
+    "moneda": "CLP",
+    "iva_pct": 19,
+    "items": [
+     {
+      "sku": "A-001",
+      "cantidad": 3,
+      "precio_unitario": 1500
+     },
+     {
+      "sku": "B-002",
+      "cantidad": 1,
+      "precio_unitario": 9990
+     }
+    ],
+    "demora_prueba_ms": 25000
+   },
+   "alcance": "datos_ficticios",
+   "criterios_aceptacion": [
+    "Total calculado con IVA 19%",
+    "Resultado registrado"
+   ],
+   "autorizacion": {
+    "auth_id": "AUT-DEMO-PRUEBAS-01"
+   },
+   "costos": {
+    "monto_estimado": 0,
+    "moneda": "CLP"
+   },
+   "expira": "2026-12-05T02:38:21Z",
+   "estado": "PENDIENTE"
+  },
+  "respuesta": {
+   "id_solicitud": "GRW-20261204-143821INT",
+   "estado": "EJECUTADA",
+   "decision": "RECUPERAR",
+   "workflow": "resumen_ventas",
+   "proyecto": "DEMO-PRUEBAS",
+   "resultado": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "sku": "B-002",
+      "cantidad": 1,
+      "precio_unitario": 9990,
+      "importe": 9990
+     },
+     {
+      "sku": "A-001",
+      "cantidad": 3,
+      "precio_unitario": 1500,
+      "importe": 4500
+     }
+    ],
+    "unidades_totales": 4,
+    "neto": 14490,
+    "iva_pct": 19,
+    "iva": 2753,
+    "total": 17243,
+    "sku_mayor_importe": "B-002",
+    "huella": "fa6e7135",
+    "motor": "n8n Code node (sin IA)"
+   },
+   "errores": [],
+   "evidencias": {
+    "hash_solicitud": "14a685992c7474d3a06aa9e8e49de4548f7514bae123df66a46f5f834212f8b8",
+    "verificaciones": {
+     "formato": true,
+     "duplicado": true,
+     "autorizacion": true,
+     "gasto": true
+    },
+    "intento": 2,
+    "gate_execution_id": "49",
+    "canal": "prueba_local",
+    "archivo_id": null
+   },
+   "fecha_ejecucion": "2026-12-04T14:40:52.017Z",
+   "costos": {
+    "ia": 0,
+    "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
+   }
+  }
+ }
+]

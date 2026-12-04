@@ -1,0 +1,124 @@
+{
+ "name": "GROWTHIA-ORQ-PRUEBAS-LOCAL",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "growthia-orq-pruebas",
+    "authentication": "headerAuth",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "8fbb7d30-f968-4d3b-b17f-58d616d6274f",
+   "name": "Recibir prueba",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    300
+   ],
+   "webhookId": "16e32be3-de37-480f-939a-97ee2dae088c",
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "__CRED_HARNESS_ID__",
+     "name": "GROWTHIA webhook pruebas orquestador"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { solicitud: b.solicitud ?? null, error_parseo: null, meta: { canal: 'prueba_local', archivo_id: null } } }];"
+   },
+   "id": "d866cf95-a372-4848-bb7a-79e4bd7b5a4f",
+   "name": "Armar entrada",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__W_GATE__"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "b4cba44a-0691-4736-9319-cce027df82ac",
+   "name": "Ejecutar gate MC11",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    440,
+    300
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ $json }}",
+    "options": {
+     "responseCode": 200
+    }
+   },
+   "id": "75ecc779-c07c-4d28-b448-2b624a488f1e",
+   "name": "Responder",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    660,
+    300
+   ]
+  }
+ ],
+ "connections": {
+  "Recibir prueba": {
+   "main": [
+    [
+     {
+      "node": "Armar entrada",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Armar entrada": {
+   "main": [
+    [
+     {
+      "node": "Ejecutar gate MC11",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ejecutar gate MC11": {
+   "main": [
+    [
+     {
+      "node": "Responder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "all",
+  "saveDataErrorExecution": "all",
+  "saveManualExecutions": true,
+  "callerPolicy": "none"
+ }
+}

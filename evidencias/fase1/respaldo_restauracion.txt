@@ -1,0 +1,14 @@
+### Prueba de respaldo y restauración (2026-12-04T14:08:59+00:00)
+Respaldo: backups/20261204-140829 (n8n-data.tgz 806 KB, sha256 verificado) + exportación JSON por workflow
+--- Instancia restaurada (puerto 5679): workflows
+IC0a1N5iGMiVNpLh GROWTHIA-MC11-POC-001 activo= True archivado= False
+LQSzdFh1gcRhfQtr GROWTHIA-MCP-TEMP-001 activo= False archivado= True
+LiktWKnHwtSCRe3A GROWTHIA-POC-001 activo= True archivado= False
+--- Filas en growthia_poc_log restaurada:
+23
+--- Webhook POC-001 en la instancia restaurada (credencial descifrada con la clave guardada aparte):
+{"estado":"OK","request_id":"RESTORE-TEST-01","resultado":{"cliente":"SIN-CLIENTE","moneda":"CLP","lineas":[{"sku":"R-1","cantidad":2,"precio_unitario":1000,"importe":2000}],"unidades_totales":2,"neto":2000,"iva_pct":19,"iva":380,"total":2380,"sku_mayor_importe":"R-1","huella":"39209180","motor":"n8n Code node (sin IA)"},"execution_id":"25"}
+HTTP 200
+--- Duplicado detectado con datos restaurados (request_id de antes del respaldo):
+{"estado":"DUPLICADO","request_id":"MCP-140715","mensaje":"Instrucción ya ejecutada; no se repite","execution_id":"26"}
+HTTP 409

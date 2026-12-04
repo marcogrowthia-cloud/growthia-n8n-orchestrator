@@ -1,0 +1,26 @@
+# growthia-n8n-orchestrator
+
+Infraestructura reproducible de n8n para GrowthIA: Fase 1 (PoC + MC11) y Fase 2 (orquestador ChatGPT → Drive → n8n con MC11). **Este repositorio no contiene secretos.** Las claves viven en `deploy/secrets/` (ignorado por git) y en el gestor de contraseñas de Miguel.
+
+## Estructura
+- `deploy/`: `docker-compose.yml`, `install.sh` / `install.ps1` (instalación y recuperación), `backup.sh` / `backup.ps1`, `bootstrap.mjs` (crea tablas, credenciales, workflows, integridad; idempotente).
+- `workflows/fase1`, `workflows/fase2`: plantillas JSON sin secretos (los ids se resuelven en bootstrap). `gen2.py` + `snippets2.js` las generan.
+- `tests/`: pruebas del gate, interrupción/recuperación, evasión y MCP OAuth.
+- `evidencias/`: resultados reales de las pruebas.
+- `docs/`: protocolo, seguridad, infraestructura, versiones e instrucciones para Marco.
+
+## Instalación nueva
+1. Docker Desktop instalado. Copiar este repo a `C:\Users\migue\growthia-n8n`.
+2. (Opcional, para el orquestador) dejar el JSON de la cuenta de servicio de Google en `deploy/secrets/` con nombre `google-sa*.json`.
+3. `cd deploy` y `.\install.ps1` (Windows) o `./install.sh` (Linux/macOS). Para sembrar la autorización de la prueba de Marco: `node bootstrap.mjs --autorizar-prueba-marco`.
+4. Abrir http://127.0.0.1:5678 . La contraseña del owner queda en `secrets/owner.pw`.
+
+## Recuperación
+1. Restaurar **primero** `secrets/encryption.key` original (sin ella las credenciales no se descifran) y los tokens de webhook del respaldo.
+2. `.\install.ps1 -Restore <respaldo.tgz>` (verifica `.sha256` y exige `data/` vacía).
+3. Bootstrap actualiza a la versión del repo sin borrar historial ni tablas.
+
+Recuperación verificada en entorno aislado: respaldo de la Fase 1 restaurado con 23 filas de bitácora y 7 autorizaciones intactas (`evidencias/fase2/fase1_recuperacion_automatizada.txt`).
+
+## Respaldo
+`./backup.sh` o `.\backup.ps1`: exportación lógica de workflows y credenciales cifradas más copia fría de `data/` con SHA-256. Guardar los respaldos y `secrets/` fuera de GitHub.

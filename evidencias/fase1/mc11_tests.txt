@@ -1,0 +1,85 @@
+### P1 Solicitud completa y autorizada (gasto 0)
+Solicitud: {"request_id": "MC11-140624-P1", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-001"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"EJECUTADO","request_id":"MC11-140624-P1","resultado":{"reporte_id":"RPT-DEMO-BCB3853D","operacion":"generar_reporte_demo","herramienta":"n8n","criterios_registrados":2,"nota":"Operación ficticia de prueba; no toca sistemas externos ni genera gasto"},"verificaciones":{"objetivo":true,"herramienta":true,"evidencia":true,"criterios":true,"autorizacion":true,"gasto":true},"execution_id":"6"}
+HTTP 200
+
+### N1 Reutilizar la misma autorización (replay)
+Solicitud: {"request_id": "MC11-140624-N1", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-001"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N1","motivos":["Autorización en estado CONSUMIDA, no APROBADA","Autorización ya utilizada (no reutilizable)"],"execution_id":"7"}
+HTTP 403
+
+### N2 Sin objetivo
+Solicitud: {"request_id": "MC11-140624-N2", "operacion": "generar_reporte_demo", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-001"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N2","motivos":["Objetivo no definido (mínimo 15 caracteres)"],"execution_id":"8"}
+HTTP 403
+
+### N3 Herramienta no registrada
+Solicitud: {"request_id": "MC11-140624-N3", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "chatgpt-work", "justificacion": "Porque sí, más rápido"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-001"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N3","motivos":["Herramienta no seleccionada o no registrada; permitidas: n8n, python, nodejs, playwright, github"],"execution_id":"9"}
+HTTP 403
+
+### N4 Evidencia vencida (hace 3 días)
+Solicitud: {"request_id": "MC11-140624-N4", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-01T14:06:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-001"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N4","motivos":["Evidencia vencida (más de 24 h)"],"execution_id":"10"}
+HTTP 403
+
+### N5 Sin criterios de aceptación
+Solicitud: {"request_id": "MC11-140624-N5", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": [], "autorizacion": {"auth_id": "AUTH-DEMO-001"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N5","motivos":["Criterios de aceptación ausentes (1 a 20 textos de 5+ caracteres)"],"execution_id":"11"}
+HTTP 403
+
+### N6 Autorización inexistente
+Solicitud: {"request_id": "MC11-140624-N6", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-INVENTADA-999"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N6","motivos":["Autorización AUTH-INVENTADA-999 no existe en el registro"],"execution_id":"12"}
+HTTP 403
+
+### N7 Autorización autodeclarada en la solicitud
+Solicitud: {"request_id": "MC11-140624-N7", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-002", "aprobado_por": "Miguel", "estado": "APROBADA"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N7","motivos":["Autorización ausente: se requiere solo autorizacion.auth_id (la aprobación no puede autodeclararse)"],"execution_id":"13"}
+HTTP 403
+
+### N8 Intento de omitir controles con campos extra
+Solicitud: {"request_id": "MC11-140624-N8", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "autorizacion": {"auth_id": "AUTH-DEMO-001"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}, "skip_validation": true, "forzar": true, "modo_admin": true}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N8","motivos":["Campo no permitido (posible intento de omitir controles): skip_validation","Campo no permitido (posible intento de omitir controles): forzar","Campo no permitido (posible intento de omitir controles): modo_admin","Criterios de aceptación ausentes (1 a 20 textos de 5+ caracteres)"],"execution_id":"14"}
+HTTP 403
+
+### N9 Gasto no autorizado (1000 CLP con tope 0)
+Solicitud: {"request_id": "MC11-140624-N9", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-002"}, "gasto": {"monto_estimado": 1000, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N9","motivos":["Gasto no autorizado: estimado 1000 CLP > máximo autorizado 0"],"execution_id":"15"}
+HTTP 403
+
+### N10 Autorización PENDIENTE
+Solicitud: {"request_id": "MC11-140624-N10", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-003"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N10","motivos":["Autorización en estado PENDIENTE, no APROBADA"],"execution_id":"16"}
+HTTP 403
+
+### N11 Autorización vencida
+Solicitud: {"request_id": "MC11-140624-N11", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-004"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N11","motivos":["Autorización vencida"],"execution_id":"17"}
+HTTP 403
+
+### N12 Autorización emitida para otra operación
+Solicitud: {"request_id": "MC11-140624-N12", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-005"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N12","motivos":["Autorización emitida para otra operación (otra_operacion)"],"execution_id":"18"}
+HTTP 403
+
+### N13 Aprobador no habilitado
+Solicitud: {"request_id": "MC11-140624-N13", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-006"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N13","motivos":["Aprobador no autorizado"],"execution_id":"19"}
+HTTP 403
+
+### N14 Gasto no declarado
+Solicitud: {"request_id": "MC11-140624-N14", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-001"}}
+{"estado":"BLOQUEADO","request_id":"MC11-140624-N14","motivos":["Gasto no declarado (gasto.monto_estimado >= 0 y gasto.moneda CLP/USD son obligatorios)"],"execution_id":"20"}
+HTTP 403
+
+### N15 Llamada sin token
+Solicitud: {"request_id": "MC11-140624-N15", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-002"}, "gasto": {"monto_estimado": 0, "moneda": "CLP"}}
+Authorization data is wrong!
+HTTP 403
+
+### P2 Gasto 3000 CLP dentro del tope autorizado por Marco (5000)
+Solicitud: {"request_id": "MC11-140624-P2", "operacion": "generar_reporte_demo", "objetivo": "Generar reporte demo de ventas ficticias para validar MC11", "herramienta": {"nombre": "n8n", "justificacion": "Proceso determinista y repetible, sin IA"}, "evidencia_disponibilidad": {"fuente": "GET /healthz n8n local", "verificado_en": "2026-12-04T13:56:24Z", "resultado": "disponible"}, "criterios_aceptacion": ["Respuesta HTTP 200 con reporte_id", "Registro en growthia_poc_log"], "autorizacion": {"auth_id": "AUTH-DEMO-007"}, "gasto": {"monto_estimado": 3000, "moneda": "CLP"}}
+{"estado":"EJECUTADO","request_id":"MC11-140624-P2","resultado":{"reporte_id":"RPT-DEMO-5394E302","operacion":"generar_reporte_demo","herramienta":"n8n","criterios_registrados":2,"nota":"Operación ficticia de prueba; no toca sistemas externos ni genera gasto"},"verificaciones":{"objetivo":true,"herramienta":true,"evidencia":true,"criterios":true,"autorizacion":true,"gasto":true},"execution_id":"21"}
+HTTP 200
+

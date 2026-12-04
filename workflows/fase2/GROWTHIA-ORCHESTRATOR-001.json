@@ -1,0 +1,853 @@
+{
+ "name": "GROWTHIA-ORCHESTRATOR-001",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "minutes",
+       "minutesInterval": 2
+      }
+     ]
+    }
+   },
+   "id": "a3faffee-be62-49c5-9011-2b2d5cc6c06f",
+   "name": "Sondeo programado",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "workflow",
+    "operation": "get",
+    "workflowId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__W_GATE__"
+    },
+    "requestOptions": {}
+   },
+   "id": "c1394118-e152-4884-87c3-4007f0a07dd6",
+   "name": "Leer gate",
+   "type": "n8n-nodes-base.n8n",
+   "typeVersion": 1,
+   "position": [
+    200,
+    300
+   ],
+   "credentials": {
+    "n8nApi": {
+     "id": "__CRED_N8N_ID__",
+     "name": "GROWTHIA n8n API solo lectura (integridad)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "workflow",
+    "operation": "get",
+    "workflowId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__W_OP__"
+    },
+    "requestOptions": {}
+   },
+   "id": "642eefc2-bf1d-4fcc-8c59-298ccb0391db",
+   "name": "Leer operación",
+   "type": "n8n-nodes-base.n8n",
+   "typeVersion": 1,
+   "position": [
+    400,
+    300
+   ],
+   "credentials": {
+    "n8nApi": {
+     "id": "__CRED_N8N_ID__",
+     "name": "GROWTHIA n8n API solo lectura (integridad)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_INT__"
+    },
+    "returnAll": true
+   },
+   "id": "c20c5b95-35c0-4ef9-a936-ae661da0d004",
+   "name": "Leer versiones aprobadas",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    600,
+    300
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "jsCode": "// Verifica que el gate y la operación sean exactamente las versiones aprobadas\nconst aprobadas = $('Leer versiones aprobadas').all().map((i) => i.json).filter((r) => r.workflow_id);\nconst actuales = [$('Leer gate').first().json, $('Leer operación').first().json];\nconst fallas = [];\nfor (const w of actuales) {\n  const ap = aprobadas.find((r) => r.workflow_id === w.id);\n  if (!ap) fallas.push(`${w.name}: sin versión aprobada registrada`);\n  else if (ap.version_id !== w.versionId || (w.activeVersionId && ap.version_id !== w.activeVersionId)) fallas.push(`${w.name}: versión ${w.versionId} distinta de la aprobada ${ap.version_id}`);\n}\nreturn [{ json: { integridad_ok: fallas.length === 0, fallas, fecha: new Date().toISOString(), execution_id: $execution.id } }];\n"
+   },
+   "id": "7bb33ce5-9530-4fd8-ab86-007a6d6cd7ef",
+   "name": "Verificar integridad",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    800,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "f352ed41-9311-4ba6-974f-1f304fb0a80f",
+       "leftValue": "={{ $json.integridad_ok }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "4214f812-b8bd-4cf7-ae84-f36b46d2e4c0",
+   "name": "¿Integridad OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1000,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_LOG2__"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "",
+      "evento": "INTEGRIDAD_FALLIDA",
+      "detalle": "={{ $json.fallas.join(' | ') }}",
+      "canal": "orquestador",
+      "execution_id": "={{ $execution.id }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "c351c76d-5e58-43c0-9e7a-06970334e302",
+   "name": "Bitácora alerta",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1200,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return $input.all().map((i) => ({ json: { fecha: new Date().toISOString(), evento: 'INTEGRIDAD_FALLIDA', id_solicitud: '', archivo_id: '', detalle: $('Verificar integridad').first().json.fallas.join(' | '), execution_id: String($execution.id) } }));"
+   },
+   "id": "72acf5f9-fb6f-4f13-a4ba-f04d60968795",
+   "name": "Fila alerta",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1400,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "authentication": "serviceAccount",
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "1tySxed4L47ZjUUojXxtSsH-hVetiWzD30w3f2KZgji8"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "0"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "schema": []
+    },
+    "options": {
+     "handlingExtraData": "ignoreIt"
+    }
+   },
+   "id": "22ac6c7f-7608-4416-ad56-1ba8297f0008",
+   "name": "Auditar alerta",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    1600,
+    520
+   ],
+   "credentials": {
+    "googleApi": {
+     "id": "__CRED_GOOGLE_ID__",
+     "name": "GROWTHIA Google cuenta de servicio"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "authentication": "serviceAccount",
+    "resource": "fileFolder",
+    "operation": "search",
+    "searchMethod": "query",
+    "queryString": "('1rbPW7IjfPwGFXvq6ggWWOB5STmBS-Cqx' in parents or '1kbNruKGtUoankAqFyVetmVc_-iuDtgHt' in parents) and trashed = false and mimeType != 'application/vnd.google-apps.folder'",
+    "returnAll": false,
+    "limit": 10,
+    "filter": {},
+    "options": {
+     "fields": [
+      "*"
+     ]
+    }
+   },
+   "id": "9244dfcf-0726-4b4d-95e8-59f644f60da0",
+   "name": "Buscar solicitudes",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1200,
+    200
+   ],
+   "credentials": {
+    "googleApi": {
+     "id": "__CRED_GOOGLE_ID__",
+     "name": "GROWTHIA Google cuenta de servicio"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "// Normaliza metadatos de Drive (origen, tipo, carpeta) de cada archivo detectado\nconst F02 = '1kbNruKGtUoankAqFyVetmVc_-iuDtgHt';\nreturn $input.all().filter((i) => i.json.id).map((i) => {\n  const f = i.json;\n  return { json: { meta: {\n    canal: 'drive', archivo_id: f.id, archivo_nombre: f.name, mime: f.mimeType,\n    creado_por: f.owners && f.owners[0] ? f.owners[0].emailAddress : null,\n    modificado_por: f.lastModifyingUser ? f.lastModifyingUser.emailAddress : null,\n    modificado_en: f.modifiedTime, carpeta: (f.parents || []).includes(F02) ? '02_EN_PROCESO' : '01_SOLICITUDES',\n  } } };\n});\n"
+   },
+   "id": "7658e4d6-04cc-459d-9dbe-900faac99da3",
+   "name": "Preparar metadatos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1400,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "authentication": "serviceAccount",
+    "resource": "file",
+    "operation": "download",
+    "fileId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.meta.archivo_id }}"
+    },
+    "options": {
+     "googleFileConversion": {
+      "conversion": {
+       "docsToFormat": "text/plain"
+      }
+     }
+    }
+   },
+   "id": "cf9d9f9a-27c1-4f92-a547-6362fdaa647d",
+   "name": "Descargar",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1600,
+    200
+   ],
+   "credentials": {
+    "googleApi": {
+     "id": "__CRED_GOOGLE_ID__",
+     "name": "GROWTHIA Google cuenta de servicio"
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "operation": "text",
+    "destinationKey": "texto",
+    "options": {}
+   },
+   "id": "d6bc52b8-2f2e-419e-91ec-a975cbbe100c",
+   "name": "Leer texto",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1.2,
+   "position": [
+    1800,
+    200
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Extrae el JSON de la solicitud desde texto (Docs exportado, .json o .txt). Nunca ejecuta su contenido.\nconst metas = $('Preparar metadatos').all();\nreturn $input.all().map((it, idx) => {\n  const meta = metas[idx].json.meta;\n  let solicitud = null, error_parseo = null;\n  try {\n    let t = String(it.json.texto ?? '');\n    if (it.json.error) throw new Error('No se pudo leer el archivo: ' + it.json.error);\n    if (t.length > 20000) throw new Error('Archivo demasiado grande (>20000 caracteres)');\n    t = t.replace(/^﻿/, '').replace(/[“”„]/g, '\"').replace(/[‘’]/g, \"'\").replace(/ /g, ' ');\n    const a = t.indexOf('{'), b = t.lastIndexOf('}');\n    if (a < 0 || b <= a) throw new Error('No contiene un objeto JSON');\n    solicitud = JSON.parse(t.slice(a, b + 1));\n  } catch (err) { error_parseo = err.message; }\n  return { json: { solicitud, error_parseo, meta } };\n});\n"
+   },
+   "id": "cba2d07d-411e-4e4c-bcf1-b7488487e0b3",
+   "name": "Parsear solicitud",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2000,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "authentication": "serviceAccount",
+    "resource": "file",
+    "operation": "move",
+    "fileId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.meta.archivo_id }}"
+    },
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "1kbNruKGtUoankAqFyVetmVc_-iuDtgHt"
+    }
+   },
+   "id": "b667d024-11b2-4992-8e7f-f0dbb09c59a1",
+   "name": "Mover a EN_PROCESO",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    2200,
+    200
+   ],
+   "credentials": {
+    "googleApi": {
+     "id": "__CRED_GOOGLE_ID__",
+     "name": "GROWTHIA Google cuenta de servicio"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "return $('Parsear solicitud').all().map((i) => ({ json: i.json }));"
+   },
+   "id": "384e285b-fc2f-4ea1-adcb-77acce23fff3",
+   "name": "Recuperar carga",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2400,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__W_GATE__"
+    },
+    "mode": "each",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "6ed5abcf-c27d-44a7-8a9b-7d07799f00f7",
+   "name": "Ejecutar gate MC11",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    2600,
+    200
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Une la respuesta del gate con el archivo y decide el destino en Drive\nconst F03 = '1ilxgWMn0o95SbIOE5Aw0P2PJjbtXNhR3', F04 = '1ByUR3wUd5g5Q7tjyCj0bc1QQeU4kqqdb';\nconst cargas = $('Recuperar carga').all();\nreturn $input.all().map((it, idx) => {\n  const r = it.json, meta = cargas[idx].json.meta;\n  const estado = r.estado || 'ERROR';\n  return { json: {\n    finalizar: estado !== 'EN_CURSO', destino: estado === 'EJECUTADA' ? F03 : F04, archivo_id: meta.archivo_id,\n    fila: {\n      id_solicitud: r.id_solicitud || `SIN-ID (${meta.archivo_nombre})`, fecha_ejecucion: r.fecha_ejecucion || new Date().toISOString(),\n      estado_final: estado, workflow: r.workflow || '', proyecto: r.proyecto || '',\n      resultado_json: r.resultado ? JSON.stringify(r.resultado) : '', evidencias: JSON.stringify({ ...(r.evidencias || {}), orquestador_execution_id: $execution.id, archivo: meta.archivo_nombre }),\n      errores: (r.errores || [r.error || 'sin respuesta del gate']).join(' | '), costo_ia: '0 (sin IA)', costo_infra: 'no medible por ejecución',\n      execution_id: String($execution.id), archivo_solicitud: `https://drive.google.com/file/d/${meta.archivo_id}`,\n    },\n  } };\n});\n"
+   },
+   "id": "94105f90-f91d-4bb6-9613-d2f191ed9da4",
+   "name": "Preparar registro",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2800,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "de5e0518-91be-494a-8e21-641604ec6905",
+       "leftValue": "={{ $json.finalizar }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "9799bbf6-e666-4995-a190-090a64922f89",
+   "name": "¿Finalizar?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    3000,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "authentication": "serviceAccount",
+    "resource": "file",
+    "operation": "move",
+    "fileId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.archivo_id }}"
+    },
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.destino }}"
+    }
+   },
+   "id": "9f9a3870-becf-46e7-9764-5509bfc4ebd5",
+   "name": "Mover a destino",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    3200,
+    200
+   ],
+   "credentials": {
+    "googleApi": {
+     "id": "__CRED_GOOGLE_ID__",
+     "name": "GROWTHIA Google cuenta de servicio"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "return $('¿Finalizar?').all().map((i) => ({ json: i.json.fila }));"
+   },
+   "id": "40eae495-2d83-4dac-981d-cbf42b07afdb",
+   "name": "Filas de resultado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3400,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "authentication": "serviceAccount",
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "1PlMgkIVsYqgnbsk6QITmdTFUL1YyWn3tdTbcdcMI3UE"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "0"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "schema": []
+    },
+    "options": {
+     "handlingExtraData": "ignoreIt"
+    }
+   },
+   "id": "df0eb3dd-d5e8-4ac3-bafc-298d3a7aa9a6",
+   "name": "Anotar resultado",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    3600,
+    200
+   ],
+   "credentials": {
+    "googleApi": {
+     "id": "__CRED_GOOGLE_ID__",
+     "name": "GROWTHIA Google cuenta de servicio"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "return $('Filas de resultado').all().map((i) => ({ json: { fecha: new Date().toISOString(), evento: 'FINALIZADA_' + i.json.estado_final, id_solicitud: i.json.id_solicitud, archivo_id: i.json.archivo_solicitud, detalle: i.json.errores || 'sin errores', execution_id: String($execution.id) } }));"
+   },
+   "id": "58b18f82-1c00-4569-b65c-b4c6a1f829b8",
+   "name": "Filas de auditoría",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3800,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "authentication": "serviceAccount",
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "1tySxed4L47ZjUUojXxtSsH-hVetiWzD30w3f2KZgji8"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "0"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "schema": []
+    },
+    "options": {
+     "handlingExtraData": "ignoreIt"
+    }
+   },
+   "id": "892abe60-b7f6-4a16-944e-f8f5588a408a",
+   "name": "Anotar auditoría",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    4000,
+    200
+   ],
+   "credentials": {
+    "googleApi": {
+     "id": "__CRED_GOOGLE_ID__",
+     "name": "GROWTHIA Google cuenta de servicio"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Sondeo programado": {
+   "main": [
+    [
+     {
+      "node": "Leer gate",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer gate": {
+   "main": [
+    [
+     {
+      "node": "Leer operación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer operación": {
+   "main": [
+    [
+     {
+      "node": "Leer versiones aprobadas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer versiones aprobadas": {
+   "main": [
+    [
+     {
+      "node": "Verificar integridad",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Verificar integridad": {
+   "main": [
+    [
+     {
+      "node": "¿Integridad OK?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Integridad OK?": {
+   "main": [
+    [
+     {
+      "node": "Buscar solicitudes",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Bitácora alerta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bitácora alerta": {
+   "main": [
+    [
+     {
+      "node": "Fila alerta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fila alerta": {
+   "main": [
+    [
+     {
+      "node": "Auditar alerta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar solicitudes": {
+   "main": [
+    [
+     {
+      "node": "Preparar metadatos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Preparar metadatos": {
+   "main": [
+    [
+     {
+      "node": "Descargar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Descargar": {
+   "main": [
+    [
+     {
+      "node": "Leer texto",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer texto": {
+   "main": [
+    [
+     {
+      "node": "Parsear solicitud",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parsear solicitud": {
+   "main": [
+    [
+     {
+      "node": "Mover a EN_PROCESO",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mover a EN_PROCESO": {
+   "main": [
+    [
+     {
+      "node": "Recuperar carga",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Recuperar carga": {
+   "main": [
+    [
+     {
+      "node": "Ejecutar gate MC11",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ejecutar gate MC11": {
+   "main": [
+    [
+     {
+      "node": "Preparar registro",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Preparar registro": {
+   "main": [
+    [
+     {
+      "node": "¿Finalizar?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Finalizar?": {
+   "main": [
+    [
+     {
+      "node": "Mover a destino",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mover a destino": {
+   "main": [
+    [
+     {
+      "node": "Filas de resultado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Filas de resultado": {
+   "main": [
+    [
+     {
+      "node": "Anotar resultado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Anotar resultado": {
+   "main": [
+    [
+     {
+      "node": "Filas de auditoría",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Filas de auditoría": {
+   "main": [
+    [
+     {
+      "node": "Anotar auditoría",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "all",
+  "saveDataErrorExecution": "all",
+  "saveManualExecutions": true,
+  "callerPolicy": "none"
+ }
+}

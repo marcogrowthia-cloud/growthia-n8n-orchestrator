@@ -1,0 +1,386 @@
+{
+ "name": "GROWTHIA-MC11-POC-001",
+ "nodes": [
+  {
+   "id": "2c4e5fec-c4e8-485c-9298-f8eb9d253a49",
+   "name": "Recibir solicitud MC11",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "growthia-mc11-poc-001",
+    "authentication": "headerAuth",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "__CRED_MC11_ID__",
+     "name": "GROWTHIA webhook auth mc11"
+    }
+   }
+  },
+  {
+   "id": "34ebc4d8-8581-49d5-8df4-fbc00f9116f1",
+   "name": "Validar condiciones MC11",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// GROWTHIA-MC11-POC-001 · Validación estructural obligatoria (sin IA)\nconst body = $input.first().json.body;\nconst e = [];\nconst isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\nconst str = (v, min) => typeof v === 'string' && v.trim().length >= min;\nconst ALLOWED = ['request_id', 'operacion', 'objetivo', 'herramienta', 'evidencia_disponibilidad', 'criterios_aceptacion', 'autorizacion', 'gasto'];\nconst OPERACIONES = ['generar_reporte_demo'];\nconst HERRAMIENTAS = ['n8n', 'python', 'nodejs', 'playwright', 'github'];\nif (!isObj(body)) return [{ json: { request_id: null, auth_id: null, errores: ['El cuerpo debe ser un objeto JSON'], solicitud: null } }];\nfor (const k of Object.keys(body)) if (!ALLOWED.includes(k)) e.push(`Campo no permitido (posible intento de omitir controles): ${k}`);\nif (!str(body.request_id, 6) || !/^[A-Za-z0-9_-]{6,64}$/.test(body.request_id)) e.push('request_id obligatorio');\nif (!OPERACIONES.includes(body.operacion)) e.push(`operacion no registrada; permitidas: ${OPERACIONES.join(', ')}`);\n// 1. Objetivo definido\nif (!str(body.objetivo, 15)) e.push('Objetivo no definido (mínimo 15 caracteres)');\n// 2. Herramienta seleccionada\nconst h = body.herramienta;\nif (!isObj(h) || !HERRAMIENTAS.includes(h.nombre)) e.push(`Herramienta no seleccionada o no registrada; permitidas: ${HERRAMIENTAS.join(', ')}`);\nelse if (!str(h.justificacion, 10)) e.push('Herramienta sin justificación (mínimo 10 caracteres)');\n// 3. Evidencia de disponibilidad (reciente, no futura)\nconst ev = body.evidencia_disponibilidad;\nif (!isObj(ev) || !str(ev.fuente, 3) || ev.resultado !== 'disponible' || typeof ev.verificado_en !== 'string') {\n  e.push(\"Evidencia de disponibilidad ausente (requiere fuente, verificado_en ISO y resultado='disponible')\");\n} else {\n  const t = Date.parse(ev.verificado_en), now = Date.now();\n  if (Number.isNaN(t)) e.push('verificado_en no es una fecha ISO válida');\n  else if (t > now + 5 * 60e3) e.push('Evidencia con fecha futura');\n  else if (now - t > 24 * 3600e3) e.push('Evidencia vencida (más de 24 h)');\n}\n// 4. Criterios de aceptación\nconst ca = body.criterios_aceptacion;\nif (!Array.isArray(ca) || ca.length < 1 || ca.length > 20 || !ca.every((c) => str(c, 5))) e.push('Criterios de aceptación ausentes (1 a 20 textos de 5+ caracteres)');\n// 5. Autorización (solo referencia; la validez se comprueba contra la tabla mc11_autorizaciones)\nconst a = body.autorizacion;\nif (!isObj(a) || !str(a.auth_id, 6) || Object.keys(a).some((k) => k !== 'auth_id')) e.push('Autorización ausente: se requiere solo autorizacion.auth_id (la aprobación no puede autodeclararse)');\n// 6. Gasto declarado explícitamente\nconst g = body.gasto;\nif (!isObj(g) || typeof g.monto_estimado !== 'number' || !Number.isFinite(g.monto_estimado) || g.monto_estimado < 0 || !['CLP', 'USD'].includes(g.moneda))\n  e.push('Gasto no declarado (gasto.monto_estimado >= 0 y gasto.moneda CLP/USD son obligatorios)');\nreturn [{ json: {\n  request_id: typeof body.request_id === 'string' ? body.request_id.slice(0, 64) : null,\n  auth_id: isObj(a) && typeof a.auth_id === 'string' ? a.auth_id.slice(0, 64) : null,\n  errores: e,\n  solicitud: e.length ? null : body,\n} }];\n"
+   }
+  },
+  {
+   "id": "18dd9005-4b23-4796-9a81-bf3cdc3ea5e9",
+   "name": "Consultar autorización",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "alwaysOutputData": true,
+   "position": [
+    440,
+    300
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_MC11AUTH__"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "auth_id",
+       "condition": "eq",
+       "keyValue": "={{ $json.auth_id || '__sin_autorizacion__' }}"
+      }
+     ]
+    },
+    "limit": 1
+   }
+  },
+  {
+   "id": "dadc68ea-6afe-4091-8ff5-840eca69bfde",
+   "name": "Gate MC11",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// GROWTHIA-MC11-POC-001 · Decisión del gate: combina validación + autorización registrada por un humano\nconst v = $('Validar condiciones MC11').first().json;\nconst row = $input.first().json || {};\nconst motivos = [...v.errores];\nconst verificaciones = { objetivo: false, herramienta: false, evidencia: false, criterios: false, autorizacion: false, gasto: false };\nconst APROBADORES = ['Miguel', 'Marco'];\nif (!motivos.length) {\n  const s = v.solicitud;\n  Object.assign(verificaciones, { objetivo: true, herramienta: true, evidencia: true, criterios: true });\n  if (!row.id) motivos.push(`Autorización ${v.auth_id} no existe en el registro`);\n  else {\n    if (row.estado !== 'APROBADA') motivos.push(`Autorización en estado ${row.estado}, no APROBADA`);\n    if (row.usada === true) motivos.push('Autorización ya utilizada (no reutilizable)');\n    if (row.operacion !== s.operacion) motivos.push(`Autorización emitida para otra operación (${row.operacion})`);\n    if (!APROBADORES.includes(row.aprobado_por)) motivos.push('Aprobador no autorizado');\n    if (!row.expira || Date.parse(row.expira) < Date.now()) motivos.push('Autorización vencida');\n    if (!motivos.length) verificaciones.autorizacion = true;\n    const max = typeof row.monto_max === 'number' ? row.monto_max : 0;\n    if (s.gasto.monto_estimado > max) motivos.push(`Gasto no autorizado: estimado ${s.gasto.monto_estimado} ${s.gasto.moneda} > máximo autorizado ${max}`);\n    else verificaciones.gasto = true;\n  }\n}\nreturn [{ json: { permitido: motivos.length === 0, motivos, verificaciones } }];\n"
+   }
+  },
+  {
+   "id": "cdfe5f6e-da4c-4ff6-b469-f8adbb3ff391",
+   "name": "¿Operación permitida?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    880,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "f4113dbc-44e0-41e6-b576-bcfe275c34a2",
+       "leftValue": "={{ $json.permitido }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "81ac0bad-3646-4b58-909b-09340b627739",
+   "name": "Registrar bloqueo",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1100,
+    480
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_LOG__"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $('Validar condiciones MC11').first().json.request_id }}",
+      "workflow": "GROWTHIA-MC11-POC-001",
+      "status": "BLOQUEADO",
+      "reason": "={{ $('Gate MC11').first().json.motivos.join(' | ') }}",
+      "result": "",
+      "execution_id": "={{ $execution.id }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "e43e1653-5caf-441b-a92f-ba2ed8b7a778",
+   "name": "Responder 403 bloqueado",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    1320,
+    480
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ { estado: 'BLOQUEADO', request_id: $('Validar condiciones MC11').first().json.request_id, motivos: $('Gate MC11').first().json.motivos, execution_id: $execution.id } }}",
+    "options": {
+     "responseCode": 403
+    }
+   }
+  },
+  {
+   "id": "7bad1eb5-7649-45da-9f0e-6503f58dae54",
+   "name": "Operación controlada",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1100,
+    200
+   ],
+   "parameters": {
+    "jsCode": "// GROWTHIA-MC11-POC-001 · Operación controlada (ficticia y determinista); solo se alcanza si el gate lo permite\nconst s = $('Validar condiciones MC11').first().json.solicitud;\nconst canon = JSON.stringify([s.request_id, s.operacion, s.objetivo, s.criterios_aceptacion]);\nlet h = 0x811c9dc5;\nfor (let i = 0; i < canon.length; i++) { h ^= canon.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }\nreturn [{ json: { resultado: {\n  reporte_id: 'RPT-DEMO-' + h.toString(16).padStart(8, '0').toUpperCase(),\n  operacion: s.operacion, herramienta: s.herramienta.nombre,\n  criterios_registrados: s.criterios_aceptacion.length,\n  nota: 'Operación ficticia de prueba; no toca sistemas externos ni genera gasto',\n} } }];\n"
+   }
+  },
+  {
+   "id": "7cb4b8f5-130c-4c2b-b210-90b9f8fd0c8d",
+   "name": "Consumir autorización",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1320,
+    200
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_MC11AUTH__"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "auth_id",
+       "condition": "eq",
+       "keyValue": "={{ $('Validar condiciones MC11').first().json.auth_id }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "usada": true,
+      "estado": "CONSUMIDA"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "e876ec2f-776a-4a19-8cdf-1771e9821109",
+   "name": "Registrar ejecución",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1540,
+    200
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_LOG__"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $('Validar condiciones MC11').first().json.request_id }}",
+      "workflow": "GROWTHIA-MC11-POC-001",
+      "status": "PERMITIDO",
+      "reason": "Todas las condiciones MC11 verificadas",
+      "result": "={{ JSON.stringify($('Operación controlada').first().json.resultado) }}",
+      "execution_id": "={{ $execution.id }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "6543bf2b-f5e8-4548-a74e-4c1958419ce5",
+   "name": "Responder 200 ejecutado",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    1760,
+    200
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ { estado: 'EJECUTADO', request_id: $('Validar condiciones MC11').first().json.request_id, resultado: $('Operación controlada').first().json.resultado, verificaciones: $('Gate MC11').first().json.verificaciones, execution_id: $execution.id } }}",
+    "options": {
+     "responseCode": 200
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Recibir solicitud MC11": {
+   "main": [
+    [
+     {
+      "node": "Validar condiciones MC11",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar condiciones MC11": {
+   "main": [
+    [
+     {
+      "node": "Consultar autorización",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consultar autorización": {
+   "main": [
+    [
+     {
+      "node": "Gate MC11",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Gate MC11": {
+   "main": [
+    [
+     {
+      "node": "¿Operación permitida?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Operación permitida?": {
+   "main": [
+    [
+     {
+      "node": "Operación controlada",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Registrar bloqueo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar bloqueo": {
+   "main": [
+    [
+     {
+      "node": "Responder 403 bloqueado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Operación controlada": {
+   "main": [
+    [
+     {
+      "node": "Consumir autorización",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consumir autorización": {
+   "main": [
+    [
+     {
+      "node": "Registrar ejecución",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar ejecución": {
+   "main": [
+    [
+     {
+      "node": "Responder 200 ejecutado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "saveManualExecutions": true,
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "executionOrder": "v1",
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}

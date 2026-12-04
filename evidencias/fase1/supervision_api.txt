@@ -1,0 +1,57 @@
+### Supervisión vía API pública (clave de privilegio mínimo)
+--- GET /api/v1/executions?limit=25 (resumen)
+21 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.735Z
+20 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.669Z
+19 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.617Z
+18 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.556Z
+17 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.499Z
+16 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.440Z
+15 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.384Z
+14 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.329Z
+13 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.269Z
+12 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.201Z
+11 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.122Z
+10 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:25.018Z
+9 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:24.961Z
+8 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:24.901Z
+7 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:24.836Z
+6 IC0a1N5iGMiVNpLh success webhook 2026-12-04T14:06:24.730Z
+5 LiktWKnHwtSCRe3A success webhook 2026-12-04T14:05:46.305Z
+4 LiktWKnHwtSCRe3A success webhook 2026-12-04T14:05:46.237Z
+3 LiktWKnHwtSCRe3A success webhook 2026-12-04T14:05:46.153Z
+2 LiktWKnHwtSCRe3A success webhook 2026-12-04T14:05:46.080Z
+1 LiktWKnHwtSCRe3A success webhook 2026-12-04T14:05:45.908Z
+--- GET /api/v1/executions?status=error
+[]
+--- GET /api/v1/executions/5?includeData=true (detalle del error simulado)
+status: success | nodos ejecutados: ['Recibir instrucción', 'Validar entrada', '¿Entrada válida?', 'Buscar duplicado', '¿Ya procesada?', 'Procesamiento determinista', 'Registrar error', 'Responder 500']
+--- Registro growthia_poc_log (últimas filas)
+1 GROWTHIA-POC-001 POC-140545-A OK  exec 1
+2 GROWTHIA-POC-001 POC-140545-A DUPLICADO request_id ya procesado con éxito exec 2
+3 GROWTHIA-POC-001 POC-140545-B OK  exec 3
+4 GROWTHIA-POC-001 POC-140545-C RECHAZADO Campo no permitido: ejecutar_ia | tarea debe ser 'resumen_ventas' | moneda debe ser 'CLP'  exec 4
+5 GROWTHIA-POC-001 POC-140545-D ERROR Error simulado solicitado por la prueba (simular_error=true) [line 3] exec 5
+6 GROWTHIA-MC11-POC-001 MC11-140624-P1 PERMITIDO Todas las condiciones MC11 verificadas exec 6
+7 GROWTHIA-MC11-POC-001 MC11-140624-N1 BLOQUEADO Autorización en estado CONSUMIDA, no APROBADA | Autorización ya utilizada (no reutilizable exec 7
+8 GROWTHIA-MC11-POC-001 MC11-140624-N2 BLOQUEADO Objetivo no definido (mínimo 15 caracteres) exec 8
+9 GROWTHIA-MC11-POC-001 MC11-140624-N3 BLOQUEADO Herramienta no seleccionada o no registrada; permitidas: n8n, python, nodejs, playwright,  exec 9
+10 GROWTHIA-MC11-POC-001 MC11-140624-N4 BLOQUEADO Evidencia vencida (más de 24 h) exec 10
+11 GROWTHIA-MC11-POC-001 MC11-140624-N5 BLOQUEADO Criterios de aceptación ausentes (1 a 20 textos de 5+ caracteres) exec 11
+12 GROWTHIA-MC11-POC-001 MC11-140624-N6 BLOQUEADO Autorización AUTH-INVENTADA-999 no existe en el registro exec 12
+13 GROWTHIA-MC11-POC-001 MC11-140624-N7 BLOQUEADO Autorización ausente: se requiere solo autorizacion.auth_id (la aprobación no puede autode exec 13
+14 GROWTHIA-MC11-POC-001 MC11-140624-N8 BLOQUEADO Campo no permitido (posible intento de omitir controles): skip_validation | Campo no permi exec 14
+15 GROWTHIA-MC11-POC-001 MC11-140624-N9 BLOQUEADO Gasto no autorizado: estimado 1000 CLP > máximo autorizado 0 exec 15
+16 GROWTHIA-MC11-POC-001 MC11-140624-N10 BLOQUEADO Autorización en estado PENDIENTE, no APROBADA exec 16
+17 GROWTHIA-MC11-POC-001 MC11-140624-N11 BLOQUEADO Autorización vencida exec 17
+18 GROWTHIA-MC11-POC-001 MC11-140624-N12 BLOQUEADO Autorización emitida para otra operación (otra_operacion) exec 18
+19 GROWTHIA-MC11-POC-001 MC11-140624-N13 BLOQUEADO Aprobador no autorizado exec 19
+20 GROWTHIA-MC11-POC-001 MC11-140624-N14 BLOQUEADO Gasto no declarado (gasto.monto_estimado >= 0 y gasto.moneda CLP/USD son obligatorios) exec 20
+21 GROWTHIA-MC11-POC-001 MC11-140624-P2 PERMITIDO Todas las condiciones MC11 verificadas exec 21
+--- Estado de autorizaciones tras las pruebas
+AUTH-DEMO-001 CONSUMIDA usada= True aprobado_por= Miguel monto_max= 0
+AUTH-DEMO-002 APROBADA usada= False aprobado_por= Miguel monto_max= 0
+AUTH-DEMO-003 PENDIENTE usada= False aprobado_por= Miguel monto_max= 0
+AUTH-DEMO-004 APROBADA usada= False aprobado_por= Miguel monto_max= 0
+AUTH-DEMO-005 APROBADA usada= False aprobado_por= Miguel monto_max= 0
+AUTH-DEMO-006 APROBADA usada= False aprobado_por= Agente-IA monto_max= 0
+AUTH-DEMO-007 CONSUMIDA usada= True aprobado_por= Marco monto_max= 5000

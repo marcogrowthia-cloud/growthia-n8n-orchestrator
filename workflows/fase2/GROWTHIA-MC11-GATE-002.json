@@ -1,0 +1,668 @@
+{
+ "name": "GROWTHIA-MC11-GATE-002",
+ "nodes": [
+  {
+   "parameters": {
+    "inputSource": "passthrough"
+   },
+   "id": "596f4e14-3243-492b-981f-38ea40f41a9a",
+   "name": "Entrada",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.3,
+   "position": [
+    0,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// GROWTHIA-MC11-GATE-002 · Validación de formato, origen, vigencia y parámetros (sin IA)\nconst crypto = require('crypto');\nconst it = $input.first().json || {};\nconst meta = (it.meta && typeof it.meta === 'object') ? it.meta : {};\nconst s = it.solicitud;\nconst e = [];\nconst isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\nconst str = (v, min, max = 2000) => typeof v === 'string' && v.trim().length >= min && v.length <= max;\nconst PROTOCOLO = 'GROWTHIA-ORQ/1';\nconst CANALES = ['drive', 'prueba_local'];\nconst ORIGENES_DRIVE = ['marco.growthia@gmail.com'];\nconst MIMES = ['application/vnd.google-apps.document', 'application/json', 'text/plain'];\nconst CAMPOS = ['protocolo', 'id_solicitud', 'proyecto', 'fecha_creacion', 'objetivo', 'workflow', 'parametros', 'alcance', 'criterios_aceptacion', 'autorizacion', 'costos', 'expira', 'estado'];\n// Registro de workflows permitidos y su esquema de parámetros (no se aceptan nombres ni código arbitrario)\nconst WORKFLOWS = {\n  resumen_ventas: (p, proyecto, err) => {\n    const ok = ['moneda', 'iva_pct', 'items', 'demora_prueba_ms'];\n    for (const k of Object.keys(p)) if (!ok.includes(k)) err.push(`parametros.${k} no permitido`);\n    if (!['CLP', 'USD'].includes(p.moneda)) err.push(\"parametros.moneda debe ser 'CLP' o 'USD'\");\n    if (p.iva_pct !== undefined && (typeof p.iva_pct !== 'number' || p.iva_pct < 0 || p.iva_pct > 100)) err.push('parametros.iva_pct debe ser 0-100');\n    if (p.demora_prueba_ms !== undefined && (!String(proyecto).startsWith('DEMO-') || !Number.isInteger(p.demora_prueba_ms) || p.demora_prueba_ms < 0 || p.demora_prueba_ms > 60000))\n      err.push('parametros.demora_prueba_ms solo para proyectos DEMO- (0-60000)');\n    if (!Array.isArray(p.items) || p.items.length < 1 || p.items.length > 100) { err.push('parametros.items debe tener 1 a 100 elementos'); return; }\n    const seen = new Set();\n    p.items.forEach((x, i) => {\n      if (!isObj(x) || Object.keys(x).some((k) => !['sku', 'cantidad', 'precio_unitario'].includes(k))) { err.push(`items[${i}] con campos no permitidos`); return; }\n      if (typeof x.sku !== 'string' || !/^[A-Z0-9-]{1,20}$/.test(x.sku)) err.push(`items[${i}].sku inválido`);\n      else if (seen.has(x.sku)) err.push(`items[${i}].sku duplicado`); else seen.add(x.sku);\n      if (!Number.isInteger(x.cantidad) || x.cantidad < 1 || x.cantidad > 1e6) err.push(`items[${i}].cantidad inválida`);\n      if (typeof x.precio_unitario !== 'number' || !Number.isFinite(x.precio_unitario) || x.precio_unitario < 0 || x.precio_unitario > 1e9) err.push(`items[${i}].precio_unitario inválido`);\n    });\n  },\n};\n// Canal y origen\nif (!CANALES.includes(meta.canal)) e.push(`Canal no permitido: ${meta.canal}`);\nif (meta.canal === 'drive') {\n  if (!ORIGENES_DRIVE.includes(meta.creado_por) || !ORIGENES_DRIVE.includes(meta.modificado_por)) e.push(`Origen no autorizado (creado_por=${meta.creado_por}, modificado_por=${meta.modificado_por})`);\n  if (!MIMES.includes(meta.mime)) e.push(`Tipo de archivo no permitido: ${meta.mime}`);\n}\nif (it.error_parseo) e.push(`Formato ilegible: ${String(it.error_parseo).slice(0, 200)}`);\nconst canon = (v) => Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : isObj(v) ? '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v);\nlet id = null, hash = null, auth_id = null, workflow = null;\nif (!isObj(s)) { if (!it.error_parseo) e.push('Solicitud ausente o no es un objeto JSON'); }\nelse {\n  hash = crypto.createHash('sha256').update(canon(s)).digest('hex');\n  for (const k of Object.keys(s)) if (!CAMPOS.includes(k)) e.push(`Campo no permitido: ${k}`);\n  for (const k of CAMPOS) if (s[k] === undefined) e.push(`Falta campo obligatorio: ${k}`);\n  if (s.protocolo !== undefined && s.protocolo !== PROTOCOLO) e.push(`protocolo debe ser ${PROTOCOLO}`);\n  if (typeof s.id_solicitud === 'string' && /^GRW-[0-9]{8}-[A-Z0-9]{4,12}$/.test(s.id_solicitud)) id = s.id_solicitud;\n  else e.push('id_solicitud inválido (formato GRW-AAAAMMDD-XXXX)');\n  if (s.proyecto !== undefined && !(typeof s.proyecto === 'string' && /^[A-Z0-9-]{3,32}$/.test(s.proyecto))) e.push('proyecto inválido (A-Z, 0-9, -)');\n  if (s.objetivo !== undefined && !str(s.objetivo, 15, 500)) e.push('objetivo debe tener 15-500 caracteres');\n  if (s.alcance !== undefined && s.alcance !== 'datos_ficticios') e.push(\"alcance no permitido en esta fase (solo 'datos_ficticios')\");\n  if (s.criterios_aceptacion !== undefined && !(Array.isArray(s.criterios_aceptacion) && s.criterios_aceptacion.length >= 1 && s.criterios_aceptacion.length <= 20 && s.criterios_aceptacion.every((c) => str(c, 5, 300)))) e.push('criterios_aceptacion: 1-20 textos de 5-300 caracteres');\n  if (s.autorizacion !== undefined) {\n    if (isObj(s.autorizacion) && Object.keys(s.autorizacion).length === 1 && typeof s.autorizacion.auth_id === 'string' && /^[A-Z0-9-]{6,40}$/.test(s.autorizacion.auth_id)) auth_id = s.autorizacion.auth_id;\n    else e.push('autorizacion debe contener solo auth_id (la aprobación no se autodeclara)');\n  }\n  if (s.costos !== undefined && !(isObj(s.costos) && Object.keys(s.costos).every((k) => ['monto_estimado', 'moneda'].includes(k)) && typeof s.costos.monto_estimado === 'number' && s.costos.monto_estimado >= 0 && ['CLP', 'USD'].includes(s.costos.moneda))) e.push('costos inválidos (monto_estimado >= 0, moneda CLP/USD)');\n  if (s.estado !== undefined && s.estado !== 'PENDIENTE') e.push(\"estado debe ser 'PENDIENTE'\");\n  const now = Date.now(), fc = Date.parse(s.fecha_creacion), ex = Date.parse(s.expira);\n  if (s.fecha_creacion !== undefined) { if (Number.isNaN(fc)) e.push('fecha_creacion no es ISO'); else if (fc > now + 5 * 60e3) e.push('fecha_creacion en el futuro'); else if (now - fc > 7 * 864e5) e.push('fecha_creacion con más de 7 días'); }\n  if (s.expira !== undefined) { if (Number.isNaN(ex)) e.push('expira no es ISO'); else if (ex <= now) e.push('Solicitud EXPIRADA'); else if (!Number.isNaN(fc) && ex - fc > 7 * 864e5) e.push('expira supera 7 días desde la creación'); }\n  if (typeof s.workflow === 'string' && WORKFLOWS[s.workflow]) {\n    workflow = s.workflow;\n    if (!isObj(s.parametros)) e.push('parametros debe ser un objeto'); else WORKFLOWS[s.workflow](s.parametros, s.proyecto, e);\n  } else if (s.workflow !== undefined) e.push(`Workflow no permitido: ${String(s.workflow).slice(0, 60)}`);\n}\nreturn [{ json: { id_solicitud: id, auth_id, workflow, hash, errores: e, solicitud: isObj(s) ? s : null, meta } }];\n"
+   },
+   "id": "52dfd3b0-e657-4aa2-b394-01ca1220e39a",
+   "name": "Validar solicitud",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    200,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_SOL__"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "request_id",
+       "condition": "eq",
+       "keyValue": "={{ $json.id_solicitud || '__sin_id__' }}"
+      }
+     ]
+    },
+    "limit": 1
+   },
+   "id": "730c10db-66e6-4529-a64e-b314a0223154",
+   "name": "Buscar solicitud previa",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    400,
+    300
+   ],
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_AUT__"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "auth_id",
+       "condition": "eq",
+       "keyValue": "={{ $('Validar solicitud').first().json.auth_id || '__sin_auth__' }}"
+      }
+     ]
+    },
+    "limit": 1
+   },
+   "id": "5e81cb45-71cb-4693-9f95-d9417e6cc3b7",
+   "name": "Buscar autorización",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    600,
+    300
+   ],
+   "alwaysOutputData": true,
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "jsCode": "// GROWTHIA-MC11-GATE-002 · Decisión: duplicados, manipulación, recuperación y autorización registrada por un humano\nconst crypto = require('crypto');\nconst v = $('Validar solicitud').first().json;\nconst prev = $('Buscar solicitud previa').first().json || {};\nconst a = $('Buscar autorización').first().json || {};\nconst APROBADORES = ['Miguel'];\nconst RECUPERACION_MS = 120000, MAX_INTENTOS = 3;\nconst now = new Date();\nconst motivos = [...v.errores];\nlet decision = 'RECHAZAR', registrar_rechazo = false, intentos = 1;\nconst verif = { formato: v.errores.length === 0, duplicado: true, autorizacion: false, gasto: false };\nif (!v.id_solicitud) decision = 'RECHAZAR';\nelse if (prev.id) {\n  if (prev.hash !== v.hash) { motivos.push('MANIPULADA: el id_solicitud ya fue recibido con otro contenido'); verif.duplicado = false; }\n  else if (prev.estado === 'EN_PROCESO') {\n    const stale = now - new Date(prev.actualizada) > RECUPERACION_MS;\n    if (stale && (prev.intentos || 0) < MAX_INTENTOS) { decision = 'RECUPERAR'; intentos = (prev.intentos || 0) + 1; }\n    else if (stale) motivos.push(`Recuperación agotada (${prev.intentos} intentos)`);\n    else { decision = 'EN_CURSO'; motivos.push('Solicitud en curso en otra ejecución'); }\n  } else { motivos.push(`DUPLICADA: ya registrada con estado ${prev.estado}`); verif.duplicado = false; }\n} else if (motivos.length) registrar_rechazo = true;\nif (decision === 'RECHAZAR' && v.id_solicitud && !prev.id && !motivos.length) {\n  // Solicitud nueva y bien formada: verificar autorización registrada (no declarativa)\n  const s = v.solicitud, m = [];\n  if (!a.id) m.push(`Autorización ${v.auth_id} no existe en el registro`);\n  else {\n    if (a.estado !== 'ACTIVA') m.push(`Autorización en estado ${a.estado}`);\n    if (!APROBADORES.includes(a.aprobado_por)) m.push('Aprobador no habilitado');\n    if (!a.expira || new Date(a.expira) <= now) m.push('Autorización vencida');\n    if (a.proyecto !== s.proyecto) m.push(`Autorización emitida para otro proyecto (${a.proyecto})`);\n    if (!String(a.workflows || '').split(',').map((x) => x.trim()).includes(v.workflow)) m.push(`Workflow ${v.workflow} no autorizado para esta autorización`);\n    if (!String(a.canales || '').split(',').map((x) => x.trim()).includes(v.meta.canal)) m.push(`Canal ${v.meta.canal} no autorizado`);\n    if (a.alcance !== s.alcance) m.push('Alcance distinto al autorizado');\n    if ((a.usos || 0) >= (a.usos_max || 0)) m.push(`Autorización agotada (${a.usos}/${a.usos_max} usos)`);\n    if (!m.length) verif.autorizacion = true;\n    const max = typeof a.monto_max === 'number' ? a.monto_max : 0;\n    if (s.costos.monto_estimado > max || (s.costos.monto_estimado > 0 && s.costos.moneda !== a.moneda)) m.push(`Gasto no autorizado: ${s.costos.monto_estimado} ${s.costos.moneda} (máximo ${max} ${a.moneda || ''})`);\n    else verif.gasto = true;\n  }\n  if (m.length) { motivos.push(...m); registrar_rechazo = true; } else decision = 'EJECUTAR';\n}\nif (decision === 'RECUPERAR') { verif.autorizacion = true; verif.gasto = true; }\nconst ejecutar = decision === 'EJECUTAR' || decision === 'RECUPERAR';\nreturn [{ json: {\n  decision, motivos, verificaciones: verif, registrar_rechazo,\n  salida: ejecutar ? 0 : registrar_rechazo ? 1 : 2,\n  ticket: ejecutar ? crypto.randomUUID() : null, intentos,\n  usos_nuevo: decision === 'EJECUTAR' ? (a.usos || 0) + 1 : null,\n  ahora: now.toISOString(),\n} }];\n"
+   },
+   "id": "c935c6bf-b826-49f1-98e2-ffcb270d66bf",
+   "name": "Decisión MC11",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    800,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "expression",
+    "numberOutputs": 3,
+    "output": "={{ $json.salida }}",
+    "options": {}
+   },
+   "id": "e3c38d2e-d13a-4dc9-a9d3-bdc164265594",
+   "name": "Ruta",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    1000,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "upsert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_SOL__"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "request_id",
+       "condition": "eq",
+       "keyValue": "={{ $('Validar solicitud').first().json.id_solicitud }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $('Validar solicitud').first().json.id_solicitud }}",
+      "archivo_id": "={{ $('Validar solicitud').first().json.meta.archivo_id || '' }}",
+      "hash": "={{ $('Validar solicitud').first().json.hash }}",
+      "estado": "EN_PROCESO",
+      "intentos": "={{ $('Decisión MC11').first().json.intentos }}",
+      "canal": "={{ $('Validar solicitud').first().json.meta.canal }}",
+      "ticket": "={{ $('Decisión MC11').first().json.ticket }}",
+      "recibida": "={{ $now.toISO() }}",
+      "actualizada": "={{ $now.toISO() }}",
+      "motivo": "={{ $('Decisión MC11').first().json.decision }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "f9c7a80a-9f7f-43aa-8437-0f7c69bd4146",
+   "name": "Reclamar solicitud",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1200,
+    100
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "cf5aee6d-5e2e-42e4-9d9d-e2f964119766",
+       "leftValue": "={{ $('Decisión MC11').first().json.decision }}",
+       "rightValue": "EJECUTAR",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "fe71335e-d268-41d3-8fdc-9022885f7da1",
+   "name": "¿Ejecución nueva?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1400,
+    100
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_AUT__"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "auth_id",
+       "condition": "eq",
+       "keyValue": "={{ $('Validar solicitud').first().json.auth_id }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "usos": "={{ $('Decisión MC11').first().json.usos_nuevo }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "81ca4cba-6b7c-4f0e-87ad-a8caf8d8e4bb",
+   "name": "Consumir uso de la autorización",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1600,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Construye la llamada al workflow permitido (lista cerrada; nunca un nombre o código recibido)\nconst v = $('Validar solicitud').first().json;\nconst d = $('Decisión MC11').first().json;\nconst MAPA = { resumen_ventas: 'GROWTHIA-OP-RESUMEN-VENTAS' };\nif (!MAPA[v.workflow]) throw new Error('Workflow fuera del mapa permitido');\nreturn [{ json: { id_solicitud: v.id_solicitud, ticket: d.ticket, workflow: v.workflow, proyecto: v.solicitud.proyecto, parametros: v.solicitud.parametros } }];\n"
+   },
+   "id": "65443f50-8796-40d3-a64a-0ef866d41780",
+   "name": "Preparar llamada",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1800,
+    100
+   ]
+  },
+  {
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__W_OP__"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "fa8be266-7ec5-4249-b0f5-9d8e487ede81",
+   "name": "Ejecutar operación permitida",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    2000,
+    100
+   ],
+   "onError": "continueErrorOutput"
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_SOL__"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "request_id",
+       "condition": "eq",
+       "keyValue": "={{ $('Validar solicitud').first().json.id_solicitud }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "estado": "COMPLETADA",
+      "resultado": "={{ JSON.stringify($json.resultado) }}",
+      "actualizada": "={{ $now.toISO() }}",
+      "ticket": ""
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "6fcd06a6-4077-489a-8dda-82242a3a37a1",
+   "name": "Completar solicitud",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    2200,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_SOL__"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "request_id",
+       "condition": "eq",
+       "keyValue": "={{ $('Validar solicitud').first().json.id_solicitud }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "estado": "ERROR",
+      "motivo": "={{ String($json.error || 'error') }}",
+      "actualizada": "={{ $now.toISO() }}",
+      "ticket": ""
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "6286b8f4-cbfa-4281-b3cb-cfb7a5c7e6bf",
+   "name": "Marcar error",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    2200,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_SOL__"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $('Validar solicitud').first().json.id_solicitud }}",
+      "archivo_id": "={{ $('Validar solicitud').first().json.meta.archivo_id || '' }}",
+      "hash": "={{ $('Validar solicitud').first().json.hash }}",
+      "estado": "RECHAZADA",
+      "intentos": 0,
+      "canal": "={{ $('Validar solicitud').first().json.meta.canal }}",
+      "ticket": "",
+      "recibida": "={{ $now.toISO() }}",
+      "actualizada": "={{ $now.toISO() }}",
+      "motivo": "={{ $('Decisión MC11').first().json.motivos.join(' | ').slice(0, 1000) }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "1e16cb1a-1917-41f9-b604-48725dc83e9b",
+   "name": "Registrar rechazo",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1200,
+    400
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Respuesta única del gate, sea cual sea el camino\nconst v = $('Validar solicitud').first().json;\nconst d = $('Decisión MC11').first().json;\nlet estado, resultado = null, errores = [...d.motivos];\nif ($('Completar solicitud').isExecuted) { estado = 'EJECUTADA'; resultado = $('Ejecutar operación permitida').first().json.resultado; }\nelse if ($('Marcar error').isExecuted) { estado = 'ERROR'; errores.push(String($('Ejecutar operación permitida').first().json.error || 'error en la operación')); }\nelse if (d.decision === 'EN_CURSO') estado = 'EN_CURSO';\nelse estado = 'RECHAZADA';\nreturn [{ json: {\n  id_solicitud: v.id_solicitud, estado, decision: d.decision, workflow: v.workflow,\n  proyecto: v.solicitud ? v.solicitud.proyecto : null, resultado, errores,\n  evidencias: { hash_solicitud: v.hash, verificaciones: d.verificaciones, intento: d.intentos, gate_execution_id: $execution.id, canal: v.meta.canal, archivo_id: v.meta.archivo_id || null },\n  fecha_ejecucion: new Date().toISOString(),\n  costos: { ia: 0, nota: 'Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución' },\n} }];\n"
+   },
+   "id": "bfa77fbb-034a-443f-8030-09e48a11dec6",
+   "name": "Construir respuesta",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2400,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_LOG2__"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $json.id_solicitud || '' }}",
+      "evento": "={{ $json.estado }}",
+      "detalle": "={{ $json.errores.join(' | ').slice(0, 1000) }}",
+      "canal": "={{ $json.evidencias.canal || '' }}",
+      "execution_id": "={{ $execution.id }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "76c9c102-1ecd-48d8-a101-271bb9765759",
+   "name": "Registrar en bitácora",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    2600,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: $('Construir respuesta').first().json }];"
+   },
+   "id": "c9345d9f-a192-460f-a619-093cc6e6851a",
+   "name": "Devolver",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2800,
+    300
+   ]
+  }
+ ],
+ "connections": {
+  "Entrada": {
+   "main": [
+    [
+     {
+      "node": "Validar solicitud",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar solicitud": {
+   "main": [
+    [
+     {
+      "node": "Buscar solicitud previa",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar solicitud previa": {
+   "main": [
+    [
+     {
+      "node": "Buscar autorización",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar autorización": {
+   "main": [
+    [
+     {
+      "node": "Decisión MC11",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Decisión MC11": {
+   "main": [
+    [
+     {
+      "node": "Ruta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ruta": {
+   "main": [
+    [
+     {
+      "node": "Reclamar solicitud",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Registrar rechazo",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Construir respuesta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Reclamar solicitud": {
+   "main": [
+    [
+     {
+      "node": "¿Ejecución nueva?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Ejecución nueva?": {
+   "main": [
+    [
+     {
+      "node": "Consumir uso de la autorización",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Preparar llamada",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consumir uso de la autorización": {
+   "main": [
+    [
+     {
+      "node": "Preparar llamada",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Preparar llamada": {
+   "main": [
+    [
+     {
+      "node": "Ejecutar operación permitida",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ejecutar operación permitida": {
+   "main": [
+    [
+     {
+      "node": "Completar solicitud",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Marcar error",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Completar solicitud": {
+   "main": [
+    [
+     {
+      "node": "Construir respuesta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Marcar error": {
+   "main": [
+    [
+     {
+      "node": "Construir respuesta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar rechazo": {
+   "main": [
+    [
+     {
+      "node": "Construir respuesta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Construir respuesta": {
+   "main": [
+    [
+     {
+      "node": "Registrar en bitácora",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar en bitácora": {
+   "main": [
+    [
+     {
+      "node": "Devolver",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "all",
+  "saveDataErrorExecution": "all",
+  "saveManualExecutions": true,
+  "callerPolicy": "workflowsFromAList",
+  "callerIds": "__W_CALLERS__"
+ }
+}

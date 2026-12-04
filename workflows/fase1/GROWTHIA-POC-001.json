@@ -1,0 +1,499 @@
+{
+ "name": "GROWTHIA-POC-001",
+ "nodes": [
+  {
+   "id": "3780a17a-752e-47d4-845d-103c3d486711",
+   "name": "Recibir instrucción",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "growthia-poc-001",
+    "authentication": "headerAuth",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "__CRED_POC_ID__",
+     "name": "GROWTHIA webhook auth poc"
+    }
+   }
+  },
+  {
+   "id": "2318103c-9439-4eb9-af7e-1978f670687e",
+   "name": "Validar entrada",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// GROWTHIA-POC-001 · Validación determinista de la instrucción (sin IA)\nconst body = $input.first().json.body;\nconst errors = [];\nconst ALLOWED = ['request_id', 'cliente_ficticio', 'tarea', 'moneda', 'iva_pct', 'items', 'simular_error'];\nconst isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\nif (!isObj(body)) {\n  return [{ json: { valid: false, request_id: null, errors: ['El cuerpo debe ser un objeto JSON'] } }];\n}\nfor (const k of Object.keys(body)) if (!ALLOWED.includes(k)) errors.push(`Campo no permitido: ${k}`);\nconst rid = body.request_id;\nif (typeof rid !== 'string' || !/^[A-Za-z0-9_-]{6,64}$/.test(rid)) errors.push('request_id obligatorio (6-64 caracteres A-Z, 0-9, _ o -)');\nif (body.cliente_ficticio !== undefined && (typeof body.cliente_ficticio !== 'string' || !/^[A-Z0-9-]{3,32}$/.test(body.cliente_ficticio)))\n  errors.push('cliente_ficticio debe ser 3-32 caracteres A-Z, 0-9 o -');\nif (body.tarea !== 'resumen_ventas') errors.push(\"tarea debe ser 'resumen_ventas'\");\nif (!['CLP', 'USD'].includes(body.moneda)) errors.push(\"moneda debe ser 'CLP' o 'USD'\");\nconst iva = body.iva_pct === undefined ? 19 : body.iva_pct;\nif (typeof iva !== 'number' || !Number.isFinite(iva) || iva < 0 || iva > 100) errors.push('iva_pct debe ser un número entre 0 y 100');\nif (body.simular_error !== undefined && typeof body.simular_error !== 'boolean') errors.push('simular_error debe ser booleano');\nif (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 100) {\n  errors.push('items debe ser una lista de 1 a 100 elementos');\n} else {\n  const seen = new Set();\n  body.items.forEach((it, i) => {\n    if (!isObj(it)) { errors.push(`items[${i}] debe ser un objeto`); return; }\n    if (typeof it.sku !== 'string' || !/^[A-Z0-9-]{1,20}$/.test(it.sku)) errors.push(`items[${i}].sku inválido`);\n    else if (seen.has(it.sku)) errors.push(`items[${i}].sku duplicado: ${it.sku}`); else seen.add(it.sku);\n    if (!Number.isInteger(it.cantidad) || it.cantidad < 1 || it.cantidad > 1000000) errors.push(`items[${i}].cantidad debe ser entero >= 1`);\n    if (typeof it.precio_unitario !== 'number' || !Number.isFinite(it.precio_unitario) || it.precio_unitario < 0) errors.push(`items[${i}].precio_unitario debe ser número >= 0`);\n  });\n}\nconst valid = errors.length === 0;\nreturn [{ json: {\n  valid, errors,\n  request_id: typeof rid === 'string' ? rid.slice(0, 64) : null,\n  input: valid ? { cliente: body.cliente_ficticio ?? 'SIN-CLIENTE', moneda: body.moneda, iva_pct: iva, items: body.items, simular_error: body.simular_error === true } : null,\n} }];\n"
+   }
+  },
+  {
+   "id": "04abef99-5086-4786-a508-88381159b11e",
+   "name": "¿Entrada válida?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    440,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "e365e07d-21cd-4c12-b96d-398035d52404",
+       "leftValue": "={{ $json.valid }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "389d59c6-42e8-47f6-b9d8-c714a942f1b6",
+   "name": "Registrar rechazo",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    520
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_LOG__"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $('Validar entrada').first().json.request_id }}",
+      "workflow": "GROWTHIA-POC-001",
+      "status": "RECHAZADO",
+      "reason": "={{ $('Validar entrada').first().json.errors.join(' | ') }}",
+      "result": "",
+      "execution_id": "={{ $execution.id }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "eb599336-04e9-4a50-9877-dea43228df02",
+   "name": "Responder 400",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    880,
+    520
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ { estado: 'RECHAZADO', request_id: $('Validar entrada').first().json.request_id, errores: $('Validar entrada').first().json.errors, execution_id: $execution.id } }}",
+    "options": {
+     "responseCode": 400
+    }
+   }
+  },
+  {
+   "id": "7d905951-abe8-4522-bc05-6fab6ac56e4c",
+   "name": "Buscar duplicado",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "alwaysOutputData": true,
+   "position": [
+    660,
+    200
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_LOG__"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "request_id",
+       "condition": "eq",
+       "keyValue": "={{ $json.request_id }}"
+      },
+      {
+       "keyName": "status",
+       "condition": "eq",
+       "keyValue": "OK"
+      }
+     ]
+    },
+    "limit": 1
+   }
+  },
+  {
+   "id": "d0301cb5-93ea-4f56-9532-4ee026595250",
+   "name": "¿Ya procesada?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    880,
+    200
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "f786f48d-266f-459c-85de-afb49fdc3671",
+       "leftValue": "={{ $json.id }}",
+       "rightValue": "",
+       "operator": {
+        "type": "number",
+        "operation": "exists",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "e5e6d2ac-845e-4d43-8cdd-7af113e7b23c",
+   "name": "Registrar duplicado",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1100,
+    60
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_LOG__"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $('Validar entrada').first().json.request_id }}",
+      "workflow": "GROWTHIA-POC-001",
+      "status": "DUPLICADO",
+      "reason": "request_id ya procesado con éxito",
+      "result": "",
+      "execution_id": "={{ $execution.id }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "6ba4edb0-c62b-4c5b-9f43-5e4104c89b6c",
+   "name": "Responder 409",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    1320,
+    60
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ { estado: 'DUPLICADO', request_id: $('Validar entrada').first().json.request_id, mensaje: 'Instrucción ya ejecutada; no se repite', execution_id: $execution.id } }}",
+    "options": {
+     "responseCode": 409
+    }
+   }
+  },
+  {
+   "id": "c01118b2-3388-48be-a8c4-31a3b5fcdc2a",
+   "name": "Procesamiento determinista",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "onError": "continueErrorOutput",
+   "position": [
+    1100,
+    300
+   ],
+   "parameters": {
+    "jsCode": "// GROWTHIA-POC-001 · Procesamiento determinista (misma entrada => mismo resultado)\nconst inp = $('Validar entrada').first().json.input;\nif (inp.simular_error) throw new Error('Error simulado solicitado por la prueba (simular_error=true)');\nconst dec = inp.moneda === 'CLP' ? 0 : 2;\nconst r = (x) => Math.round(x * 10 ** dec) / 10 ** dec;\nconst lineas = inp.items\n  .map((it) => ({ sku: it.sku, cantidad: it.cantidad, precio_unitario: it.precio_unitario, importe: r(it.cantidad * it.precio_unitario) }))\n  .sort((a, b) => b.importe - a.importe || a.sku.localeCompare(b.sku));\nconst neto = r(lineas.reduce((s, l) => s + l.importe, 0));\nconst iva = r(neto * inp.iva_pct / 100);\nconst canon = JSON.stringify({ c: inp.cliente, m: inp.moneda, i: inp.iva_pct, l: lineas });\nlet h = 0x811c9dc5; // FNV-1a 32 bits: huella reproducible del cálculo\nfor (let i = 0; i < canon.length; i++) { h ^= canon.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }\nreturn [{ json: { resultado: {\n  cliente: inp.cliente, moneda: inp.moneda, lineas,\n  unidades_totales: lineas.reduce((s, l) => s + l.cantidad, 0),\n  neto, iva_pct: inp.iva_pct, iva, total: r(neto + iva),\n  sku_mayor_importe: lineas[0].sku,\n  huella: h.toString(16).padStart(8, '0'),\n  motor: 'n8n Code node (sin IA)',\n} } }];\n"
+   }
+  },
+  {
+   "id": "fcb10e47-0ab1-4b83-893c-6e35c0abe628",
+   "name": "Registrar éxito",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1320,
+    240
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_LOG__"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $('Validar entrada').first().json.request_id }}",
+      "workflow": "GROWTHIA-POC-001",
+      "status": "OK",
+      "reason": "",
+      "result": "={{ JSON.stringify($('Procesamiento determinista').first().json.resultado) }}",
+      "execution_id": "={{ $execution.id }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "000b5cbb-d4e0-4a02-aa60-bea97b3f3415",
+   "name": "Responder 200",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    1540,
+    240
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ { estado: 'OK', request_id: $('Validar entrada').first().json.request_id, resultado: $('Procesamiento determinista').first().json.resultado, execution_id: $execution.id } }}",
+    "options": {
+     "responseCode": 200
+    }
+   }
+  },
+  {
+   "id": "cf2593de-b3d2-46a1-b239-17e75830ce17",
+   "name": "Registrar error",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1320,
+    440
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__DT_LOG__"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $('Validar entrada').first().json.request_id }}",
+      "workflow": "GROWTHIA-POC-001",
+      "status": "ERROR",
+      "reason": "={{ String($('Procesamiento determinista').first().json.error ?? 'error no especificado') }}",
+      "result": "",
+      "execution_id": "={{ $execution.id }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "89c42bbb-9a67-4bd8-8916-abb31a0e1801",
+   "name": "Responder 500",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    1540,
+    440
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ { estado: 'ERROR', request_id: $('Validar entrada').first().json.request_id, error: String($('Procesamiento determinista').first().json.error ?? 'error'), execution_id: $execution.id } }}",
+    "options": {
+     "responseCode": 500
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Recibir instrucción": {
+   "main": [
+    [
+     {
+      "node": "Validar entrada",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar entrada": {
+   "main": [
+    [
+     {
+      "node": "¿Entrada válida?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Entrada válida?": {
+   "main": [
+    [
+     {
+      "node": "Buscar duplicado",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Registrar rechazo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar rechazo": {
+   "main": [
+    [
+     {
+      "node": "Responder 400",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar duplicado": {
+   "main": [
+    [
+     {
+      "node": "¿Ya procesada?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Ya procesada?": {
+   "main": [
+    [
+     {
+      "node": "Registrar duplicado",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Procesamiento determinista",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar duplicado": {
+   "main": [
+    [
+     {
+      "node": "Responder 409",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Procesamiento determinista": {
+   "main": [
+    [
+     {
+      "node": "Registrar éxito",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Registrar error",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar éxito": {
+   "main": [
+    [
+     {
+      "node": "Responder 200",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar error": {
+   "main": [
+    [
+     {
+      "node": "Responder 500",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "saveManualExecutions": true,
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "executionOrder": "v1",
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}

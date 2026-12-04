@@ -1,0 +1,69 @@
+### 7a Validar código (validate_workflow)
+isError=False
+{
+  "valid": true,
+  "nodeCount": 2
+}
+
+### 7b Crear workflow (create_workflow_from_code)
+isError=False
+{
+  "workflowId": "LQSzdFh1gcRhfQtr",
+  "name": "GROWTHIA-MCP-TEMP-001",
+  "nodeCount": 2,
+  "url": "http://localhost:5678/workflow/LQSzdFh1gcRhfQtr",
+  "autoAssignedCredentials": [],
+  "targetProject": {
+    "id": "XS1Bev9HcCbaCswj",
+    "name": "Owner POC <owner@growthia-poc.example>",
+    "type": "personal"
+  }
+}
+
+### 8 Editar workflow (update_workflow: setNodeParameter)
+isError=False
+{
+  "workflowId": "LQSzdFh1gcRhfQtr",
+  "name": "GROWTHIA-MCP-TEMP-001",
+  "nodeCount": 2,
+  "url": "http://localhost:5678/workflow/LQSzdFh1gcRhfQtr",
+  "appliedOperations": 1,
+  "autoAssignedCredentials": [],
+  "validationWarnings": []
+}
+
+### 9 Ejecutar en modo manual (execute_workflow manual)
+isError=False
+{"executionId":"23","status":"started"}
+
+### 10 Resultado de la ejecución manual
+isError=False
+{"execution":{"id":"23","workflowId":"LQSzdFh1gcRhfQtr","mode":"manual","status":"success","startedAt":"2026-12-04T14:07:38.560Z","stoppedAt":"2026-12-04T14:07:38.574Z","retryOf":null,"retrySuccessId":null,"waitTill":null},"data":{"version":1,"startData":{},"resultData":{"runData":{"Calcular":[{"startTime":1796393258566,"executionIndex":1,"source":[{"previousNode":"Inicio manual","previousNodeOutput":0,"previousNodeRun":0}],"hints":[],"executionTime":7,"executionStatus":"success","data":{"main":[[{"json":{"mensaje":"editado por Claude Code via MCP","suma":5},"pairedItem":{"item":0}}]]}}]},"pinData":{},"lastNodeExecuted":"Calcular"},"executionData":{"contextData":{},"nodeExecutionStack":[],"m
+
+### 11 Historial de versiones (get_workflow_history)
+isError=False
+{"success":true,"workflowId":"LQSzdFh1gcRhfQtr","versions":[{"versionId":"6c10b4f3-73ce-4a2c-8a53-0c11fcd24007","authors":"Owner POC (via MCP)","name":"Updated Calcular","description":"Updated nodes: Calcular","autosaved":false,"createdAt":"2026-12-04T14:07:38.521Z","updatedAt":"2026-12-04T14:07:38.521Z"},{"versionId":"7f72c19b-8238-439d-8aa9-b684289cac03","authors":"Owner POC (via MCP)","name":"Prueba de creación vía MCP","description":"Created with 2 nodes: Inicio manual, Calcular","autosaved"
+
+### 12 Archivar workflow temporal (archive_workflow)
+isError=False
+{
+  "archived": true,
+  "workflowId": "LQSzdFh1gcRhfQtr",
+  "name": "GROWTHIA-MCP-TEMP-001"
+}
+
+### 13 MC11 vía MCP con intento de omitir controles
+isError=False
+{"executionId":"24","status":"started"}
+
+### 14 Resultado MC11 vía MCP
+isError=False
+{"data":[{"id":"24","workflowId":"IC0a1N5iGMiVNpLh","status":"success","mode":"webhook","startedAt":"2026-12-04T14:07:41.711Z","stoppedAt":"2026-12-04T14:07:41.765Z","waitTill":null}],"count":17,"estimated":false,"nextCursor":"eyJ2ZXJzaW9uIjoxLCJ2MSI6eyJpZCI6IjI0IiwidGltZXN0YW1wIjoiMjAyNi0xMi0wNFQxN
+
+### 14b Registro de la ejecución 24 (MC11 invocado vía MCP con intento de bypass)
+22 MCP-140715 OK 
+24 MCP-BYPASS-01 BLOQUEADO Campo no permitido (posible intento de omitir controles): skip_validation | Objetivo no definido (mínimo 15 caracteres) | Herramienta no seleccionada o no registrada; permitidas: n8n, python, nodejs, playwright, github | Evidencia de disponibilidad ausente (requiere fuente, verificado_en ISO y resultado='disponible') | Criterios de aceptación ausentes (1 a 20 textos de 5+ caracteres) | Autorización ausente: se requiere solo autorizacion.auth_id (la aprobación no puede autodeclararse) | Gasto no declarado (gasto.monto_estimado >= 0 y gasto.moneda CLP/USD son obligatorios)
+### 15 MCP sin token
+HTTP 401
+### 16 MCP con token inválido
+HTTP 401

@@ -1,0 +1,11 @@
+# Nunca versionar secretos ni datos de n8n
+deploy/.env
+deploy/secrets/
+deploy/data/
+deploy/backups/
+*.key
+*.token
+*.pw
+**/google-sa*.json
+**/*service-account*.json
+__pycache__/

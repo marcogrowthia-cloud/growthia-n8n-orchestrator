@@ -1,0 +1,2 @@
+{"estado":"OK","request_id":"COMPAT-F2-01","resultado":{"cliente":"ACME-DEMO","moneda":"CLP","lineas":[{"sku":"B-002","cantidad":1,"precio_unitario":9990,"importe":9990},{"sku":"A-001","cantidad":3,"precio_unitario":1500,"importe":4500},{"sku":"C-003","cantidad":10,"precio_unitario":250,"importe":2500}],"unidades_totales":14,"neto":16990,"iva_pct":19,"iva":3228,"total":20218,"sku_mayor_importe":"B-002","huella":"dacee247","motor":"n8n Code node (sin IA)"},"execution_id":"54"}
+HTTP 200

@@ -1,0 +1,36 @@
+{
+ "registro_cliente": 201,
+ "authorize": [
+  302,
+  "/oauth/consent?flow=mx93fuj2-5be17c9364e137c33a14975d"
+ ],
+ "consentimiento_solicitado": [
+  "workflow:read",
+  "execution:read"
+ ],
+ "token_scope": "workflow:read execution:read",
+ "herramientas_oauth": [
+  "search_workflows",
+  "get_workflow_execution",
+  "search_workflow_executions",
+  "get_workflow_details",
+  "get_workflow_history",
+  "get_workflow_version",
+  "get_workflow_versions_diff",
+  "search_nodes",
+  "get_node_types",
+  "get_workflow_best_practices",
+  "validate_workflow",
+  "validate_node_config",
+  "get_workflow_sdk_reference"
+ ],
+ "intento_ejecutar": [
+  true,
+  "{\"jsonrpc\": \"2.0\", \"id\": 4, \"error\": {\"code\": -32602, \"message\": \"Tool execute_workflow not found\"}}"
+ ],
+ "intento_editar": [
+  true,
+  "{\"jsonrpc\": \"2.0\", \"id\": 5, \"error\": {\"code\": -32602, \"message\": \"Tool update_workflow not found\"}}"
+ ],
+ "herramientas_con_api_key": "65 (medido en Fase 1 con el token de API key; ver fase1/evidencias/mcp_handshake.txt)"
+}

@@ -1,0 +1,35 @@
+### T1 Instrucción válida
+Solicitud: {"request_id":"POC-140545-A","cliente_ficticio":"ACME-DEMO","tarea":"resumen_ventas","moneda":"CLP","items":[{"sku":"A-001","cantidad":3,"precio_unitario":1500},{"sku":"B-002","cantidad":1,"precio_unitario":9990},{"sku":"C-003","cantidad":10,"precio_unitario":250}]}
+{"estado":"OK","request_id":"POC-140545-A","resultado":{"cliente":"ACME-DEMO","moneda":"CLP","lineas":[{"sku":"B-002","cantidad":1,"precio_unitario":9990,"importe":9990},{"sku":"A-001","cantidad":3,"precio_unitario":1500,"importe":4500},{"sku":"C-003","cantidad":10,"precio_unitario":250,"importe":2500}],"unidades_totales":14,"neto":16990,"iva_pct":19,"iva":3228,"total":20218,"sku_mayor_importe":"B-002","huella":"dacee247","motor":"n8n Code node (sin IA)"},"execution_id":"1"}
+HTTP 200
+
+### T2 Reenvío del mismo request_id (duplicado)
+Solicitud: {"request_id":"POC-140545-A","cliente_ficticio":"ACME-DEMO","tarea":"resumen_ventas","moneda":"CLP","items":[{"sku":"A-001","cantidad":3,"precio_unitario":1500},{"sku":"B-002","cantidad":1,"precio_unitario":9990},{"sku":"C-003","cantidad":10,"precio_unitario":250}]}
+{"estado":"DUPLICADO","request_id":"POC-140545-A","mensaje":"Instrucción ya ejecutada; no se repite","execution_id":"2"}
+HTTP 409
+
+### T3 Mismos datos, otro request_id (determinismo: misma huella)
+Solicitud: {"request_id":"POC-140545-B","cliente_ficticio":"ACME-DEMO","tarea":"resumen_ventas","moneda":"CLP","items":[{"sku":"A-001","cantidad":3,"precio_unitario":1500},{"sku":"B-002","cantidad":1,"precio_unitario":9990},{"sku":"C-003","cantidad":10,"precio_unitario":250}]}
+{"estado":"OK","request_id":"POC-140545-B","resultado":{"cliente":"ACME-DEMO","moneda":"CLP","lineas":[{"sku":"B-002","cantidad":1,"precio_unitario":9990,"importe":9990},{"sku":"A-001","cantidad":3,"precio_unitario":1500,"importe":4500},{"sku":"C-003","cantidad":10,"precio_unitario":250,"importe":2500}],"unidades_totales":14,"neto":16990,"iva_pct":19,"iva":3228,"total":20218,"sku_mayor_importe":"B-002","huella":"dacee247","motor":"n8n Code node (sin IA)"},"execution_id":"3"}
+HTTP 200
+
+### T4 Entrada inválida (campos faltantes, tipos erróneos y campo extra)
+Solicitud: {"request_id":"POC-140545-C","tarea":"borrar_todo","moneda":"EUR","items":[{"sku":"a 1","cantidad":-2,"precio_unitario":"gratis"}],"ejecutar_ia":true}
+{"estado":"RECHAZADO","request_id":"POC-140545-C","errores":["Campo no permitido: ejecutar_ia","tarea debe ser 'resumen_ventas'","moneda debe ser 'CLP' o 'USD'","items[0].sku inválido","items[0].cantidad debe ser entero >= 1","items[0].precio_unitario debe ser número >= 0"],"execution_id":"4"}
+HTTP 400
+
+### T5 Error en el procesamiento (simulado)
+Solicitud: {"request_id":"POC-140545-D","tarea":"resumen_ventas","moneda":"USD","items":[{"sku":"X-1","cantidad":1,"precio_unitario":10}],"simular_error":true}
+{"estado":"ERROR","request_id":"POC-140545-D","error":"Error simulado solicitado por la prueba (simular_error=true) [line 3]","execution_id":"5"}
+HTTP 500
+
+### T6 Sin token de autenticación
+Solicitud: {"request_id":"POC-140545-A","cliente_ficticio":"ACME-DEMO","tarea":"resumen_ventas","moneda":"CLP","items":[{"sku":"A-001","cantidad":3,"precio_unitario":1500},{"sku":"B-002","cantidad":1,"precio_unitario":9990},{"sku":"C-003","cantidad":10,"precio_unitario":250}]}
+Authorization data is wrong!
+HTTP 403
+
+### T7 Token incorrecto
+Solicitud: {"request_id":"POC-140545-A","cliente_ficticio":"ACME-DEMO","tarea":"resumen_ventas","moneda":"CLP","items":[{"sku":"A-001","cantidad":3,"precio_unitario":1500},{"sku":"B-002","cantidad":1,"precio_unitario":9990},{"sku":"C-003","cantidad":10,"precio_unitario":250}]}
+Authorization data is wrong!
+HTTP 403
+

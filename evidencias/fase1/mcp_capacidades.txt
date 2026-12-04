@@ -1,0 +1,24 @@
+### 1 Consultar workflows (search_workflows)
+isError=False
+{"data":[{"id":"IC0a1N5iGMiVNpLh","name":"GROWTHIA-MC11-POC-001","description":null,"active":true,"createdAt":"2026-12-04T14:05:33.983Z","updatedAt":"2026-12-04T14:06:47.121Z","triggerCount":1,"availableInMCP":true,"parentFolderId":null,"tags":[]},{"id":"LiktWKnHwtSCRe3A","name":"GROWTHIA-POC-001","description":null,"active":true,"createdAt":"2026-12-04T14:05:33.938Z","updatedAt":"2026-12-04T14:06:47.121Z","triggerCount":1,"availableInMCP":true,"parentFolderId":null,"tags":[]}],"count":2}
+
+### 2 Consultar detalle (get_workflow_details, detailLevel=execution)
+isError=False
+{"workflow":{"id":"LiktWKnHwtSCRe3A","name":"GROWTHIA-POC-001","active":true,"isArchived":false,"versionId":"64be1135-ba13-4b5f-a4d9-317c64f1e704","activeVersionId":"64be1135-ba13-4b5f-a4d9-317c64f1e704","triggerCount":1,"nodeCount":14,"createdAt":"2026-12-04T14:05:33.938Z","updatedAt":"2026-12-04T14:06:47.121Z","settings":{"saveManualExecutions":true,"saveDataErrorExecution":"all","saveDataSuccessExecution":"all","executionOrder":"v1","callerPolicy":"workflowsFromSameOwner","availableInMCP":true},"tags":[],"parentFolderId":null,"scopes":["execution:delete","execution:list","execution:read","execution:reveal","workflow:create","workflow:delete","workflow:disableRedaction","workflow:enableRedaction","workflow:execute","workflow:execute-chat","workflow:export","workflow:import","workflow:list","workflow:move","workflow:publish","workflow:read","workflow:share","workflow:unpublish","workflo
+
+### 3 Ejecutar workflow (execute_workflow, production, webhook)
+isError=False
+{"executionId":"22","status":"started"}
+
+### 4 Consultar resultado (get_workflow_execution, nodo Procesamiento determinista)
+isError=False
+{"execution":{"id":"22","workflowId":"LiktWKnHwtSCRe3A","mode":"webhook","status":"success","startedAt":"2026-12-04T14:07:15.376Z","stoppedAt":"2026-12-04T14:07:15.470Z","retryOf":null,"retrySuccessId":null,"waitTill":null},"data":{"version":1,"startData":{},"resultData":{"runData":{"Procesamiento determinista":[{"startTime":1796393235449,"executionIndex":5,"source":[{"previousNode":"¿Ya procesada?","previousNodeOutput":1,"previousNodeRun":0}],"hints":[],"executionTime":6,"executionStatus":"success","data":{"main":[[{"json":{"resultado":{"cliente":"SIN-CLIENTE","moneda":"USD","lineas":[{"sku":"Z-9","cantidad":2,"precio_unitario":12.5,"importe":25}],"unidades_totales":2,"neto":25,"iva_pct":19,"iva":4.75,"total":29.75,"sku_mayor_importe":"Z-9","huella":"800de483","motor":"n8n Code node (sin IA)"}},"pairedItem":{"item":0}}],[]]}}]},"pinData":{},"lastNodeExecuted":"Responder 200"},"executionData":{"contextData":{},"nodeExecutionStack":[],"metadata":{},"waitingExecution":{},"waitingExecutionSource":{},"runtimeData":{"version":1,"establishedAt":1796393235362,"source":"webhook","triggerNode":{"name":"Recibir instrucción","type":"n8n-nodes-base.webhook"},"redaction":{"version":2,"productio
+
+### 5 Supervisar ejecuciones (search_workflow_executions)
+isError=False
+{"data":[{"id":"21","workflowId":"IC0a1N5iGMiVNpLh","status":"success","mode":"webhook","startedAt":"2026-12-04T14:06:25.735Z","stoppedAt":"2026-12-04T14:06:25.786Z","waitTill":null},{"id":"20","workflowId":"IC0a1N5iGMiVNpLh","status":"success","mode":"webhook","startedAt":"2026-12-04T14:06:25.669Z","stoppedAt":"2026-12-04T14:06:25.707Z","waitTill":null},{"id":"19","workflowId":"IC0a1N5iGMiVNpLh","status":"success","mode":"webhook","startedAt":"2026-12-04T14:06:25.617Z","stoppedAt":"2026-12-04T14:06:25.653Z","waitTill":null}],"count":16,"estimated":false,"nextCursor":"eyJ2ZXJzaW9uIjoxLCJ2MSI6e
+
+### 6 Revisar errores (search_workflow_executions status=error)
+isError=False
+{"data":[],"count":0,"estimated":false,"nextCursor":null}
+

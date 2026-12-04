@@ -1,0 +1,11 @@
+### Recuperación del respaldo de Fase 1 con install.sh --restore (instancia aislada, puerto 5680) y actualización a Fase 2 con bootstrap.mjs
+--- Workflows tras restaurar + actualizar:
+['GROWTHIA-POC-001', 'GROWTHIA-MC11-POC-001', 'GROWTHIA-OP-RESUMEN-VENTAS', 'GROWTHIA-MC11-GATE-002', 'GROWTHIA-ORCHESTRATOR-001', 'GROWTHIA-ORQ-PRUEBAS-LOCAL']
+--- Filas del registro de Fase 1 conservadas:
+23 filas en growthia_poc_log; 7 autorizaciones MC11 de Fase 1
+--- request_id procesado antes del respaldo (debe ser DUPLICADO):
+{"estado":"DUPLICADO","request_id":"MCP-140715","mensaje":"Instrucción ya ejecutada; no se repite","execution_id":"25"}
+HTTP 409
+--- Solicitud nueva en la instancia recuperada:
+{"estado":"OK","request_id":"RESTORE-F2-01","resultado":{"cliente":"SIN-CLIENTE","moneda":"CLP","lineas":[{"sku":"R-1","cantidad":2,"precio_unitario":1000,"importe":2000}],"unidades_totales":2,"neto":2000,"iva_pct":19,"iva":380,"total":2380,"sku_mayor_importe":"R-1","huella":"39209180","motor":"n8n Code node (sin IA)"},"execution_id":"26"}
+HTTP 200
