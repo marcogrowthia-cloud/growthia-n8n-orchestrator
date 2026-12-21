@@ -13,6 +13,6 @@ Pruebas con datos ficticios en n8n 2.49.9 desechable. **No son casos reales, no 
 | `reversion*` | Vuelta a `ac45cf9`: gate anterior 20/20 y canal del revisor bloqueado |
 
 ZIP candidato recibido: SHA-256 `040b510f2bb968dccddac80584b12e70f39b643150e66a286b0f5523a0985b18`, 29.429 bytes.
-La prueba 11i falló en la primera corrida de GitHub Actions (alerta no vista a los 6 s); ahora espera hasta 60 s. `evasion.*` es posterior a ese ajuste.
+La prueba 11i falló en las primeras corridas de GitHub Actions: el orquestador consultaba n8n por `localhost` y se detenía en "Leer gate". Desde entonces la instalación Docker usa `127.0.0.1`.
 
 Repetir: `tests/ejecutar_aislado.sh <carpeta>`.

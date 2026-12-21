@@ -79,4 +79,5 @@ Los encargos que estén `EN_REVISION` no se entregan tras revertir. Conviene cer
 4. **El gate comprueba hashes, no la calidad del juicio.** Un revisor registrado que acepte sin mirar pasa el control.
 5. **La recepción de la ejecución la emite el gate**, no una firma del ejecutor como en el candidato, porque en n8n la operación la corre el propio gate.
 6. **La suite MC11 original (`e098c3d2…`) no se recuperó.** No se afirma haberla ejecutado.
-7. Drive y Sheets no se probaron en esta versión: el entorno aislado no tiene la cuenta de servicio.
+7. **Si el orquestador no logra leer el gate, se detiene sin procesar nada, pero no escribe una alerta en la bitácora.** Solo se ve como ejecución fallida en n8n.
+8. Drive y Sheets no se probaron en esta versión: el entorno aislado no tiene la cuenta de servicio.

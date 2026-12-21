@@ -11,7 +11,7 @@ const URL_ = (args.url || 'http://localhost:5678').replace(/\/$/, '');
 const SEC = resolve(args.secrets || './secrets');
 const WF = resolve(args.workflows || '../workflows');
 const GOOGLE_KEY = args['google-key'] || findGoogleKey();
-const INTERNAL_URL = args['internal-url'] || 'http://localhost:5678'; // URL de n8n vista desde dentro del contenedor
+const INTERNAL_URL = args['internal-url'] || 'http://127.0.0.1:5678'; // vista desde dentro del contenedor; no usar localhost: puede resolver a IPv6 y n8n escucha en IPv4
 mkdirSync(SEC, { recursive: true });
 const log = (...m) => console.log('[bootstrap]', ...m);
 const secretFile = (n) => join(SEC, n);
