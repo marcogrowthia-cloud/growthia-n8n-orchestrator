@@ -1,7 +1,7 @@
 {
  "tipo": "pruebas sintéticas con identidades DEMO-; no son casos reales ni revisión independiente",
  "n8n": "2.49.9",
- "fecha": "2026-12-21T22:46:48.436Z",
+ "fecha": "2026-12-21T23:09:36.279Z",
  "total": 42,
  "pass": 42,
  "resultados": [
@@ -232,7 +232,7 @@
    "obtenido": "RECHAZADA",
    "ok": true,
    "motivos": [
-    "PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261221-XV6T4SM): declarar correccion con error_previo, causa_raiz y cambio"
+    "PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261221-XW05CLM): declarar correccion con error_previo, causa_raiz y cambio"
    ],
    "resultado_expuesto": false
   },
@@ -347,7 +347,7 @@
    "obtenido": "RECHAZADA",
    "ok": true,
    "motivos": [
-    "PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261221-XV6T4SH): declarar correccion con error_previo, causa_raiz y cambio"
+    "PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261221-XW05CLH): declarar correccion con error_previo, causa_raiz y cambio"
    ],
    "resultado_expuesto": false
   },

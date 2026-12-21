@@ -4,12 +4,12 @@
   "esperado": "HTTP 0",
   "obtenido": "HTTP 0",
   "ok": true,
-  "ms": 7958,
+  "ms": 7952,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224648INT",
+   "id_solicitud": "GRW-20261221-230936INT",
    "proyecto": "DEMO-INTERRUPCION",
-   "fecha_creacion": "2026-12-21T22:45:48Z",
+   "fecha_creacion": "2026-12-21T23:08:36Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -41,7 +41,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:48Z",
+   "expira": "2026-12-22T11:09:36Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -51,8 +51,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224648INT",
-     "fecha": "2026-12-21T22:46:48.572Z",
+     "id": "GRW-20261221-230936INT",
+     "fecha": "2026-12-21T23:09:36.398Z",
      "proyecto": "DEMO-INTERRUPCION",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -120,12 +120,12 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:18.572Z",
-    "vence": "2026-12-21T23:46:48.572Z",
+    "emitido": "2026-12-21T23:09:06.398Z",
+    "vence": "2026-12-22T00:09:36.398Z",
     "firmas": {
-     "orquestador": "jht0RkyQbCK7uENyhp2QEM6h5dyl9i95+1HPxEsPih6v2EupgEanxRAiu/4DwZHkbbftZdx4wPDgJqAHPHnlDw==",
-     "ejecutor": "hK/NLW+/b/SY30INx6JLPL/Ss4elm2nhMvXdKOqsWAMiMjKcumHyoO2r9s4AbSNseSqeYcu907Qkll6qhRNpBQ==",
-     "contraparte": "3B6AmvekH1Y8VGcTVwPpSwRg/TALQynhDwqr0eWsdybSpzHjfoYFltjOIHjnBSY2X2bFX2s8E7PE7jm4PQngDA=="
+     "orquestador": "LvGkYC8O/O91hBg5K5khj2csTd7AsB+zQ80X2KMd2iwW3NhfBz3PKcWi/Lpw0ym0Hk3ZTykBVKahz9+z7q1DCA==",
+     "ejecutor": "FYKdJFdNFtBf/jNBEQzgIt7/E4raHJOzp0yn9ADVb+MDP46uianyBYTur+N23gt46MSxc/A2vsN1wLxCopU0Bw==",
+     "contraparte": "KPAip6tE8uraMYCdai8V/8Lt39a9Cg3CzX6SSbo9R7/ZWQwdpWOLDBCa+07U7NGin7bWoevFewy2zFnuNA+9Dw=="
     }
    }
   },

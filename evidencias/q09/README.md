@@ -9,6 +9,7 @@ Pruebas con datos ficticios en n8n 2.49.9 desechable. **No son casos reales, no 
 | `q09.*` | Pruebas negativas, revisión, JazOne y Servia: 42/42 |
 | `fase2_interrupcion.*`, `recuperacion*` | n8n reiniciado a mitad de una ejecución y recuperado |
 | `evasion.*` | Evasión 9/9 |
+| `github_actions.txt` | Las mismas suites en verde en GitHub Actions, commit `30f13ec` |
 | `actualizacion.txt` | Actualización sobre una instancia con datos previos |
 | `reversion*` | Vuelta a `ac45cf9`: gate anterior 20/20 y canal del revisor bloqueado |
 

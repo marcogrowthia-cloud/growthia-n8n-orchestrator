@@ -60,9 +60,9 @@
   "esperado": "INTEGRIDAD_FALLIDA y no procesa",
   "obtenido": "1 alerta(s)",
   "ok": true,
-  "detalle": "GROWTHIA-MC11-GATE-002: versión ec095fca-f378-48c4-ba22-9e2547d08cdf distinta de la aprobada 47572aa5-c59d-402c-a886-27486f74aa51"
+  "detalle": "GROWTHIA-MC11-GATE-002: versión dd7a20d6-cb99-4a65-a60e-43bdb1e876ea distinta de la aprobada e410243e-739c-4f96-8288-be2c5cf9b016"
  },
  {
-  "nota": "Tras restaurar, el contenido vuelve al aprobado pero el versionId cambia (77cf1c19-5965-4c24-b208-4c1229e2f5b0); el administrador debe volver a aprobarlo en orq_integridad (lo hace bootstrap.mjs)."
+  "nota": "Tras restaurar, el contenido vuelve al aprobado pero el versionId cambia (464b96a7-273f-48fa-8bc6-9fe42feb42c4); el administrador debe volver a aprobarlo en orq_integridad (lo hace bootstrap.mjs)."
  }
 ]

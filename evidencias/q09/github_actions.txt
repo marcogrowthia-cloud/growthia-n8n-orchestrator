@@ -1,0 +1,6 @@
+20/20 como se esperaba
+42/42 como se esperaba
+OK  | 09 Interrupción durante la ejecución (n8n se reinicia a mitad) | esperado HTTP 0 | obtenido HTTP 0 | Remote end closed connection without response
+1/1 como se esperaba
+1/1 como se esperaba
+9/9 como se esperaba

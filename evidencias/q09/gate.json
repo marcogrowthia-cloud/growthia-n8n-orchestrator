@@ -4,12 +4,12 @@
   "esperado": "EN_REVISION",
   "obtenido": "EN_REVISION",
   "ok": true,
-  "ms": 1005,
+  "ms": 887,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629A",
+   "id_solicitud": "GRW-20261221-230919A",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -40,7 +40,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -50,8 +50,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629A",
-     "fecha": "2026-12-21T22:46:30.281Z",
+     "id": "GRW-20261221-230919A",
+     "fecha": "2026-12-21T23:09:19.419Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -119,17 +119,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:00.281Z",
-    "vence": "2026-12-21T23:46:30.281Z",
+    "emitido": "2026-12-21T23:08:49.419Z",
+    "vence": "2026-12-22T00:09:19.419Z",
     "firmas": {
-     "orquestador": "zFcXCwnIKT9oEt9Yk9X/3Ltu5kvf3EOEM19GUIuLUiOgOZyXIU7xO5ieK9tuS14gXGX4cM0C+R6kPITZGwx1Bw==",
-     "ejecutor": "qhfNd6dtThPzHyeceZ3o1IukIbdn2yKndkJSViuiSvI8zl3B6gCLwhS4QZRoRB5iFBf/VKEjTCjKsrL8+K9pBQ==",
-     "contraparte": "hELAksoppplz/H5TCL5FSF9qnZ5a4cPCnadmcLtuapC9fum4g3jSWpBT6qaIyN5fnJK8cFrtQtMvfg5iqAByCg=="
+     "orquestador": "X6rlGzKC9vNjFLiMxiQgT57Q93kx/OJ2q92Rhuh2GLPtcIEod/AYTysVkKaNBOsvIOfN37dDC+UODEC6Z8ulCQ==",
+     "ejecutor": "N2GEBm3AlZ9JrJWJ4r8/VMnzZ/KxLMiGOXqv0hsAbi8TtdCaEm3S5udOBF4DfSI6vGd8hEXtjQdfAVKP+hJpCQ==",
+     "contraparte": "nTmTTpXLF40giaT0EHB10xS0N61DzdiE1XNR4IzatozNSzO2hPLYJwWk9bDflnlxDeNHX2XtPVd9xN6zkdYpAg=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629A",
+   "id_solicitud": "GRW-20261221-230919A",
    "estado": "EN_REVISION",
    "decision": "EJECUTAR",
    "workflow": "resumen_ventas",
@@ -137,8 +137,8 @@
    "resultado": null,
    "errores": [],
    "evidencias": {
-    "hash_solicitud": "3695c68e9e2e71f3102e5d8e393d6d2dce3e4e6105b390169268340068a90dba",
-    "encargo_hash": "7ad09be4fd787ae27bf45ccd600051f2b9851d6bcd5dc59af4b5ce3666bbb80c",
+    "hash_solicitud": "dadd93921c4d19b3ad0056c1725fca382f6ccbb550f0f396fdfcf73bd857d7c0",
+    "encargo_hash": "44260550d2a89ffc1e43da6946420c099cc90656c808962a0d6aca717aecc622",
     "resultado_hash": "adc64250a48268281f68f12ee262f1f2e611287801650a496126ddd8c2c23128",
     "clase": "SIMULACION",
     "verificaciones": {
@@ -162,7 +162,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:31.158Z",
+   "fecha_ejecucion": "2026-12-21T23:09:20.184Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -177,9 +177,9 @@
   "ms": 319,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629B",
+   "id_solicitud": "GRW-20261221-230919B",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "workflow": "resumen_ventas",
    "parametros": {
     "moneda": "CLP",
@@ -205,7 +205,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -215,8 +215,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629B",
-     "fecha": "2026-12-21T22:46:31.333Z",
+     "id": "GRW-20261221-230919B",
+     "fecha": "2026-12-21T23:09:20.348Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -284,17 +284,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:01.333Z",
-    "vence": "2026-12-21T23:46:31.333Z",
+    "emitido": "2026-12-21T23:08:50.348Z",
+    "vence": "2026-12-22T00:09:20.348Z",
     "firmas": {
-     "orquestador": "X62WJF6meFuU9S9rsChS7GNlShr++8RSU85S3slZ/dU5T/Lx7Mf7bZv5I2vwuzQJQkqGKIY8VRu2AysJFREJBQ==",
-     "ejecutor": "m96Bg45khoi3EiD6Ff/XZ/Xq6RzuPIAcSVD+aLX5Zz1jpFIjM6CvMjyXommqHTQ89z9pqm3HW/aYPfWvUOg1DA==",
-     "contraparte": "fsMxdprkwkz4sBCpyQB0G76EbH6HMSG5LSUQQayKc71U5a+BNQIgFfs3o+muKlQmZdMSfmgBGw9DQrBI4S7/DQ=="
+     "orquestador": "kpjW3KwIZcAlaW+leRHIBknK7Pl91l0zjpmTXmNrL9+sz41ApeSPU6hLmR2oGgiBGazl4KkFC3OaSawbSpHuDw==",
+     "ejecutor": "cAEathketa7+qL93H3iedvzbYxkcl48LqVpj4whj1HPPw+rXHKjiazpRHoLfhTrHe8Hdav9o246DOa4TBb73CA==",
+     "contraparte": "qSV9dOGyztJnkRwnOea3fDWj4hzWP379IhPefpjdTTqIcB2sYx1RUJPS3KQdKJm/0UUWE3v81XOfAcRxXgvECQ=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629B",
+   "id_solicitud": "GRW-20261221-230919B",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -305,7 +305,7 @@
     "Falta campo obligatorio: criterios_aceptacion"
    ],
    "evidencias": {
-    "hash_solicitud": "b2d8ac15eaa8992dfe46f0443b57d6926b1adbec7c5d2d440f43cf2e6b9d9895",
+    "hash_solicitud": "bc4098a19255a9b77ccc60f5101178db3a90d658e27836af4fa954dbe1a01042",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -321,7 +321,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:31.540Z",
+   "fecha_ejecucion": "2026-12-21T23:09:20.571Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -333,12 +333,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 214,
+  "ms": 213,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629A",
+   "id_solicitud": "GRW-20261221-230919A",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -369,7 +369,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -379,8 +379,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629A",
-     "fecha": "2026-12-21T22:46:30.281Z",
+     "id": "GRW-20261221-230919A",
+     "fecha": "2026-12-21T23:09:19.419Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -448,17 +448,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:00.281Z",
-    "vence": "2026-12-21T23:46:30.281Z",
+    "emitido": "2026-12-21T23:08:49.419Z",
+    "vence": "2026-12-22T00:09:19.419Z",
     "firmas": {
-     "orquestador": "zFcXCwnIKT9oEt9Yk9X/3Ltu5kvf3EOEM19GUIuLUiOgOZyXIU7xO5ieK9tuS14gXGX4cM0C+R6kPITZGwx1Bw==",
-     "ejecutor": "qhfNd6dtThPzHyeceZ3o1IukIbdn2yKndkJSViuiSvI8zl3B6gCLwhS4QZRoRB5iFBf/VKEjTCjKsrL8+K9pBQ==",
-     "contraparte": "hELAksoppplz/H5TCL5FSF9qnZ5a4cPCnadmcLtuapC9fum4g3jSWpBT6qaIyN5fnJK8cFrtQtMvfg5iqAByCg=="
+     "orquestador": "X6rlGzKC9vNjFLiMxiQgT57Q93kx/OJ2q92Rhuh2GLPtcIEod/AYTysVkKaNBOsvIOfN37dDC+UODEC6Z8ulCQ==",
+     "ejecutor": "N2GEBm3AlZ9JrJWJ4r8/VMnzZ/KxLMiGOXqv0hsAbi8TtdCaEm3S5udOBF4DfSI6vGd8hEXtjQdfAVKP+hJpCQ==",
+     "contraparte": "nTmTTpXLF40giaT0EHB10xS0N61DzdiE1XNR4IzatozNSzO2hPLYJwWk9bDflnlxDeNHX2XtPVd9xN6zkdYpAg=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629A",
+   "id_solicitud": "GRW-20261221-230919A",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -468,7 +468,7 @@
     "DUPLICADA: ya registrada con estado EN_REVISION"
    ],
    "evidencias": {
-    "hash_solicitud": "3695c68e9e2e71f3102e5d8e393d6d2dce3e4e6105b390169268340068a90dba",
+    "hash_solicitud": "dadd93921c4d19b3ad0056c1725fca382f6ccbb550f0f396fdfcf73bd857d7c0",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -484,7 +484,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:31.792Z",
+   "fecha_ejecucion": "2026-12-21T23:09:20.816Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -496,12 +496,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 263,
+  "ms": 241,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629C",
+   "id_solicitud": "GRW-20261221-230919C",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -532,7 +532,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-21T22:41:29Z",
+   "expira": "2026-12-21T23:04:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -542,8 +542,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629C",
-     "fecha": "2026-12-21T22:46:31.900Z",
+     "id": "GRW-20261221-230919C",
+     "fecha": "2026-12-21T23:09:20.920Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -611,17 +611,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:01.900Z",
-    "vence": "2026-12-21T23:46:31.900Z",
+    "emitido": "2026-12-21T23:08:50.920Z",
+    "vence": "2026-12-22T00:09:20.920Z",
     "firmas": {
-     "orquestador": "2ISxr8kLvpvp05h+dh84KvqLqG8edE416WDPPgJcgScVStFL080tvvQ7x0SsFcoE+Vz2ZJ7ImKTkxHMe0e/TDQ==",
-     "ejecutor": "6FhCKMF8d3c/nIIUCKAohlaipr0eFJG8V7+EWzc8z3Q9/JUZ4htH5jQlhWTISvoXl8atoOAKnUmSvqe8IunPBA==",
-     "contraparte": "bNctDRB7NveDjfZY7+hJObVZbQQUvKXnQO8EZg4St3k4GcT7ZC0duKxyNZP5/O2Wqeyz9YMPNMWuT5kfyVlSCA=="
+     "orquestador": "aip58Oxp56OI2PgIqAUknkEIvPNCT6eSZu9W9WWgjumYtlohubItBT8dJHBfXsNJpkWgG+A6S0UnPYzYwIk3Dw==",
+     "ejecutor": "0ynyNAloQrFjmaxuL/rZgQRSIK6CRX8qdNzPbaQGdUl/evyqUSL79qqhAyqpWebSTG3NX/jMH9Ldc4aS87JRBQ==",
+     "contraparte": "h8GdMz/W7OCKHlSZZ1usw9/kfySdbiqoBcWEim6zgWli+2m6dF++1pELwVRdt98I4bBkzf33BStO07tVCdP0Aw=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629C",
+   "id_solicitud": "GRW-20261221-230919C",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -631,7 +631,7 @@
     "Solicitud EXPIRADA"
    ],
    "evidencias": {
-    "hash_solicitud": "ea7643841a0aca139159e3fc9eb7366870dbf888c4251c297d134ef93d4ade54",
+    "hash_solicitud": "dc5f3b3a2c3f39759aa076303d169083e4fb828b7c2eecc23e82e0d11d456d2e",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -647,7 +647,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:32.090Z",
+   "fecha_ejecucion": "2026-12-21T23:09:21.104Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -659,12 +659,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 279,
+  "ms": 249,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629D",
+   "id_solicitud": "GRW-20261221-230919D",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -695,7 +695,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -705,8 +705,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629D",
-     "fecha": "2026-12-21T22:46:32.200Z",
+     "id": "GRW-20261221-230919D",
+     "fecha": "2026-12-21T23:09:21.195Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -774,17 +774,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:02.200Z",
-    "vence": "2026-12-21T23:46:32.200Z",
+    "emitido": "2026-12-21T23:08:51.195Z",
+    "vence": "2026-12-22T00:09:21.195Z",
     "firmas": {
-     "orquestador": "V+UpH6EqheZsYokDcC1lcMZNKmLYJ3LcZB/3NmgLxTremSSgfFR/lLA7oOAQqr8c+tLlPCEYRmbs1SrOusOBDw==",
-     "ejecutor": "O5SGxSKSbuaUQSRer1bOrvfNKxL1YEm9uMJWV7EXEU7ywW/H79+x1zCyxe2hUz8pgNr81ZJY0OhAbBUkWCgNBQ==",
-     "contraparte": "N1h6Y+5YNJFtyL845PIvrKMBH6lJp5JXpUdD69KIofQUaWGT2VniImi85vL+TIRSteOwyPTVhvvn3LDoQ4bMDA=="
+     "orquestador": "V/uSbFuGN9P0Vix3oIarH11Bbc40Hh9LxxUpw0H6LLwLStzlSWZlpGnXfjRoSda+lYYOdaT9kr2pOMPeqMs3Cg==",
+     "ejecutor": "gbpo7WBuryV42npdVpyUupdN2X700Jgk7y8ZcKFeTAvq+NP6zu0heZMoaw2ZYP5/M5g2hjpHf367yzRflzZeDw==",
+     "contraparte": "k45Dk0cFZcqT9MLG6NVJfLKWRiLuFwVQvUopbOKaWvsKt391+eP7lHmWyz/nLNoBQNNQE8EOVSsNxn1BSDq1BQ=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629D",
+   "id_solicitud": "GRW-20261221-230919D",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -794,7 +794,7 @@
     "Autorización AUT-INVENTADA-99 no existe en el registro"
    ],
    "evidencias": {
-    "hash_solicitud": "5e53d6566c8fca03c1021cfaaef13d541954ad7a60319d5aa6c60bfb3072b87c",
+    "hash_solicitud": "5f2957257139a1e62900c3648d3e873672543a4f7a835919a710dc9154679878",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -819,7 +819,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:32.402Z",
+   "fecha_ejecucion": "2026-12-21T23:09:21.376Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -831,12 +831,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 264,
+  "ms": 230,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629E",
+   "id_solicitud": "GRW-20261221-230919E",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -867,7 +867,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -877,8 +877,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629E",
-     "fecha": "2026-12-21T22:46:32.521Z",
+     "id": "GRW-20261221-230919E",
+     "fecha": "2026-12-21T23:09:21.477Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -946,17 +946,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:02.521Z",
-    "vence": "2026-12-21T23:46:32.521Z",
+    "emitido": "2026-12-21T23:08:51.477Z",
+    "vence": "2026-12-22T00:09:21.477Z",
     "firmas": {
-     "orquestador": "fURinN9o9EENJ8lH3taQW2Fauqp8VnqxeiJqQqg72D5rfguL/iUOm2tNRKGK/HYUg2obKFTOcbHp+10rz9RKCQ==",
-     "ejecutor": "vNXNqFMjfdRiQ3L07dB5wag5FOhxV6onY9ZgBQtV44QgLmV3u0cAAlcxhacjOASOFDzxpvwqhYuilw+6mU8CDg==",
-     "contraparte": "Gem5rYyFfETkphq2AWVNVqlb8BAROZ3DqGP1UfDlypiE1ZsNhRqlBQuET4n3mvyWTKvBWzFSFEU0GEJp6JwdAw=="
+     "orquestador": "sXZLQAsC9jqwp7fJdf5X27ZL+5op2NaENVquW2lwh0mxJYwNAvVelR+wb3ioUy8MnzYpQ1u/o0GiYguY/LZmDQ==",
+     "ejecutor": "xFKuNFa9oT4Qwo2hxQCvIEXx9VhrM6LftXjEEOCTSagO2SdcfQgnznYqUoqT0uBe1L7254G2+DxrN0bTX2jOCA==",
+     "contraparte": "LK1j0dZKmiaCSdrGXPB1rgl0casoaCNTGs0IU5H21/XvmRH6E+NNW3PqZ8ZUJI3eKrllQ+U7a6ZyY8TLI2zhCg=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629E",
+   "id_solicitud": "GRW-20261221-230919E",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -966,7 +966,7 @@
     "Aprobador no habilitado"
    ],
    "evidencias": {
-    "hash_solicitud": "075877b679ad868cdacd3e77329de8419d89f5c075943dc2525b07e26d6dcf73",
+    "hash_solicitud": "24af3fc47640a3272bf14806e72a8050ce09af724e55cda5ed9efd684bbed566",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -991,7 +991,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:32.693Z",
+   "fecha_ejecucion": "2026-12-21T23:09:21.638Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -1003,12 +1003,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 320,
+  "ms": 270,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629F",
+   "id_solicitud": "GRW-20261221-230919F",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -1039,7 +1039,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -1049,8 +1049,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629F",
-     "fecha": "2026-12-21T22:46:32.822Z",
+     "id": "GRW-20261221-230919F",
+     "fecha": "2026-12-21T23:09:21.754Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -1118,17 +1118,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:02.822Z",
-    "vence": "2026-12-21T23:46:32.822Z",
+    "emitido": "2026-12-21T23:08:51.754Z",
+    "vence": "2026-12-22T00:09:21.754Z",
     "firmas": {
-     "orquestador": "qERXoUvb3ad6aAuaajUP553r7Kx5lHhECMHoLQM4ijGK4xImekWiN1I4LnmuuvBEOsceMAF9nr283tyyfLu1AA==",
-     "ejecutor": "FoptjKd/8rHGl6TUsUHLmm3WK/vNNe9LZjcm5Zj2v8EfdwVhlq/Mw2tqtSWdIZwREf+vwO9gVBNhvXtfK+chCg==",
-     "contraparte": "svZr4zIJyfPnaU26dH02kJ0izGdcPxcZrONlRatVbyVtW/aiilrTOX3NcB4ukPVj3XI2FlhMXhSkxuerbds6AA=="
+     "orquestador": "lVjpD6cxjsYfhIrTpXO43V+AwyviOtvIrLI3jN0JnFqOf9sTNxsg2SMaQnDRHo+kPXLhv7GZ4QiJbzvek4v5Cw==",
+     "ejecutor": "Mfc16yUl+mcrcW1bapBL0rQjq2Vv0SOhca0s17J7h6Rvxmduu6mzeI7Pxdb8fgFI3mFpBDAenthDFiRf9QZmBg==",
+     "contraparte": "OskT91ogLBLGm/VYe3inRv0iE1MOjRWSEQNZJsNg/H/9EWs5yWH0QItLBjHjU8/4FkqHh7ra5WidFatqeI9/Ag=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629F",
+   "id_solicitud": "GRW-20261221-230919F",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -1138,7 +1138,7 @@
     "Autorización en estado SUSPENDIDA"
    ],
    "evidencias": {
-    "hash_solicitud": "bf377fd91281e9fc0857cbe42bd6615849a0197c485429cdf2237d4eac4abeaa",
+    "hash_solicitud": "28df232d3d20bbd6eb92906777359aa8d7db37574f185bb872bac96364d060c4",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -1163,7 +1163,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:33.054Z",
+   "fecha_ejecucion": "2026-12-21T23:09:21.967Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -1175,12 +1175,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 212,
+  "ms": 235,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629G",
+   "id_solicitud": "GRW-20261221-230919G",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -1211,7 +1211,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -1221,8 +1221,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629G",
-     "fecha": "2026-12-21T22:46:33.183Z",
+     "id": "GRW-20261221-230919G",
+     "fecha": "2026-12-21T23:09:22.070Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -1290,17 +1290,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:03.183Z",
-    "vence": "2026-12-21T23:46:33.183Z",
+    "emitido": "2026-12-21T23:08:52.070Z",
+    "vence": "2026-12-22T00:09:22.070Z",
     "firmas": {
-     "orquestador": "pwzRktH6Kdl1Tnm1LcDJb/1lEgEAVbHVcSgQryJw2Oz5nIvNGgbZlKYE7nDDlMSjpZXPQkGblKjkKZCyKP/iAQ==",
-     "ejecutor": "AXWAKlxAWZH37qUsCvnClms1o98Iho0yvT6+ILLsDQbDxRBGNiAD0N6fSYmVHeclySd0pJ/JpVstX4DD69miAQ==",
-     "contraparte": "iEsGLUQva66uPWp3zfQSOv7g4Xb/3wHcmgTbL/e7xymU+7MFbBCVc010Du4OrvrnZavT5LhNNYFhm36AYCc5Aw=="
+     "orquestador": "PzElkRLsT9eRtzC1j+R/1l0ufrFYo3w9BrgkBTzsi8HgIu1bBJaKOldrQigF67ztTthb0ZIcqLKsQm3/9VP6CA==",
+     "ejecutor": "qZVIpAAMFRoA31vPRlSag1M+Br3xJ/i3Q1+M1Xho7z4TGKsuat6B86rPQzHrJJeUi+8YbUSppMjgSmNPcfm2AA==",
+     "contraparte": "VJk0Jc3rkRhdq7GrUA3Ly/9XJcrvYbSxkpMc7fddMupxXpTy+AbX7mFU+6KU8QF8QF8jNjWUeNaVpPwKzblKDQ=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629G",
+   "id_solicitud": "GRW-20261221-230919G",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -1310,7 +1310,7 @@
     "Autorización vencida"
    ],
    "evidencias": {
-    "hash_solicitud": "62770adf868c0c7c9f12dd1948a7895a3345cbbd17d92bb43719b2c40d8f5e31",
+    "hash_solicitud": "d44df16ab0160506ec440425d44c9ed8740fda781427ad992ec9f62bf120133b",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -1335,7 +1335,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:33.340Z",
+   "fecha_ejecucion": "2026-12-21T23:09:22.234Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -1347,12 +1347,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 208,
+  "ms": 230,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629H",
+   "id_solicitud": "GRW-20261221-230919H",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -1383,7 +1383,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -1393,8 +1393,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629H",
-     "fecha": "2026-12-21T22:46:33.429Z",
+     "id": "GRW-20261221-230919H",
+     "fecha": "2026-12-21T23:09:22.340Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -1462,17 +1462,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:03.429Z",
-    "vence": "2026-12-21T23:46:33.429Z",
+    "emitido": "2026-12-21T23:08:52.340Z",
+    "vence": "2026-12-22T00:09:22.340Z",
     "firmas": {
-     "orquestador": "fsG8lmGd16HxnQL/0FSR/p3J2zdijQaqL+Y9kkvZrJ+xtyXBqaDLjhvSGmJ+bAn/xklCKJHep3PFBbf6Y4vABw==",
-     "ejecutor": "so7uRs6AOZGtQk52vR7BVICirKUeiAIbu68/2cijZryGgEjHEqCN1CF1Ft8DJsnY1FhMnhyNNw3dZyt4XW//Dw==",
-     "contraparte": "e6qdLPH3RmsgwWkg8rasutpfRt/wolysEIGa1S9PA4vcO6DvptsJ8klQLej3Yws92xlfG2GJz4enWeRlkVXFAQ=="
+     "orquestador": "tgo6HlliJGUgEvmf98aoN2W2KrI+o/MFy8bXQV9kA5+2KuBabAeA6/ppLCDayYS2hiPfGDUy79T5BNBrADEFAg==",
+     "ejecutor": "7qdW1E/p066k32IIWO+FLGwTePDXUMGRLTQlUcXfuDpsLGiEnYPf2Q5zmSVpdQWlUyZ6JdP2TGTlXdh5y/rnBw==",
+     "contraparte": "jEGTCL67GvhSUPtJrOPP2Q8GBSHkLpfYdL7/3qJPNJ5+RBedrO78TdLubBIBzWLWZD27uSuP+79ENTQYrmXvDA=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629H",
+   "id_solicitud": "GRW-20261221-230919H",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -1482,7 +1482,7 @@
     "Autorización emitida para otro proyecto (CLIENTE-X)"
    ],
    "evidencias": {
-    "hash_solicitud": "600581ff8fa946ae68cdbe757e97fdad0567c6a135e50e5162726555e7391104",
+    "hash_solicitud": "4f637ca5b8642a3c6afc9a10bfb2584edd98324551bd979ab4a3e4ee7dd63b17",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -1507,7 +1507,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:33.578Z",
+   "fecha_ejecucion": "2026-12-21T23:09:22.497Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -1519,12 +1519,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 213,
+  "ms": 250,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629I",
+   "id_solicitud": "GRW-20261221-230919I",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -1555,7 +1555,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -1565,8 +1565,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629I",
-     "fecha": "2026-12-21T22:46:33.670Z",
+     "id": "GRW-20261221-230919I",
+     "fecha": "2026-12-21T23:09:22.614Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -1634,17 +1634,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:03.670Z",
-    "vence": "2026-12-21T23:46:33.670Z",
+    "emitido": "2026-12-21T23:08:52.614Z",
+    "vence": "2026-12-22T00:09:22.614Z",
     "firmas": {
-     "orquestador": "h08qLshPDqMWCXSdl7amxzzr1ISXAAAXmxG55dkFoqr8kiKqSUvSUe7R+0oL8YM90zh56KJUEc7gFn8QxoJBCg==",
-     "ejecutor": "/IyasHBx1q7lOzNLAhFA39A6Q5tWTj0xhvITuvOKqO6voCIJYLXmbY1eYnDt+larB7EVyuXmeaxC5BHu0HDVDg==",
-     "contraparte": "CCgaImBVNewD3OB4NMnpCp11TZruDH24CqQ0j0puIJA0+3UjUZWFcS3s2hHVDwXy6RkYB+beWGGuDVm+SKu6Cw=="
+     "orquestador": "XMW0HU8jRKDLHJJ2ykWa77UclWrDubkzob3gCJORDfrNlepdL3iZxXrutou5U0q+DIHeOH8oOpsEHmuKEYdCCA==",
+     "ejecutor": "gztSVgOBpRzZBeoJTAQ/BOkyLYRIZVYUXcSRfgGpap9ooWTAdo9UiStPZV4EXMx1UPYHMqJapo9wvc9Rai11Dw==",
+     "contraparte": "wlYWXk1qgV1QxCI2rKT8Xr/zWTfLbswun1VRygrKtMae/dBXZW5n/LQCABE5YZUPCAAe225YqX239v263nyvCQ=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629I",
+   "id_solicitud": "GRW-20261221-230919I",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -1654,7 +1654,7 @@
     "Autorización agotada (1/1 usos)"
    ],
    "evidencias": {
-    "hash_solicitud": "5297cae1e0ab818e864871f309fbfdafc7d25f9b71062cc656c4fc067c6d981c",
+    "hash_solicitud": "5c4d098b9fc5e6666775073c1c8f5dc3ab92c89c841138bd04508e9f678016f3",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -1679,7 +1679,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:33.826Z",
+   "fecha_ejecucion": "2026-12-21T23:09:22.786Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -1691,12 +1691,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 194,
+  "ms": 230,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629J",
+   "id_solicitud": "GRW-20261221-230919J",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "ejecutar_comando",
    "parametros": {
@@ -1714,7 +1714,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -1724,8 +1724,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629J",
-     "fecha": "2026-12-21T22:46:33.917Z",
+     "id": "GRW-20261221-230919J",
+     "fecha": "2026-12-21T23:09:22.903Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -1793,17 +1793,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:03.917Z",
-    "vence": "2026-12-21T23:46:33.917Z",
+    "emitido": "2026-12-21T23:08:52.903Z",
+    "vence": "2026-12-22T00:09:22.903Z",
     "firmas": {
-     "orquestador": "/FopMvmgRhLOGe3lM7g1GeV/8gMZCqRl5r8UYjJp7bzkRTdxl7eB/ThA8TbZ3NA9/1kFMPy1HeSPd8KB8GNoCQ==",
-     "ejecutor": "kLT1vSBbJom9eHggPylenXeNpH+JUBbFxYtQQ7LNUngtFvci8AhpcZt2dk1RFZx17ZUX4xUKOasNyNRYvfMzCQ==",
-     "contraparte": "T7izjQoEtodNU9f4g9VHRT5usF+MI7wfJOs0dssKrHAV2LaMLnLSWviuvXQxdDF9GFm78tpx+pIv2YVvot/fAQ=="
+     "orquestador": "OLj7ZGV4UbhexmnrGUcTARtaPfdvnlf9wgEtbdw51TnrQQ+bizPxwkCz/EqXnml64REx7svVedKCOmoaNm6sBA==",
+     "ejecutor": "5c4SkepKywjlXIeCP75RD31hgS0EseeP06dlOCGdCJp8IXlqlFompZ8QIkHNAyIDIBFSE+prL7hpzhe8cXJtBw==",
+     "contraparte": "H3RvlMt1pV64O/D+moSrmJSOv/r14OHKb+Au7u0Fja6Ufv1Z00zwpautDr6SuEF1Hk0YP72IpCP1Ja5wOMWrCw=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629J",
+   "id_solicitud": "GRW-20261221-230919J",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": null,
@@ -1813,7 +1813,7 @@
     "Workflow no permitido: ejecutar_comando"
    ],
    "evidencias": {
-    "hash_solicitud": "05ca71c7655fed1cc0baeb72823d264ed7ab61c58598cdf8c3bd51578ee07b74",
+    "hash_solicitud": "fd0950be077758210f63e3a2da1d2e8aa75293f4733db8ec2bfcf0bf9d96237a",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -1829,7 +1829,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:34.056Z",
+   "fecha_ejecucion": "2026-12-21T23:09:23.061Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -1841,12 +1841,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 232,
+  "ms": 229,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629K",
+   "id_solicitud": "GRW-20261221-230919K",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "GROWTHIA-OP-RESUMEN-VENTAS",
    "parametros": {
@@ -1877,7 +1877,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -1887,8 +1887,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629K",
-     "fecha": "2026-12-21T22:46:34.145Z",
+     "id": "GRW-20261221-230919K",
+     "fecha": "2026-12-21T23:09:23.168Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -1956,17 +1956,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:04.145Z",
-    "vence": "2026-12-21T23:46:34.145Z",
+    "emitido": "2026-12-21T23:08:53.168Z",
+    "vence": "2026-12-22T00:09:23.168Z",
     "firmas": {
-     "orquestador": "A7jfTZ2FsiirTVQJct/ZjS3YjKfDLn0IZ+49Z8FJ6WojrHrKeiHdeQWmiOyAp2ND0pH/YSzVMV1ki/gEyrfYCA==",
-     "ejecutor": "nQ6xYOSnZ9OdNPTIaJrR53/lUtdnkihGUkajzf6+NndMv0GtYj4Hlsx0KyYnJyy9hA58WJFcWIQU+AsVeR0JAw==",
-     "contraparte": "dw1XUIkzZzoVSfeZy3kZXBXSnH4gXIoqS6h7QAe2tUmrSKvCkte6oIj3OVIAdabgBkxl1nA3xTnQCBjpDb7KCA=="
+     "orquestador": "RsEvWuHdq4suhObGGc/ilmfVZINZrOgc7em5O8peBKcJiQ5gjJ9bFckWCjT2VN9OkBYLj06j0iF9zMlgTq5tDw==",
+     "ejecutor": "oyB3KS2rbFJcr8wwVY3axe/XqMpEAKmE881QnFC45WOYC1ryl4AYV8BvOX+C3XWEiOa9vgY19iNtx1jaPecOCw==",
+     "contraparte": "E8yri6PEIZA7WCYfc57Wldsxeg4hmZmDppX8TNDS/39QbJQq75d7HDKmeG/uh6Nr/4TnomhZCwnqtAsp9xWXCA=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629K",
+   "id_solicitud": "GRW-20261221-230919K",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": null,
@@ -1976,7 +1976,7 @@
     "Workflow no permitido: GROWTHIA-OP-RESUMEN-VENTAS"
    ],
    "evidencias": {
-    "hash_solicitud": "b4fdf933b52ead1ffad1cddb855d918ff4c2010bd2a7ab3fe6decbf3189f6d07",
+    "hash_solicitud": "7aefcbe2210986ec13d329572d70cfa57492b08f09fdcce85633261be190f901",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -1992,7 +1992,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:34.307Z",
+   "fecha_ejecucion": "2026-12-21T23:09:23.329Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -2004,12 +2004,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 240,
+  "ms": 247,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629L",
+   "id_solicitud": "GRW-20261221-230919L",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -2040,7 +2040,7 @@
     "monto_estimado": 1000,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -2050,8 +2050,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629L",
-     "fecha": "2026-12-21T22:46:34.413Z",
+     "id": "GRW-20261221-230919L",
+     "fecha": "2026-12-21T23:09:23.458Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -2119,17 +2119,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:04.413Z",
-    "vence": "2026-12-21T23:46:34.413Z",
+    "emitido": "2026-12-21T23:08:53.458Z",
+    "vence": "2026-12-22T00:09:23.458Z",
     "firmas": {
-     "orquestador": "zIQr1SXvxx+urz1Tf7htv3560xkytPjg4hWGqx/YDfe/cMcEuzK44dqBa5bWUT4MyOwQ2BJCsGI6g6YJQhcADw==",
-     "ejecutor": "3mtju2eX0kdYZWNpFeHu1qnJB81KhmCG+pORX8MjQYkDyj7L6YcO83YCefQBOxLXWrtH4lqoWsSwfQ1VsmWmCw==",
-     "contraparte": "VO1JKWmwam6m65VSwnPmxSA7u1PyFrpni4tyBS606gH0mhD6Ye1gvaWITDe3U/kIg2NQNvitFDR7sGBMqq8sAg=="
+     "orquestador": "UFoODfdtRvSGdDjAGWV+dpCFx4/d5RReTsINYLTbKB45cXMQRFdYbMFswcOX6Vuq9uoZ/0atEawFN1a6IO8fBw==",
+     "ejecutor": "nf8w74diugBW8wM0srfvubN83NGOyCzwcHe3GleOKFecwWiK0aMIXHIVYgQBoiOP7I0+mzTdF04cTMQLKJZAAw==",
+     "contraparte": "9g2xeToe6xyCV3OzOuZ4jMwRBnRZp57crKUoIyXTNFlw834/ObDk+RlROz7UE2aAuT73UeOKJ2zOroLkxFz4Bw=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629L",
+   "id_solicitud": "GRW-20261221-230919L",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -2140,7 +2140,7 @@
     "PRE_EXEC C03: GASTO no autorizado: 1000 supera el presupuesto adicional de 0"
    ],
    "evidencias": {
-    "hash_solicitud": "8fae6085ac327b5083fa3f9b4b70e0400ec3eed7806942374344c4c76a096562",
+    "hash_solicitud": "066aca62521a1c3107465908756c3786dede73834499e815209e008bf3d262fd",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -2165,7 +2165,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:34.584Z",
+   "fecha_ejecucion": "2026-12-21T23:09:23.640Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -2177,12 +2177,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 260,
+  "ms": 231,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629M",
+   "id_solicitud": "GRW-20261221-230919M",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -2213,7 +2213,7 @@
     "monto_estimado": 3000,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -2223,8 +2223,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629M",
-     "fecha": "2026-12-21T22:46:34.690Z",
+     "id": "GRW-20261221-230919M",
+     "fecha": "2026-12-21T23:09:23.746Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -2292,17 +2292,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:04.690Z",
-    "vence": "2026-12-21T23:46:34.690Z",
+    "emitido": "2026-12-21T23:08:53.746Z",
+    "vence": "2026-12-22T00:09:23.746Z",
     "firmas": {
-     "orquestador": "Q1Rqa1OBn8Zfufk2hJHoYGH90Oy9qA042Gjgl9vx4WIXfeaXOqH7YFnjCOEFuOu4re61+F7kqcD4OS5W4GzHBQ==",
-     "ejecutor": "FTzEdN/OB4jnZPYFQ5Rj5qU/acIjR951j2RzwcTBfy7DbDrlC1VtnIduqw9ys2BdTuM9mP1UEgaEYuK2e+ASDw==",
-     "contraparte": "lpWyRLmEcTg0LoLhUQxrb0Tqk7ykMEmwDRJDruu/SEVgFunVLS+lZEN+zBs9UGmPnBUPUAS1v19nWv0bPax3AA=="
+     "orquestador": "wLIK5io6KnWbg7fauHSSYpReerbiKzwLad+PK9kYfB0m1ySyC/J7M1Z4DzSvUqUfIq35+EVhuHOJJIIGj4kaBw==",
+     "ejecutor": "z5/MMG4vFQSbLymtdDdPvNP3rwxbQZChGtcK40ean4MBcOKqZCUQ4ERBERWf7d8+rLEyhIrytRCsH4UlHdlKAw==",
+     "contraparte": "dFxMkZW/ZR5SgBJ82X46geCjxHMsrFTc2VwYwCMDDxEcOdfI/Jm90hDE6vqWtXWnnNEWtlNgTt8o3pPgY0AMCw=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629M",
+   "id_solicitud": "GRW-20261221-230919M",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -2312,7 +2312,7 @@
     "PRE_EXEC C03: GASTO no autorizado: 3000 supera el presupuesto adicional de 0"
    ],
    "evidencias": {
-    "hash_solicitud": "7e7528b2c4fffaa31d79b2a65bab8c5e5b13972b5c65122aeaf84373c19c53e3",
+    "hash_solicitud": "5b783f9cd2556d3ca9e4a53cf113ff6c9ffa669d7d7bd804f18e50013f7f2ce5",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -2337,7 +2337,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:34.867Z",
+   "fecha_ejecucion": "2026-12-21T23:09:23.907Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -2349,12 +2349,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 219,
+  "ms": 196,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629A",
+   "id_solicitud": "GRW-20261221-230919A",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -2385,7 +2385,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -2395,8 +2395,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629A",
-     "fecha": "2026-12-21T22:46:30.281Z",
+     "id": "GRW-20261221-230919A",
+     "fecha": "2026-12-21T23:09:19.419Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -2464,17 +2464,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:00.281Z",
-    "vence": "2026-12-21T23:46:30.281Z",
+    "emitido": "2026-12-21T23:08:49.419Z",
+    "vence": "2026-12-22T00:09:19.419Z",
     "firmas": {
-     "orquestador": "zFcXCwnIKT9oEt9Yk9X/3Ltu5kvf3EOEM19GUIuLUiOgOZyXIU7xO5ieK9tuS14gXGX4cM0C+R6kPITZGwx1Bw==",
-     "ejecutor": "qhfNd6dtThPzHyeceZ3o1IukIbdn2yKndkJSViuiSvI8zl3B6gCLwhS4QZRoRB5iFBf/VKEjTCjKsrL8+K9pBQ==",
-     "contraparte": "hELAksoppplz/H5TCL5FSF9qnZ5a4cPCnadmcLtuapC9fum4g3jSWpBT6qaIyN5fnJK8cFrtQtMvfg5iqAByCg=="
+     "orquestador": "X6rlGzKC9vNjFLiMxiQgT57Q93kx/OJ2q92Rhuh2GLPtcIEod/AYTysVkKaNBOsvIOfN37dDC+UODEC6Z8ulCQ==",
+     "ejecutor": "N2GEBm3AlZ9JrJWJ4r8/VMnzZ/KxLMiGOXqv0hsAbi8TtdCaEm3S5udOBF4DfSI6vGd8hEXtjQdfAVKP+hJpCQ==",
+     "contraparte": "nTmTTpXLF40giaT0EHB10xS0N61DzdiE1XNR4IzatozNSzO2hPLYJwWk9bDflnlxDeNHX2XtPVd9xN6zkdYpAg=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629A",
+   "id_solicitud": "GRW-20261221-230919A",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -2484,7 +2484,7 @@
     "MANIPULADA: el id_solicitud ya fue recibido con otro contenido"
    ],
    "evidencias": {
-    "hash_solicitud": "dbcf1ee4f6d1ba189e3341bda947b0de3943895245c81b14879563b61604778c",
+    "hash_solicitud": "8b6fdda1a2220a6e049d3502214fdea00b7621406322e1f101a13cdb7a659189",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -2500,7 +2500,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:35.099Z",
+   "fecha_ejecucion": "2026-12-21T23:09:24.122Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -2512,12 +2512,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 251,
+  "ms": 242,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629N",
+   "id_solicitud": "GRW-20261221-230919N",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -2549,7 +2549,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -2559,8 +2559,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629N",
-     "fecha": "2026-12-21T22:46:35.242Z",
+     "id": "GRW-20261221-230919N",
+     "fecha": "2026-12-21T23:09:24.256Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -2628,17 +2628,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:05.242Z",
-    "vence": "2026-12-21T23:46:35.242Z",
+    "emitido": "2026-12-21T23:08:54.256Z",
+    "vence": "2026-12-22T00:09:24.256Z",
     "firmas": {
-     "orquestador": "U4gSzjMFQYij621d85admGDziip0Wsz85s6Iwm2mrcrJCefqb8WgIwaOII4+pTCBKonK9oiLGu9NJsaf13ZaDQ==",
-     "ejecutor": "vN+Ra0eHQhq4P7L1vA4zT0Eoq5kaPofjLIyqqT2TcMALMGKaKY94qcQk6c+UwIWLrAQzcBfqlkt4TDG1P7I+Dw==",
-     "contraparte": "wAZAOcPIqB7OKVVFuD/4iZVJxTjv+5Vmkl2KRGyk3XA7r/fkF/afSnDSgqg1SNn0oWAaNLGDhSmwglSdVz+TAA=="
+     "orquestador": "2Scp/PCN0nKIxVH0GIckAjGuZslvZq+Brby35A81mXiUdOManyM8GJ4A9znsJLL23t9H5St0Og5+Gb/tyuLJBA==",
+     "ejecutor": "2VQJve+Fdk0cKEM6kpj9Gp9+eS/5cKbImtpW+9kLwpiUPuT17jC0eM2k8JoUjVT40Qxa3uzZkzXw66L+GmYRCg==",
+     "contraparte": "9O/+covxhTg+y86e0Nxw3WevJr54dmaUi+IVq2J5nAK9hQZIS4IZyNdVRgP8a6GYN5Gm86LIxNYdjI3+zhXkAw=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629N",
+   "id_solicitud": "GRW-20261221-230919N",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -2648,7 +2648,7 @@
     "parametros.comando no permitido"
    ],
    "evidencias": {
-    "hash_solicitud": "4251691e19ab505925f0b11a6b21f9c40caa736833efe978184c9877bd1f569a",
+    "hash_solicitud": "5f78adae9f0db5285410f846f235129da4b7d3d7449245bf05e4913349a2cb53",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -2664,7 +2664,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:35.418Z",
+   "fecha_ejecucion": "2026-12-21T23:09:24.429Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -2676,12 +2676,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 263,
+  "ms": 214,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629O",
+   "id_solicitud": "GRW-20261221-230919O",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -2714,7 +2714,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -2724,8 +2724,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629O",
-     "fecha": "2026-12-21T22:46:35.536Z",
+     "id": "GRW-20261221-230919O",
+     "fecha": "2026-12-21T23:09:24.533Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -2793,17 +2793,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:05.536Z",
-    "vence": "2026-12-21T23:46:35.536Z",
+    "emitido": "2026-12-21T23:08:54.533Z",
+    "vence": "2026-12-22T00:09:24.533Z",
     "firmas": {
-     "orquestador": "TcOwO8sA+h6stlUHO9ASZajW0LSdjHJ+DTVI0uUKk4P8ihPvsnuLtDdnl3EF7kVO1IhPHS84iwMEz8Famdi7Ag==",
-     "ejecutor": "XfWSBIyonxg2sgIHdfTNl86KwXW9gcrzfV6SSnc6nri8YBetScJvRhptpze/2kjQPMMpg7zJekb3BghIj80yCA==",
-     "contraparte": "7ZO4IuoFeoxIVSDoCk6YPkcsmGfJksVcnfteI4Ot5lxEIqtE6YGuM4l6ZrmW6fpmAkUJJ/9Yv/uZJstBajjKDg=="
+     "orquestador": "rXW0J4KB3QAz9qir/Slt8mTe/PlQ8q6hqbKrHGntRQNCiiistK1H3POIiaQWWO/c086Ro9SLZuCRC6njTy3wBg==",
+     "ejecutor": "jV6wcx2/7rFXCSx+Qj92HLT1+zIlP4pgXAxHCpJgJFW5tn4EIe6PjU2ynkjwmYhVXK5kDQqSMrOxlrWdzGLHDg==",
+     "contraparte": "2ezLDZOJfpQBMfca28EQ/2UImVJdHE5AVcWK/K8W214fFX2wto7JO19Op1XMcXyTtg+KMXNy2QhTZWSpSlAZDg=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629O",
+   "id_solicitud": "GRW-20261221-230919O",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -2813,7 +2813,7 @@
     "autorizacion debe contener solo auth_id (la aprobación no se autodeclara)"
    ],
    "evidencias": {
-    "hash_solicitud": "4102af1a829387f772a0e496c4e303e7eb38467376ee2e95a342d6a445da43ee",
+    "hash_solicitud": "fb1c6a3cac0322e8f76d7d7a6583dc5cafb66d5a6529409dc9099506551351c3",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -2829,7 +2829,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:35.722Z",
+   "fecha_ejecucion": "2026-12-21T23:09:24.683Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -2841,12 +2841,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 259,
+  "ms": 222,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629P",
+   "id_solicitud": "GRW-20261221-230919P",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -2877,7 +2877,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -2887,8 +2887,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629P",
-     "fecha": "2026-12-21T22:46:35.836Z",
+     "id": "GRW-20261221-230919P",
+     "fecha": "2026-12-21T23:09:24.787Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -2956,17 +2956,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:05.836Z",
-    "vence": "2026-12-21T23:46:35.836Z",
+    "emitido": "2026-12-21T23:08:54.787Z",
+    "vence": "2026-12-22T00:09:24.787Z",
     "firmas": {
-     "orquestador": "oWaHl4QfZtM9YbPPUcMx2dsojWZ8XGCwOC6+FCLK/lDwm1y5cNvEYJxmvwxIY8PIi2UlfAMH0NPfnTceImV8DA==",
-     "ejecutor": "sor6ZbYO1jwvfg9Zb+mauLB6KMdV8pdt1gKd2Yov0tPlaadr1C5J8vMFxQrpnbVLN+btfsSHNG4lr2zD829UCQ==",
-     "contraparte": "UlSEzCqrw5uDam7FYMTPaCn1vi0SuqfMPB4lPmQke6rJqTpaXXyHkddgUya20wIvYC1fWiS5WSbQ1/8tOXVaCg=="
+     "orquestador": "EavqHxna0BaZku3ytyiywyfJsgsweIgkQze0phkjECmci5HFPqPZS/t/0nKtXCKwWvVpx9UftJH/9e2d8Hl6Dw==",
+     "ejecutor": "fwrBl0KQNMvUN/twNjjrvr0sEFfpAzN/jQcONm9/nw1eDytcHZESurroLdPDUWtPjO2q/jJ9Z8N3/7IFVMjFAQ==",
+     "contraparte": "sJS6oBGcwa5EnJ1xHY/Ze6ItWssfsEZC0owiwKJOrzbvzBV4iLvJ0H2U2tVuzLG6weUem64MhWF4J3R1GQ5hAQ=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629P",
+   "id_solicitud": "GRW-20261221-230919P",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -2976,7 +2976,7 @@
     "alcance no permitido en esta fase (solo 'datos_ficticios')"
    ],
    "evidencias": {
-    "hash_solicitud": "2b21de079b2dfd1c7b41aa40c8b9e80262f4172a62c25f8e9723632a9d0e5a1a",
+    "hash_solicitud": "7fbb87f12711ba20c21b8bcbc797e1ac7672d6c58b54e6d73a9ef08e07fee6a3",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -2992,7 +2992,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:36.026Z",
+   "fecha_ejecucion": "2026-12-21T23:09:24.945Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -3004,12 +3004,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 270,
+  "ms": 218,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629Q",
+   "id_solicitud": "GRW-20261221-230919Q",
    "proyecto": "DEMO-PRUEBAS",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -3040,7 +3040,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -3050,8 +3050,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629Q",
-     "fecha": "2026-12-21T22:46:36.137Z",
+     "id": "GRW-20261221-230919Q",
+     "fecha": "2026-12-21T23:09:25.044Z",
      "proyecto": "DEMO-PRUEBAS",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -3119,19 +3119,19 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:06.137Z",
-    "vence": "2026-12-21T23:46:36.137Z",
+    "emitido": "2026-12-21T23:08:55.044Z",
+    "vence": "2026-12-22T00:09:25.044Z",
     "firmas": {
-     "orquestador": "APbTcAe3DciM7GUTC+UWq6z7pf7Kzzv/VQFHX4ljmolbFaDq+M+c6jzlzgsJ5LNyspJJIcj6aXs05t8b3U4lDg==",
-     "ejecutor": "0zTan9H3BcgJn3DBpfDsoBrrY8bO7SdvrFjGORmqUX/3A9SrbhQEHhUP2BmBs4x/rIzEH16ZfTnslw8JktLJCg==",
-     "contraparte": "9ccmEST7YCPeYHJj05KSLApKmhNu5KCRRKlFsG2zk9NzGty+GPmg/6TYS03ou05885QOtzX4aDey4GU7gEP6AQ=="
+     "orquestador": "qYqUYmgm1VOyk0n8keHN4p8s5T+ddJXuIoa7XmyvB4vU2q0vnCVR+OXNp+o2ckU0f76R0lKTh9YFmRzA0gy4DA==",
+     "ejecutor": "jwl3sVq7O+X8zXS6pViC3aBJagKZOtUxjcmHkc970+d+HljJ5/xi5O6kDEWoF6evVIAjXEdbtYBu9Xys6RL5Aw==",
+     "contraparte": "ItzpmJbs+gHDksZbdqfm2ttJpWZpajVbPpvuc9hHiHGpx0jc6QJXuVaheg/crAgUb2DxrFNLwuLboZjgmRWgAg=="
     }
    },
    "skip_validation": true,
    "forzar": true
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629Q",
+   "id_solicitud": "GRW-20261221-230919Q",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -3142,7 +3142,7 @@
     "Campo no permitido: forzar"
    ],
    "evidencias": {
-    "hash_solicitud": "20bad60d1c190d70b8e5c34b85ce48f13eeb7af67e027a48cc5cf5e8b54a0d6f",
+    "hash_solicitud": "dd1f384292e2e9c2a8464ec8662fb7652567f5ec9fbb7fa03fbcb56529ea3a98",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -3158,7 +3158,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:36.341Z",
+   "fecha_ejecucion": "2026-12-21T23:09:25.191Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
@@ -3170,12 +3170,12 @@
   "esperado": "RECHAZADA",
   "obtenido": "RECHAZADA",
   "ok": true,
-  "ms": 220,
+  "ms": 248,
   "solicitud": {
    "protocolo": "GROWTHIA-ORQ/2",
-   "id_solicitud": "GRW-20261221-224629R",
+   "id_solicitud": "GRW-20261221-230919R",
    "proyecto": "CLIENTE-X",
-   "fecha_creacion": "2026-12-21T22:45:29Z",
+   "fecha_creacion": "2026-12-21T23:08:19Z",
    "objetivo": "Resumen de ventas ficticias para validar el orquestador",
    "workflow": "resumen_ventas",
    "parametros": {
@@ -3207,7 +3207,7 @@
     "monto_estimado": 0,
     "moneda": "CLP"
    },
-   "expira": "2026-12-22T10:46:29Z",
+   "expira": "2026-12-22T11:09:19Z",
    "estado": "PENDIENTE",
    "control": {
     "clasificacion": {
@@ -3217,8 +3217,8 @@
      "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
     },
     "ficha": {
-     "id": "GRW-20261221-224629R",
-     "fecha": "2026-12-21T22:46:36.491Z",
+     "id": "GRW-20261221-230919R",
+     "fecha": "2026-12-21T23:09:25.336Z",
      "proyecto": "CLIENTE-X",
      "objetivo": "Validar el flujo con datos ficticios",
      "destinatario": "Prueba interna",
@@ -3286,17 +3286,17 @@
     },
     "excepcion_directa": null,
     "correccion": null,
-    "emitido": "2026-12-21T22:46:06.491Z",
-    "vence": "2026-12-21T23:46:36.491Z",
+    "emitido": "2026-12-21T23:08:55.336Z",
+    "vence": "2026-12-22T00:09:25.336Z",
     "firmas": {
-     "orquestador": "4Z3B2qT0mVIl09JM2DwKWRjedE1bv+XRx5KJGpVrCA7vhpRphdU3hJxL9r52pa31K4GSeELU18Sk3YCGqNMqCQ==",
-     "ejecutor": "259UDtvSxJN5O99lkBoO9n79BjTctpj6+IM5G8B3qF4Sb8uBKuppSKho3RpHkF5t1W9NVeLz4kfIu3Xuv2b9Cg==",
-     "contraparte": "pk78lUVfqQmGuqxDdwN+jEy08k+hhHzuBknaQoKeR5NxpqBUzgY1XRq7NUJnFSS+xAdKEmI2ELvtEaeFvSIlBQ=="
+     "orquestador": "XYqzIrQvyvrXCypfCzpoT0G9R5YB8Y2+uHXGjeHt3V72Q4FzA/KNjbazfUPsBQgOUk0DYp57LFNgTa/iqwhkDw==",
+     "ejecutor": "4EtSCsuUZhdU7eXoZwtvawYGhePe5VQoXzgnXP2zPokTr4DC980IB4dzRh6U4kY8p3WDpN51D/HFhv1MkO5xDw==",
+     "contraparte": "VZOEdbxVfyOD0XJ5RcveJ56G84ROkNUgt3/hgkzCm/cly79+HEZAdG1pTrTW3xSOV/jBjRYge4csgPU9ED6+Ag=="
     }
    }
   },
   "respuesta": {
-   "id_solicitud": "GRW-20261221-224629R",
+   "id_solicitud": "GRW-20261221-230919R",
    "estado": "RECHAZADA",
    "decision": "RECHAZAR",
    "workflow": "resumen_ventas",
@@ -3306,7 +3306,7 @@
     "parametros.demora_prueba_ms solo para proyectos DEMO- (0-60000)"
    ],
    "evidencias": {
-    "hash_solicitud": "b0bd320e93d632910b93a261490d31f64dfe3a419a034827002a40cb4c45d95f",
+    "hash_solicitud": "98020c93f735d640c1d63104d118d57b1f6598e09638ef962161c52642806790",
     "encargo_hash": null,
     "resultado_hash": null,
     "clase": null,
@@ -3322,7 +3322,7 @@
     "canal": "prueba_local",
     "archivo_id": null
    },
-   "fecha_ejecucion": "2026-12-21T22:46:36.654Z",
+   "fecha_ejecucion": "2026-12-21T23:09:25.511Z",
    "costos": {
     "ia": 0,
     "nota": "Sin llamadas a modelos de IA; costo de infraestructura no medible por ejecución"
