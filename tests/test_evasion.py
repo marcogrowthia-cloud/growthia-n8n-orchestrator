@@ -58,8 +58,11 @@ for n in g2['nodes']:
 c, j = adm.api('PUT', f"/workflows/{W['GROWTHIA-MC11-GATE-002']}", {k: g2[k] for k in ('name', 'nodes', 'connections', 'settings')})
 adm.api('POST', f"/workflows/{W['GROWTHIA-MC11-GATE-002']}/activate")
 adm.rest('PATCH', '/rest/mcp/workflows/toggle-access', {"availableInMCP": True, "workflowIds": [W['GROWTHIA-ORCHESTRATOR-001']]})
-e, t = m.tool('execute_workflow', {"workflowId": W['GROWTHIA-ORCHESTRATOR-001'], "executionMode": "manual"}); time.sleep(6)
-alerts = [r for r in adm.rows('orq_log') if r['evento'] == 'INTEGRIDAD_FALLIDA']
+alertas = lambda: [r for r in adm.rows('orq_log') if r['evento'] == 'INTEGRIDAD_FALLIDA']
+previas = len(alertas())
+e, t = m.tool('execute_workflow', {"workflowId": W['GROWTHIA-ORCHESTRATOR-001'], "executionMode": "manual"}); limite = time.time() + 60
+while len(alerts := alertas()) <= previas and time.time() < limite: time.sleep(2)   # el orquestador corre en segundo plano
+alerts = alerts[previas:]
 rec("11i Propietario modifica el gate (agrega a Marco como aprobador): el orquestador lo detecta", "INTEGRIDAD_FALLIDA y no procesa", f"{len(alerts)} alerta(s)", len(alerts) > 0, alerts[-1]['detalle'] if alerts else t[:200])
 # restaurar la versión aprobada
 c, j = adm.api('PUT', f"/workflows/{W['GROWTHIA-MC11-GATE-002']}", {k: g[k] for k in ('name', 'nodes', 'connections', 'settings')})
