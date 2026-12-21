@@ -1,0 +1,2 @@
+OK  | 10b Recuperación posterior (>2 min): reejecuta con nuevo ticket | esperado EN_REVISION | obtenido EN_REVISION | 
+1/1 como se esperaba

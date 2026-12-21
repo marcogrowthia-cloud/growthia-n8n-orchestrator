@@ -1,0 +1,11 @@
+gate_mc11_candidato_v2.mjs: OK
+gate_mc11_candidato_v2_test.mjs: OK
+gate_medular_c01_c07.mjs: OK
+gate_original.mjs: OK
+gate_refuerzo_anterior.mjs: OK
+gate_refuerzo_anterior_test.mjs: OK
+  "total": 70,
+  "pass": 70,
+positivo GO; 9/9
+  "total": 22,
+  "pass": 22,

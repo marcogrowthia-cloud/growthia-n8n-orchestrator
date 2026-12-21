@@ -9,7 +9,7 @@
     "responseMode": "responseNode",
     "options": {}
    },
-   "id": "8fbb7d30-f968-4d3b-b17f-58d616d6274f",
+   "id": "7e6be061-c65f-503e-bbee-99d6162a356a",
    "name": "Recibir prueba",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2.2,
@@ -17,7 +17,7 @@
     0,
     300
    ],
-   "webhookId": "16e32be3-de37-480f-939a-97ee2dae088c",
+   "webhookId": "68d5df8f-3c11-56f7-8a2d-8b44e17d4bdc",
    "credentials": {
     "httpHeaderAuth": {
      "id": "__CRED_HARNESS_ID__",
@@ -29,7 +29,7 @@
    "parameters": {
     "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { solicitud: b.solicitud ?? null, error_parseo: null, meta: { canal: 'prueba_local', archivo_id: null } } }];"
    },
-   "id": "d866cf95-a372-4848-bb7a-79e4bd7b5a4f",
+   "id": "61a99746-f792-5598-abe5-0dbd25ac5f5c",
    "name": "Armar entrada",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -51,7 +51,7 @@
      "waitForSubWorkflow": true
     }
    },
-   "id": "b4cba44a-0691-4736-9319-cce027df82ac",
+   "id": "d8fa1593-e9cf-532a-95e3-0d767e0181d0",
    "name": "Ejecutar gate MC11",
    "type": "n8n-nodes-base.executeWorkflow",
    "typeVersion": 1.2,
@@ -69,7 +69,7 @@
      "responseCode": 200
     }
    },
-   "id": "75ecc779-c07c-4d28-b448-2b624a488f1e",
+   "id": "abe47b58-4361-5322-a282-622ab2208194",
    "name": "Responder",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.5,

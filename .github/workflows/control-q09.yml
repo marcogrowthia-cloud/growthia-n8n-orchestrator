@@ -1,0 +1,49 @@
+# Valida el control Q09 en cada pull request. Es verificación técnica, NO la revisión independiente:
+# esa la exige el ruleset de main (docs/CONTROL_Q09.md, "Revisión en GitHub") con una cuenta distinta de la del autor.
+name: control-q09
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: control-q09-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  nucleo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with: { node-version: 24 }
+      - name: Integridad del candidato Q09
+        run: cd control/candidato-q09 && sha256sum -c SHA256SUMS
+      - name: Regresión del candidato (70), refuerzo (9) y verificador canónico (22)
+        run: |
+          cd control/candidato-q09
+          node gate_mc11_candidato_v2_test.mjs | grep -E '"(total|pass)"'
+          node gate_refuerzo_anterior_test.mjs | tail -1
+          node gate_original.mjs --self-test | grep -E '"(total|pass)"'
+      - name: Pruebas del núcleo
+        run: node --test control/pruebas/nucleo.test.mjs
+      - name: Los workflows publicados coinciden con su fuente
+        run: python3 workflows/gen2.py workflows/snippets2.js workflows/fase2 && git diff --exit-code -- workflows
+  n8n-aislado:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with: { node-version: 24 }
+      - name: Imagen oficial de n8n fijada por digest
+        run: |
+          docker pull -q ghcr.io/n8n-io/n8n@sha256:ad0b4e4601b7bdc1bcf21aa19532001536e6db37410854a5bd8558351f08eeea
+          docker tag ghcr.io/n8n-io/n8n@sha256:ad0b4e4601b7bdc1bcf21aa19532001536e6db37410854a5bd8558351f08eeea n8nio/n8n:2.49.9
+      - name: Suites completas en un n8n desechable
+        run: tests/ejecutar_aislado.sh evidencias-ci
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: evidencias-q09, path: evidencias-ci, retention-days: 30 }

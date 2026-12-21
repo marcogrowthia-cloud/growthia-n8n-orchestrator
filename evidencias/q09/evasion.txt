@@ -1,0 +1,10 @@
+OK  | 11a Clave operativa intenta modificar el gate | 403 | {'message': 'Forbidden'}
+OK  | 11b Clave operativa intenta desactivar el gate | 403 | {'message': 'Forbidden'}
+OK  | 11c Clave operativa intenta crear una autorización | 403 | {'message': 'Forbidden'}
+OK  | 11d Clave operativa intenta listar credenciales | 403 | {'message': 'Forbidden'}
+OK  | 11e Canal de pruebas sin token | 403 | 
+OK  | 11f MCP (propietario) ejecuta la operación directamente con ticket falso | iniciado: {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Tr | {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Trigger, Form Trigger, Chat Trigger, Manual Trigger."}
+OK  | 11g MCP (propietario) ejecuta el gate directamente con solicitud inválida | iniciado: {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Tr | {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Trigger, Form Trigger, Chat Trigger, Manual Trigger."}
+OK  | 11h Workflow ajeno llama a la operación (política de llamadas + ticket) | estado error;  | {"message": "Forbidden"}
+OK  | 11i Propietario modifica el gate (agrega a Marco como aprobador): el orquestador lo detecta | 1 alerta(s) | GROWTHIA-MC11-GATE-002: versión 5a274a42-5731-4057-83d1-dda4868fe7e0 distinta de la aprobada e7040614-717f-4f7c-8111-a3f2a51b6cb0
+9/9 como se esperaba

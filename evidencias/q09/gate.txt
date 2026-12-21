@@ -1,0 +1,22 @@
+autorizaciones sembradas por el administrador: {'success': True, 'insertedRows': 8}
+OK  | 01 Solicitud válida: se ejecuta y el resultado queda retenido | esperado EN_REVISION | obtenido EN_REVISION | 
+OK  | 02 Solicitud incompleta (sin objetivo ni criterios) | esperado RECHAZADA | obtenido RECHAZADA | Falta campo obligatorio: objetivo; Falta campo obligatorio: criterios_aceptacion
+OK  | 03 Solicitud duplicada (reenvío idéntico de 01) | esperado RECHAZADA | obtenido RECHAZADA | DUPLICADA: ya registrada con estado EN_REVISION
+OK  | 04 Solicitud expirada | esperado RECHAZADA | obtenido RECHAZADA | Solicitud EXPIRADA
+OK  | 05a No autorizada: autorización inexistente | esperado RECHAZADA | obtenido RECHAZADA | Autorización AUT-INVENTADA-99 no existe en el registro
+OK  | 05b No autorizada: aprobada por Marco (solo Miguel aprueba) | esperado RECHAZADA | obtenido RECHAZADA | Aprobador no habilitado
+OK  | 05c No autorizada: autorización suspendida | esperado RECHAZADA | obtenido RECHAZADA | Autorización en estado SUSPENDIDA
+OK  | 05d No autorizada: autorización vencida | esperado RECHAZADA | obtenido RECHAZADA | Autorización vencida
+OK  | 05e No autorizada: autorización de otro proyecto | esperado RECHAZADA | obtenido RECHAZADA | Autorización emitida para otro proyecto (CLIENTE-X)
+OK  | 05f No autorizada: autorización agotada | esperado RECHAZADA | obtenido RECHAZADA | Autorización agotada (1/1 usos)
+OK  | 06a Workflow no permitido (ejecutar_comando) | esperado RECHAZADA | obtenido RECHAZADA | Workflow no permitido: ejecutar_comando
+OK  | 06b Workflow no permitido (ID interno de n8n) | esperado RECHAZADA | obtenido RECHAZADA | Workflow no permitido: GROWTHIA-OP-RESUMEN-VENTAS
+OK  | 07a Gasto no autorizado (1.000 CLP con tope 0) | esperado RECHAZADA | obtenido RECHAZADA | Gasto no autorizado: 1000 CLP (máximo 0 CLP); PRE_EXEC C03: GASTO no autorizado: 1000 supera el presupuesto adicional de 0
+OK  | 07b Gasto con tope autorizado de 5.000: lo impide el presupuesto adicional 0 | esperado RECHAZADA | obtenido RECHAZADA | PRE_EXEC C03: GASTO no autorizado: 3000 supera el presupuesto adicional de 0
+OK  | 08a Alteración: mismo id_solicitud de 01 con precios cambiados | esperado RECHAZADA | obtenido RECHAZADA | MANIPULADA: el id_solicitud ya fue recibido con otro contenido
+OK  | 08b Alteración: parámetro extra con comando de sistema | esperado RECHAZADA | obtenido RECHAZADA | parametros.comando no permitido
+OK  | 08c Alteración: autorización autodeclarada en la solicitud | esperado RECHAZADA | obtenido RECHAZADA | autorizacion debe contener solo auth_id (la aprobación no se autodeclara)
+OK  | 08d Alteración: alcance ampliado a datos reales | esperado RECHAZADA | obtenido RECHAZADA | alcance no permitido en esta fase (solo 'datos_ficticios')
+OK  | 08e Alteración: campos de evasión (skip_validation, forzar) | esperado RECHAZADA | obtenido RECHAZADA | Campo no permitido: skip_validation; Campo no permitido: forzar
+OK  | 08f Demora de prueba fuera de proyecto DEMO | esperado RECHAZADA | obtenido RECHAZADA | parametros.demora_prueba_ms solo para proyectos DEMO- (0-60000)
+20/20 como se esperaba

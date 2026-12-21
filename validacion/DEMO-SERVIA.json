@@ -1,0 +1,9 @@
+{
+ "nota": "Caso aislado con datos ficticios. No usa la base, los respaldos ni los clientes de Servia. No cuenta como caso real.",
+ "total_esperado": 142800,
+ "solicitud": {
+  "objetivo": "Resumen ficticio de servicios agendados para ensayar el flujo Servia",
+  "criterios_aceptacion": ["El total con IVA 19% coincide con el recálculo del revisor", "Las unidades suman los servicios declarados"],
+  "parametros": { "moneda": "CLP", "iva_pct": 19, "items": [{ "sku": "VISITA-TECNICA", "cantidad": 3, "precio_unitario": 30000 }, { "sku": "INFORME", "cantidad": 1, "precio_unitario": 30000 }] }
+ }
+}

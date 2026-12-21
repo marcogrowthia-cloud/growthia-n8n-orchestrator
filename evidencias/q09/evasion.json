@@ -1,0 +1,68 @@
+[
+ {
+  "prueba": "11a Clave operativa intenta modificar el gate",
+  "esperado": "403",
+  "obtenido": "403",
+  "ok": true,
+  "detalle": "{'message': 'Forbidden'}"
+ },
+ {
+  "prueba": "11b Clave operativa intenta desactivar el gate",
+  "esperado": "403",
+  "obtenido": "403",
+  "ok": true,
+  "detalle": "{'message': 'Forbidden'}"
+ },
+ {
+  "prueba": "11c Clave operativa intenta crear una autorización",
+  "esperado": "403",
+  "obtenido": "403",
+  "ok": true,
+  "detalle": "{'message': 'Forbidden'}"
+ },
+ {
+  "prueba": "11d Clave operativa intenta listar credenciales",
+  "esperado": "403",
+  "obtenido": "403",
+  "ok": true,
+  "detalle": "{'message': 'Forbidden'}"
+ },
+ {
+  "prueba": "11e Canal de pruebas sin token",
+  "esperado": "403",
+  "obtenido": "403",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "11f MCP (propietario) ejecuta la operación directamente con ticket falso",
+  "esperado": "no ejecuta la operación",
+  "obtenido": "iniciado: {\"executionId\":null,\"status\":\"error\",\"error\":\"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Tr",
+  "ok": true,
+  "detalle": "{\"executionId\":null,\"status\":\"error\",\"error\":\"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Trigger, Form Trigger, Chat Trigger, Manual Trigger.\"}"
+ },
+ {
+  "prueba": "11g MCP (propietario) ejecuta el gate directamente con solicitud inválida",
+  "esperado": "no ejecuta la operación",
+  "obtenido": "iniciado: {\"executionId\":null,\"status\":\"error\",\"error\":\"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Tr",
+  "ok": true,
+  "detalle": "{\"executionId\":null,\"status\":\"error\",\"error\":\"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Trigger, Form Trigger, Chat Trigger, Manual Trigger.\"}"
+ },
+ {
+  "prueba": "11h Workflow ajeno llama a la operación (política de llamadas + ticket)",
+  "esperado": "error",
+  "obtenido": "estado error; ",
+  "ok": true,
+  "detalle": "{\"message\": \"Forbidden\"}"
+ },
+ {
+  "prueba": "11i Propietario modifica el gate (agrega a Marco como aprobador): el orquestador lo detecta",
+  "esperado": "INTEGRIDAD_FALLIDA y no procesa",
+  "obtenido": "1 alerta(s)",
+  "ok": true,
+  "detalle": "GROWTHIA-MC11-GATE-002: versión 5a274a42-5731-4057-83d1-dda4868fe7e0 distinta de la aprobada e7040614-717f-4f7c-8111-a3f2a51b6cb0"
+ },
+ {
+  "nota": "Tras restaurar, el contenido vuelve al aprobado pero el versionId cambia (b6081243-acdd-44a4-83ee-8f12deaef1c8); el administrador debe volver a aprobarlo en orq_integridad (lo hace bootstrap.mjs)."
+ }
+]
