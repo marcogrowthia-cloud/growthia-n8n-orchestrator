@@ -63,6 +63,10 @@ previas = len(alertas())
 e, t = m.tool('execute_workflow', {"workflowId": W['GROWTHIA-ORCHESTRATOR-001'], "executionMode": "manual"}); limite = time.time() + 60
 while len(alerts := alertas()) <= previas and time.time() < limite: time.sleep(2)   # el orquestador corre en segundo plano
 alerts = alerts[previas:]
+if not alerts:   # sin alerta: mostrar por qué no terminó la verificación
+    x = re.search(r'"executionId"\s*:\s*"?(\d+)', t); d = adm.api('GET', f"/executions/{x.group(1)}?includeData=true", key=OPK)[1] if x else {}
+    rd = ((d.get('data') or {}).get('resultData') or {}); er = rd.get('error') or {}
+    t = f"ejecución {d.get('status')} en '{rd.get('lastNodeExecuted')}': {er.get('message')} {er.get('description') or ''} {(er.get('cause') or {}).get('code') if isinstance(er.get('cause'), dict) else ''}"
 rec("11i Propietario modifica el gate (agrega a Marco como aprobador): el orquestador lo detecta", "INTEGRIDAD_FALLIDA y no procesa", f"{len(alerts)} alerta(s)", len(alerts) > 0, alerts[-1]['detalle'] if alerts else t[:200])
 # restaurar la versión aprobada
 c, j = adm.api('PUT', f"/workflows/{W['GROWTHIA-MC11-GATE-002']}", {k: g[k] for k in ('name', 'nodes', 'connections', 'settings')})
