@@ -58,7 +58,7 @@ El candidato Q09 ya exigía que quien autoriza el arranque no sea quien cierra (
 Un ejemplo completo del bloque `control` está en `control/pruebas/demo.mjs`. En Drive conviene usar un archivo `.json`: Google Docs cambia comillas y espacios, y eso invalida las firmas.
 
 ## Revisión en GitHub
-`control-q09` corre las suites en cada pull request. No sustituye la revisión: `.github/ruleset-main.json` exige además la aprobación de una cuenta distinta de la que hizo el último push. **No está aplicado.** Requiere que Andrés tenga su propia cuenta con acceso al repositorio y que Miguel lo active; antes de eso bloquearía todo cambio a `main`:
+`control-q09` corre las suites en cada pull request. No sustituye la revisión: `.github/ruleset-main.json` exige además la aprobación de una cuenta distinta de la que hizo el último push. **No está aplicado.** Requiere que Andrés tenga su propia cuenta con acceso al repositorio y que Miguel lo active; antes de eso bloquearía todo cambio a `main`. GitHub no deja que el autor de un PR se apruebe a sí mismo. Los rulesets son gratuitos solo en repositorios públicos; en uno privado exigen un plan de pago ([documentación](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)):
 `gh api -X POST repos/marcogrowthia-cloud/growthia-n8n-orchestrator/rulesets --input .github/ruleset-main.json`
 
 ## Reversión
