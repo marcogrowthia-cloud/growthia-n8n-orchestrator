@@ -20,7 +20,7 @@ OK  | N8b Gasto oculto en el método | RECHAZADA | PRE_EXEC C03: GASTO: el costo
 OK  | P3 Entrega con dictamen válido | ENTREGADA | 
 OK  | N4c Dictamen reutilizado | RECHAZADA | PRE_DELIVERY C04: el encargo no está en revisión (estado ENTREGADA); PRE_DELIVERY C05: sin acuse de lectura vigente: el revisor no acreditó haber leído el resultado
 OK  | N5 Primer fallo | ERROR | Fallo de prueba: fila 12 sin precio [line 7]; C07: primer fallo, el reintento exige correccion declarada
-OK  | N5b Reintento sin corrección | RECHAZADA | PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261221-XW05CLM): declarar correccion con error_previo, causa_raiz y cambio
+OK  | N5b Reintento sin corrección | RECHAZADA | PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261222-Y08U6KM): declarar correccion con error_previo, causa_raiz y cambio
 OK  | N5c Segundo error equivalente (cambia el número de fila) | ERROR | Fallo de prueba: fila 99 sin precio [line 7]; C07: segundo fallo equivalente, método BLOQUEADO (2)
 OK  | N5d Tercer intento, ya con parámetros sanos | RECHAZADA | PRE_EXEC C07: método BLOQUEADO por error reincidente (2 veces): Fallo de prueba: fila 99 sin precio [line 7]; PRE_EXEC C07: correccion declarada sin un fallo previo abierto
 OK  | N9 Resultado alterado en la tabla antes de entregar | RECHAZADA | PRE_DELIVERY C04: el resultado guardado fue ALTERADO después de la ejecución
@@ -34,7 +34,7 @@ OK  | V2c DEMO-SERVIA: entrega con dictamen | ENTREGADA |
 OK  | V2d DEMO-SERVIA: contabilizado como simulación | SIMULACION
 OK  | N10 El revisor rechaza: no hay entrega | RECHAZADA_REVISION | Rechazada por el revisor: El desglose no sirve para el destinatario
 OK  | N10b Aceptar después de un rechazo | RECHAZADA | PRE_DELIVERY C04: el encargo no está en revisión (estado RECHAZADA_REVISION); PRE_DELIVERY C05: sin acuse de lectura vigente: el revisor no acreditó haber leído el resultado
-OK  | N10c Nuevo encargo sin corregir lo rechazado | RECHAZADA | PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261221-XW05CLH): declarar correccion con error_previo, causa_raiz y cambio
+OK  | N10c Nuevo encargo sin corregir lo rechazado | RECHAZADA | PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261222-Y08U6KH): declarar correccion con error_previo, causa_raiz y cambio
 OK  | P4 Encargo con corrección declarada | EN_REVISION | 
 OK  | N11 Recuperación con autorización suspendida entretanto | RECHAZADA | Autorización en estado SUSPENDIDA
 OK  | B1 Bitácora encadenada íntegra | 66 eslabones; 

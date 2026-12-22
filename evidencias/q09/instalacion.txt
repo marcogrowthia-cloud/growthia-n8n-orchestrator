@@ -1,12 +1,12 @@
- Network q09-aislado-5694_default Creating 
- Network q09-aislado-5694_default Created 
- Container q09-aislado-5694 Creating 
- Container q09-aislado-5694 Created 
- Container q09-aislado-5694 Starting 
- Container q09-aislado-5694 Started 
+ Network q09-aislado-5696_default Creating 
+ Network q09-aislado-5696_default Created 
+ Container q09-aislado-5696 Creating 
+ Container q09-aislado-5696 Created 
+ Container q09-aislado-5696 Starting 
+ Container q09-aislado-5696 Started 
 [bootstrap] propietario creado (email local ficticio)
 [bootstrap] tablas de datos: growthia_poc_log, mc11_autorizaciones, orq_solicitudes, orq_autorizaciones, orq_integridad, orq_identidades, orq_referencias, orq_control, orq_bloqueos, orq_ledger, orq_log
 [bootstrap] AVISO: no hay clave de cuenta de servicio de Google; el orquestador quedará inactivo
 [bootstrap] workflows: GROWTHIA-POC-001, GROWTHIA-MC11-POC-001, GROWTHIA-OP-RESUMEN-VENTAS, GROWTHIA-MC11-GATE-002, GROWTHIA-ORCHESTRATOR-001, GROWTHIA-ORQ-PRUEBAS-LOCAL, GROWTHIA-REVISION-001
-[bootstrap] listo. Estado en /tmp/tmp.LjvsB4QvfY/deploy/secrets/state.json
+[bootstrap] listo. Estado en /tmp/tmp.7scYeI7cEv/deploy/secrets/state.json
 [bootstrap] clave temporal de arranque eliminada

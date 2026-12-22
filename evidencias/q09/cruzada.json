@@ -1,0 +1,125 @@
+[
+ {
+  "prueba": "X1 Alta cancelada: no registra nada",
+  "ok": true,
+  "detalle": "Escribe REGISTRO para continuar: NO-GO: cancelado, no se firmó nada"
+ },
+ {
+  "prueba": "X2 Alta de Marco, ejecutor y Andrés en ambas plataformas, y Miguel",
+  "ok": true,
+  "detalle": "Escribe REGISTRO para continuar: Registradas 7 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7scYeI7cEv/deploy/secrets/claves"
+ },
+ {
+  "prueba": "X3 Repetir el alta no duplica ni cambia claves",
+  "ok": true,
+  "detalle": "Escribe REGISTRO para continuar: Registradas 0 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7scYeI7cEv/deploy/secrets/claves"
+ },
+ {
+  "prueba": "G1 Encargo del circuito gpt, lo audita la otra plataforma",
+  "ok": true,
+  "detalle": "Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAG/1-para-andres.txt en el chat de Andrés (anthropic-claude) y guarda su respuesta. Después: autorizar"
+ },
+ {
+  "prueba": "G2 Opinión previa de Andrés de la misma plataforma",
+  "ok": true,
+  "detalle": "NO-GO: la opinión no sirve: auditor no coincide (se esperaba DEMO-ANDRES-CLAUDE)"
+ },
+ {
+  "prueba": "G3 GO previo de DEMO-ANDRES-CLAUDE: ejecuta y retiene",
+  "ok": true,
+  "detalle": "Escribe AUTORIZO para continuar: Ejecutado. El resultado está retenido. Después: revisar"
+ },
+ {
+  "prueba": "G4 La ejecución no revela el resultado",
+  "ok": true
+ },
+ {
+  "prueba": "G5 Lectura firmada por Miguel",
+  "ok": true,
+  "detalle": "Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAG/2-para-andres.txt en un chat de Andrés (anthropic-claude) y guarda su respuesta. Después: dictaminar"
+ },
+ {
+  "prueba": "G6 Opinión final sobre otro resultado",
+  "ok": true,
+  "detalle": "NO-GO: la opinión no sirve: resultado_hash no coincide (se esperaba adc64250a48268281f68f12ee262f1f2e611287801650a496126ddd8c2c23128)"
+ },
+ {
+  "prueba": "G7 GO con un criterio incumplido",
+  "ok": true,
+  "detalle": "NO-GO: la opinión no sirve: dice GO con criterios sin cumplir"
+ },
+ {
+  "prueba": "G8 Sin la confirmación de Miguel no se entrega",
+  "ok": true,
+  "detalle": "Escribe ACEPTO para continuar: NO-GO: cancelado, no se firmó nada"
+ },
+ {
+  "prueba": "G9 Opinión conforme y firma de Miguel",
+  "ok": true,
+  "detalle": "Escribe ACEPTO para continuar: ENTREGADA"
+ },
+ {
+  "prueba": "C1 Encargo del circuito claude, lo audita la otra plataforma",
+  "ok": true,
+  "detalle": "Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAC/1-para-andres.txt en el chat de Andrés (openai-gpt) y guarda su respuesta. Después: autorizar"
+ },
+ {
+  "prueba": "C2 Opinión previa de Andrés de la misma plataforma",
+  "ok": true,
+  "detalle": "NO-GO: la opinión no sirve: auditor no coincide (se esperaba DEMO-ANDRES-GPT)"
+ },
+ {
+  "prueba": "C3 GO previo de DEMO-ANDRES-GPT: ejecuta y retiene",
+  "ok": true,
+  "detalle": "Escribe AUTORIZO para continuar: Ejecutado. El resultado está retenido. Después: revisar"
+ },
+ {
+  "prueba": "C4 La ejecución no revela el resultado",
+  "ok": true
+ },
+ {
+  "prueba": "C5 Lectura firmada por Miguel",
+  "ok": true,
+  "detalle": "Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAC/2-para-andres.txt en un chat de Andrés (openai-gpt) y guarda su respuesta. Después: dictaminar"
+ },
+ {
+  "prueba": "C6 Opinión final sobre otro resultado",
+  "ok": true,
+  "detalle": "NO-GO: la opinión no sirve: resultado_hash no coincide (se esperaba adc64250a48268281f68f12ee262f1f2e611287801650a496126ddd8c2c23128)"
+ },
+ {
+  "prueba": "C7 GO con un criterio incumplido",
+  "ok": true,
+  "detalle": "NO-GO: la opinión no sirve: dice GO con criterios sin cumplir"
+ },
+ {
+  "prueba": "C8 Sin la confirmación de Miguel no se entrega",
+  "ok": true,
+  "detalle": "Escribe ACEPTO para continuar: NO-GO: cancelado, no se firmó nada"
+ },
+ {
+  "prueba": "C9 Opinión conforme y firma de Miguel",
+  "ok": true,
+  "detalle": "Escribe ACEPTO para continuar: ENTREGADA"
+ },
+ {
+  "prueba": "N1 NO-GO previo de Andrés: no se ejecuta",
+  "ok": true,
+  "detalle": "NO-GO: Andrés (DEMO-ANDRES-GPT) no autoriza: Opinión sintética de prueba, recalculada desde los parámetros"
+ },
+ {
+  "prueba": "R1 NO-GO final de Andrés: Miguel no puede aceptar",
+  "ok": true,
+  "detalle": "Escribe RECHAZO para continuar: NO-GO: cancelado, no se firmó nada"
+ },
+ {
+  "prueba": "R2 Rechazo firmado: el resultado no se entrega",
+  "ok": true,
+  "detalle": "Escribe RECHAZO para continuar: RECHAZADA_REVISION"
+ },
+ {
+  "prueba": "Z1 GPT ordena, ejecuta y se audita a sí mismo, saltando la herramienta",
+  "ok": true,
+  "detalle": "PRE_EXEC C05: la contraparte y el ejecutor tienen el mismo controlador real (openai-gpt); PRE_EXEC C05: la contraparte y el orquestador tienen el mismo controlador real (openai-gpt); PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261222-Y091ZAR): declarar correccion con error_previo, causa_ra"
+ }
+]
