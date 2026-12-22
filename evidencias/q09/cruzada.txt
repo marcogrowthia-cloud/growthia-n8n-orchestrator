@@ -1,20 +1,20 @@
 OK  | X1 Alta cancelada: no registra nada | Escribe REGISTRO para continuar: NO-GO: cancelado, no se firmó nada
-OK  | X2 Alta de Marco, ejecutor y Andrés en ambas plataformas, y Miguel | Escribe REGISTRO para continuar: Registradas 7 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7scYeI7cEv/deploy/secrets/claves
-OK  | X3 Repetir el alta no duplica ni cambia claves | Escribe REGISTRO para continuar: Registradas 0 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7scYeI7cEv/deploy/secrets/claves
-OK  | G1 Encargo del circuito gpt, lo audita la otra plataforma | Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAG/1-para-andres.txt en el chat de Andrés (anthropic-claude) y guarda su respuesta. Después: autorizar
+OK  | X2 Alta de Marco, ejecutor y Andrés en ambas plataformas, y Miguel | Escribe REGISTRO para continuar: Registradas 7 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7dEM1YnRS3/deploy/secrets/claves
+OK  | X3 Repetir el alta no duplica ni cambia claves | Escribe REGISTRO para continuar: Registradas 0 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7dEM1YnRS3/deploy/secrets/claves
+OK  | G1 Encargo del circuito gpt, lo audita la otra plataforma | Pega /tmp/cruzada-sETJR5/casos/GRW-20261222-Y1TL80G/1-para-andres.txt en el chat de Andrés (anthropic-claude) y guarda su respuesta. Después: autorizar
 OK  | G2 Opinión previa de Andrés de la misma plataforma | NO-GO: la opinión no sirve: auditor no coincide (se esperaba DEMO-ANDRES-CLAUDE)
 OK  | G3 GO previo de DEMO-ANDRES-CLAUDE: ejecuta y retiene | Escribe AUTORIZO para continuar: Ejecutado. El resultado está retenido. Después: revisar
 OK  | G4 La ejecución no revela el resultado
-OK  | G5 Lectura firmada por Miguel | Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAG/2-para-andres.txt en un chat de Andrés (anthropic-claude) y guarda su respuesta. Después: dictaminar
+OK  | G5 Lectura firmada por Miguel | Pega /tmp/cruzada-sETJR5/casos/GRW-20261222-Y1TL80G/2-para-andres.txt en un chat de Andrés (anthropic-claude) y guarda su respuesta. Después: dictaminar
 OK  | G6 Opinión final sobre otro resultado | NO-GO: la opinión no sirve: resultado_hash no coincide (se esperaba adc64250a48268281f68f12ee262f1f2e611287801650a496126ddd8c2c23128)
 OK  | G7 GO con un criterio incumplido | NO-GO: la opinión no sirve: dice GO con criterios sin cumplir
 OK  | G8 Sin la confirmación de Miguel no se entrega | Escribe ACEPTO para continuar: NO-GO: cancelado, no se firmó nada
 OK  | G9 Opinión conforme y firma de Miguel | Escribe ACEPTO para continuar: ENTREGADA
-OK  | C1 Encargo del circuito claude, lo audita la otra plataforma | Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAC/1-para-andres.txt en el chat de Andrés (openai-gpt) y guarda su respuesta. Después: autorizar
+OK  | C1 Encargo del circuito claude, lo audita la otra plataforma | Pega /tmp/cruzada-sETJR5/casos/GRW-20261222-Y1TL80C/1-para-andres.txt en el chat de Andrés (openai-gpt) y guarda su respuesta. Después: autorizar
 OK  | C2 Opinión previa de Andrés de la misma plataforma | NO-GO: la opinión no sirve: auditor no coincide (se esperaba DEMO-ANDRES-GPT)
 OK  | C3 GO previo de DEMO-ANDRES-GPT: ejecuta y retiene | Escribe AUTORIZO para continuar: Ejecutado. El resultado está retenido. Después: revisar
 OK  | C4 La ejecución no revela el resultado
-OK  | C5 Lectura firmada por Miguel | Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAC/2-para-andres.txt en un chat de Andrés (openai-gpt) y guarda su respuesta. Después: dictaminar
+OK  | C5 Lectura firmada por Miguel | Pega /tmp/cruzada-sETJR5/casos/GRW-20261222-Y1TL80C/2-para-andres.txt en un chat de Andrés (openai-gpt) y guarda su respuesta. Después: dictaminar
 OK  | C6 Opinión final sobre otro resultado | NO-GO: la opinión no sirve: resultado_hash no coincide (se esperaba adc64250a48268281f68f12ee262f1f2e611287801650a496126ddd8c2c23128)
 OK  | C7 GO con un criterio incumplido | NO-GO: la opinión no sirve: dice GO con criterios sin cumplir
 OK  | C8 Sin la confirmación de Miguel no se entrega | Escribe ACEPTO para continuar: NO-GO: cancelado, no se firmó nada

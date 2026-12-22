@@ -4,13 +4,15 @@ Pruebas con datos ficticios en n8n 2.49.9 desechable. **No son casos reales, no 
 | Archivo | Resultado |
 |---|---|
 | `candidato.txt` | Candidato: hashes OK, 70/70; refuerzo 9/9; verificador canónico 22/22 |
-| `nucleo.txt` | Núcleo 27/27 |
+| `nucleo.txt` | Núcleo y conciliación 35/35 |
 | `gate.*` | Regresión del gate 20/20 |
 | `q09.*` | Pruebas negativas, revisión, JazOne y Servia: 42/42 |
 | `fase2_interrupcion.*`, `recuperacion*` | n8n reiniciado a mitad de una ejecución y recuperado |
-| `evasion.*` | Evasión 9/9 |
+| `evasion.*` | Evasión 10/10 |
 | `github_actions.txt` | Las mismas suites en verde en GitHub Actions, commit `30f13ec` |
 | `cruzada.*` | Auditoría cruzada en ambos sentidos 25/25, con opiniones sintéticas |
+| `conciliacion.*` | Conciliación de JazOne con CSV sintéticos 8/8 |
+| `actualizacion_conciliacion.txt`, `reversion_conciliacion.txt` | Desde `ac45cf9` a esta versión y de vuelta |
 | `actualizacion.txt` | Actualización sobre una instancia con datos previos |
 | `reversion*` | Vuelta a `ac45cf9`: gate anterior 20/20 y canal del revisor bloqueado |
 

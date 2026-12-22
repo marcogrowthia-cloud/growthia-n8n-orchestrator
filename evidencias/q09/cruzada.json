@@ -7,17 +7,17 @@
  {
   "prueba": "X2 Alta de Marco, ejecutor y Andrés en ambas plataformas, y Miguel",
   "ok": true,
-  "detalle": "Escribe REGISTRO para continuar: Registradas 7 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7scYeI7cEv/deploy/secrets/claves"
+  "detalle": "Escribe REGISTRO para continuar: Registradas 7 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7dEM1YnRS3/deploy/secrets/claves"
  },
  {
   "prueba": "X3 Repetir el alta no duplica ni cambia claves",
   "ok": true,
-  "detalle": "Escribe REGISTRO para continuar: Registradas 0 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7scYeI7cEv/deploy/secrets/claves"
+  "detalle": "Escribe REGISTRO para continuar: Registradas 0 identidades y 0 referencias. Las claves quedaron en /tmp/tmp.7dEM1YnRS3/deploy/secrets/claves"
  },
  {
   "prueba": "G1 Encargo del circuito gpt, lo audita la otra plataforma",
   "ok": true,
-  "detalle": "Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAG/1-para-andres.txt en el chat de Andrés (anthropic-claude) y guarda su respuesta. Después: autorizar"
+  "detalle": "Pega /tmp/cruzada-sETJR5/casos/GRW-20261222-Y1TL80G/1-para-andres.txt en el chat de Andrés (anthropic-claude) y guarda su respuesta. Después: autorizar"
  },
  {
   "prueba": "G2 Opinión previa de Andrés de la misma plataforma",
@@ -36,7 +36,7 @@
  {
   "prueba": "G5 Lectura firmada por Miguel",
   "ok": true,
-  "detalle": "Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAG/2-para-andres.txt en un chat de Andrés (anthropic-claude) y guarda su respuesta. Después: dictaminar"
+  "detalle": "Pega /tmp/cruzada-sETJR5/casos/GRW-20261222-Y1TL80G/2-para-andres.txt en un chat de Andrés (anthropic-claude) y guarda su respuesta. Después: dictaminar"
  },
  {
   "prueba": "G6 Opinión final sobre otro resultado",
@@ -61,7 +61,7 @@
  {
   "prueba": "C1 Encargo del circuito claude, lo audita la otra plataforma",
   "ok": true,
-  "detalle": "Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAC/1-para-andres.txt en el chat de Andrés (openai-gpt) y guarda su respuesta. Después: autorizar"
+  "detalle": "Pega /tmp/cruzada-sETJR5/casos/GRW-20261222-Y1TL80C/1-para-andres.txt en el chat de Andrés (openai-gpt) y guarda su respuesta. Después: autorizar"
  },
  {
   "prueba": "C2 Opinión previa de Andrés de la misma plataforma",
@@ -80,7 +80,7 @@
  {
   "prueba": "C5 Lectura firmada por Miguel",
   "ok": true,
-  "detalle": "Pega /tmp/cruzada-DDcjuL/casos/GRW-20261222-Y091ZAC/2-para-andres.txt en un chat de Andrés (openai-gpt) y guarda su respuesta. Después: dictaminar"
+  "detalle": "Pega /tmp/cruzada-sETJR5/casos/GRW-20261222-Y1TL80C/2-para-andres.txt en un chat de Andrés (openai-gpt) y guarda su respuesta. Después: dictaminar"
  },
  {
   "prueba": "C6 Opinión final sobre otro resultado",
@@ -120,6 +120,6 @@
  {
   "prueba": "Z1 GPT ordena, ejecuta y se audita a sí mismo, saltando la herramienta",
   "ok": true,
-  "detalle": "PRE_EXEC C05: la contraparte y el ejecutor tienen el mismo controlador real (openai-gpt); PRE_EXEC C05: la contraparte y el orquestador tienen el mismo controlador real (openai-gpt); PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261222-Y091ZAR): declarar correccion con error_previo, causa_ra"
+  "detalle": "PRE_EXEC C05: la contraparte y el ejecutor tienen el mismo controlador real (openai-gpt); PRE_EXEC C05: la contraparte y el orquestador tienen el mismo controlador real (openai-gpt); PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261222-Y1TL80R): declarar correccion con error_previo, causa_ra"
  }
 ]

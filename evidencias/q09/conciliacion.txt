@@ -1,0 +1,9 @@
+OK  | J1 Preparar borrador desde CSV | GRW-20261222-B151EA80: 4 atenciones y 5 cobros, sin datos personales
+OK  | J2 Encargo en circuito claude | Pega /tmp/concilia-q9Uv9s/casos/GRW-20261222-B151EA80/1-para-andres.txt en el chat de Andrés (openai-gpt) y guarda su respuesta. Después: autorizar
+OK  | J3 Ejecuta en n8n y retiene | Escribe AUTORIZO para continuar: Ejecutado. El resultado está retenido. Después: revisar
+OK  | J4 Lectura del resultado | Pega /tmp/concilia-q9Uv9s/casos/GRW-20261222-B151EA80/2-para-andres.txt en un chat de Andrés (openai-gpt) y guarda su respuesta. Después: dictaminar
+OK  | J5 Resultado igual al calculado a mano | {"t":{"atenciones":4,"cobrado":53028,"cobrado_sin_atencion":5000,"cobros":5,"diferencia":-52972,"venta_neta":106000},"e":{"CONCILIADA":2,"DIFERENCIA":1,"SIN_COBRO":1,"SIN_VENTA":0},"alertas":6}
+OK  | J6 Entrega con firma de Miguel | Escribe ACEPTO para continuar: ENTREGADA
+OK  | J7 Aun con autorización REAL, queda como SIMULACION | SIMULACION
+OK  | J8 Datos reales por el canal de prueba | datos_seudonimizados solo por Drive y fuera de proyectos DEMO-
+8/8 como se esperaba

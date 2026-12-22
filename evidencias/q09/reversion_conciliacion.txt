@@ -1,0 +1,2 @@
+[bootstrap] listo. Estado en /tmp/up/deploy/secrets/state.json
+20/20 como se esperaba

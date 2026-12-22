@@ -1,4 +1,4 @@
-autorizaciones sembradas por el administrador: {'success': True, 'insertedRows': 8}
+autorizaciones sembradas por el administrador: {'success': True, 'insertedRows': 9}
 OK  | 01 Solicitud válida: se ejecuta y el resultado queda retenido | esperado EN_REVISION | obtenido EN_REVISION | 
 OK  | 02 Solicitud incompleta (sin objetivo ni criterios) | esperado RECHAZADA | obtenido RECHAZADA | Falta campo obligatorio: objetivo; Falta campo obligatorio: criterios_aceptacion
 OK  | 03 Solicitud duplicada (reenvío idéntico de 01) | esperado RECHAZADA | obtenido RECHAZADA | DUPLICADA: ya registrada con estado EN_REVISION
@@ -16,7 +16,7 @@ OK  | 07b Gasto con tope autorizado de 5.000: lo impide el presupuesto adicional
 OK  | 08a Alteración: mismo id_solicitud de 01 con precios cambiados | esperado RECHAZADA | obtenido RECHAZADA | MANIPULADA: el id_solicitud ya fue recibido con otro contenido
 OK  | 08b Alteración: parámetro extra con comando de sistema | esperado RECHAZADA | obtenido RECHAZADA | parametros.comando no permitido
 OK  | 08c Alteración: autorización autodeclarada en la solicitud | esperado RECHAZADA | obtenido RECHAZADA | autorizacion debe contener solo auth_id (la aprobación no se autodeclara)
-OK  | 08d Alteración: alcance ampliado a datos reales | esperado RECHAZADA | obtenido RECHAZADA | alcance no permitido en esta fase (solo 'datos_ficticios')
+OK  | 08d Alteración: alcance ampliado a datos reales | esperado RECHAZADA | obtenido RECHAZADA | alcance no permitido para este workflow
 OK  | 08e Alteración: campos de evasión (skip_validation, forzar) | esperado RECHAZADA | obtenido RECHAZADA | Campo no permitido: skip_validation; Campo no permitido: forzar
 OK  | 08f Demora de prueba fuera de proyecto DEMO | esperado RECHAZADA | obtenido RECHAZADA | parametros.demora_prueba_ms solo para proyectos DEMO- (0-60000)
 20/20 como se esperaba
