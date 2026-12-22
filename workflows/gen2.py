@@ -11,7 +11,11 @@ _nuc = _nuc[_nuc.index("//@@inicio") + len("//@@inicio"):_nuc.index("//@@fin")]
 _exp = re.findall(r"^export (?:const|function) (\w+)", _nuc, re.M)
 NUCLEO = ("// ---- Núcleo Q09 generado desde control/nucleo.mjs: no editar aquí ----\nconst Q09 = (() => {\nconst crypto = require('crypto');\n"
           + re.sub(r"^export ", "", _canon + _nuc, flags=re.M) + "\nreturn { " + ", ".join(_exp) + " };\n})();\n// ---- fin núcleo Q09 ----\n")
-S = {k.replace(" +nucleo", ""): (NUCLEO + v if k.endswith(" +nucleo") else v) for k, v in S.items()}
+_con = open(os.path.join(CTL, "conciliacion.mjs"), encoding="utf-8").read()
+_con = _con[_con.index("//@@inicio") + len("//@@inicio"):_con.index("//@@fin")]
+CONCILIACION = ("// ---- Generado desde control/conciliacion.mjs: no editar aquí ----\nconst Conciliacion = (() => {" + re.sub(r"^export ", "", _con, flags=re.M)
+                + "return { validarConciliacion, conciliar };\n})();\n// ---- fin conciliación ----\n")
+S = {k.split(" +")[0]: (NUCLEO if "+nucleo" in k else "") + (CONCILIACION if "+conciliacion" in k else "") + v for k, v in S.items()}
 F01, F02 = "1rbPW7IjfPwGFXvq6ggWWOB5STmBS-Cqx", "1kbNruKGtUoankAqFyVetmVc_-iuDtgHt"
 SHEET_RES, SHEET_AUD = "1PlMgkIVsYqgnbsk6QITmdTFUL1YyWn3tdTbcdcMI3UE", "1tySxed4L47ZjUUojXxtSsH-hVetiWzD30w3f2KZgji8"
 # gid real de la pestaña (la primera pestaña NO tiene gid 0 en estas hojas; verificado con exportación HTML)
@@ -45,6 +49,7 @@ def dt(name, op, table, pos, filt=None, values=None, todas=False, **kw):
 def iff(name, left, op, pos, right=""):
     return node(name, "n8n-nodes-base.if", 2.2, {"conditions": {"options": {"caseSensitive": True, "leftValue": "", "typeValidation": "strict", "version": 2},
         "conditions": [{"id": nid(), "leftValue": left, "rightValue": right, "operator": op}], "combinator": "and"}, "options": {}}, pos)
+def cadena(*n): return [(a, 0, b) for a, b in zip(n, n[1:])]
 BOOL = {"type": "boolean", "operation": "true", "singleValue": True}
 STR_EQ = {"type": "string", "operation": "equals"}
 def trig(name, pos): return node(name, "n8n-nodes-base.executeWorkflowTrigger", 1.3, {"inputSource": "passthrough"}, pos)
@@ -69,13 +74,18 @@ save("GROWTHIA-OP-RESUMEN-VENTAS.json", "GROWTHIA-OP-RESUMEN-VENTAS", [
 ], [("Entrada", 0, "Leer solicitud"), ("Leer solicitud", 0, "Verificar ticket y calcular")],
   {"callerPolicy": "workflowsFromAList", "callerIds": "__W_GATE__"})
 
+save("GROWTHIA-OP-CONCILIACION.json", "GROWTHIA-OP-CONCILIACION", [
+  trig("Entrada", [0, 300]),
+  dt("Leer solicitud", "get", "__DT_SOL__", [220, 300], filt=[("request_id", "={{ $json.id_solicitud || '__sin_id__' }}")], alwaysOutputData=True),
+  code("Verificar ticket y conciliar", "op_conciliacion", [440, 300]),
+], cadena("Entrada", "Leer solicitud", "Verificar ticket y conciliar"), {"callerPolicy": "workflowsFromAList", "callerIds": "__W_GATE__"})
+
 # ---- GATE ----
 V = "$('Validar solicitud').first().json"; D = "$('Decisión MC11').first().json"
 now = "={{ $now.toISO() }}"
 RV = "$('Validar revisión').first().json"; RD = "$('Decisión PRE_DELIVERY').first().json"
 RID = [("request_id", "={{ " + RV + ".id_solicitud }}")]
 BLO = ["clave", "huella_error", "cuenta", "estado", "ultimo_error", "proyecto", "workflow", "ultima_solicitud"]
-def cadena(*n): return [(a, 0, b) for a, b in zip(n, n[1:])]
 def bitacora(name, src, pos):
     R = "$('" + src + "').first().json"
     return dt(name, "insert", "__DT_LOG2__", pos, values={"request_id": "={{ " + R + ".id_solicitud || '' }}", "evento": "={{ " + R + ".estado }}", "detalle": "={{ " + R + ".errores.join(' | ').slice(0, 1000) }}",
@@ -105,6 +115,8 @@ save("GROWTHIA-MC11-GATE-002.json", "GROWTHIA-MC11-GATE-002", [
   iff("¿Ejecución nueva?", "={{ " + D + ".decision }}", STR_EQ, [2800, 0], right="EJECUTAR"),
   dt("Consumir uso de la autorización", "update", "__DT_AUT__", [3000, -100], filt=[("auth_id", "={{ " + V + ".auth_id }}")], values={"usos": "={{ " + D + ".usos_nuevo }}"}),
   code("Preparar llamada", "gate_preparar", [3200, 0]),
+  iff("¿Conciliación?", "={{ $json.workflow }}", STR_EQ, [3300, 0], right="conciliacion_cobros"),
+  execwf("Ejecutar conciliación", "__W_CONC__", "once", [3400, 200], onError="continueErrorOutput"),
   execwf("Ejecutar operación permitida", "__W_OP__", "once", [3400, 0], onError="continueErrorOutput"),
   # Resultado retenido: EN_REVISION no es entrega
   code("Retener resultado", "gate_retener", [3600, -100]),
@@ -152,9 +164,9 @@ save("GROWTHIA-MC11-GATE-002.json", "GROWTHIA-MC11-GATE-002", [
   code_js("Devolver revisión", "return [{ json: $('Construir respuesta de revisión').first().json }];", [3400, 900]),
 ], cadena("Entrada", "¿Mensaje de revisión?") + [("¿Mensaje de revisión?",0,"Validar revisión"),("¿Mensaje de revisión?",1,"Validar solicitud")]
   + cadena("Validar solicitud", "Buscar solicitud previa", "Buscar autorización", "Leer identidades", "Leer referencias", "Leer bloqueos", "Decisión MC11", "Ruta")
-  + cadena("Ruta", "Último eslabón (PRE_EXEC)", "Eslabón PRE_EXEC", "Anotar PRE_EXEC", "Reclamar solicitud", "Custodiar encargo", "¿Ejecución nueva?", "Consumir uso de la autorización", "Preparar llamada", "Ejecutar operación permitida",
+  + cadena("Ruta", "Último eslabón (PRE_EXEC)", "Eslabón PRE_EXEC", "Anotar PRE_EXEC", "Reclamar solicitud", "Custodiar encargo", "¿Ejecución nueva?", "Consumir uso de la autorización", "Preparar llamada", "¿Conciliación?", "Ejecutar conciliación",
            "Retener resultado", "Custodiar hash del resultado", "Completar solicitud", "Construir respuesta", "Último eslabón (final)", "Eslabón final", "Anotar final", "Registrar en bitácora", "Devolver")
-  + [("Ruta",1,"Registrar rechazo"),("Ruta",2,"Construir respuesta"),("Ruta",3,"Cerrar recuperación denegada"),("¿Ejecución nueva?",1,"Preparar llamada"),("Ejecutar operación permitida",1,"Clasificar fallo")]
+  + [("Ruta",1,"Registrar rechazo"),("Ruta",2,"Construir respuesta"),("Ruta",3,"Cerrar recuperación denegada"),("¿Ejecución nueva?",1,"Preparar llamada"),("¿Conciliación?",1,"Ejecutar operación permitida"),("Ejecutar operación permitida",0,"Retener resultado"),("Ejecutar operación permitida",1,"Clasificar fallo"),("Ejecutar conciliación",1,"Clasificar fallo")]
   + cadena("Clasificar fallo", "Registrar fallo", "Marcar error", "Construir respuesta") + cadena("Registrar rechazo", "Construir respuesta") + cadena("Cerrar recuperación denegada", "Construir respuesta")
   + cadena("Validar revisión", "Leer solicitud en revisión", "Leer encargo", "Leer identidades (revisión)", "Leer referencias (revisión)", "Leer bloqueos (revisión)", "Decisión PRE_DELIVERY", "Último eslabón (revisión)", "Eslabón revisión", "Anotar revisión", "Ruta revisión",
            "Guardar acuse de lectura", "Construir respuesta de revisión", "Registrar revisión en bitácora", "Devolver revisión")
@@ -172,6 +184,7 @@ save("GROWTHIA-ORCHESTRATOR-001.json", "GROWTHIA-ORCHESTRATOR-001", [
   node("Sondeo programado", "n8n-nodes-base.scheduleTrigger", 1.2, {"rule": {"interval": [{"field": "minutes", "minutesInterval": 2}]}}, [0, 300]),
   n8nget("Leer gate", "__W_GATE__", [200, 300]),
   n8nget("Leer operación", "__W_OP__", [400, 300]),
+  n8nget("Leer conciliación", "__W_CONC__", [500, 300]),
   dt("Leer versiones aprobadas", "get", "__DT_INT__", [600, 300], executeOnce=True),
   code("Verificar integridad", "orq_integridad", [800, 300]),
   iff("¿Integridad OK?", "={{ $json.integridad_ok }}", BOOL, [1000, 300]),
@@ -196,7 +209,7 @@ save("GROWTHIA-ORCHESTRATOR-001.json", "GROWTHIA-ORCHESTRATOR-001", [
   gs("Anotar resultado", SHEET_RES, [3600, 200]),
   code_js("Filas de auditoría", "return $('Filas de resultado').all().map((i) => ({ json: { fecha: new Date().toISOString(), evento: 'FINALIZADA_' + i.json.estado_final, id_solicitud: i.json.id_solicitud, archivo_id: i.json.archivo_solicitud, detalle: i.json.errores || 'sin errores', execution_id: String($execution.id) } }));", [3800, 200]),
   gs("Anotar auditoría", SHEET_AUD, [4000, 200]),
-], [("Sondeo programado",0,"Leer gate"),("Leer gate",0,"Leer operación"),("Leer operación",0,"Leer versiones aprobadas"),("Leer versiones aprobadas",0,"Verificar integridad"),
+], [("Sondeo programado",0,"Leer gate"),("Leer gate",0,"Leer operación"),("Leer operación",0,"Leer conciliación"),("Leer conciliación",0,"Leer versiones aprobadas"),("Leer versiones aprobadas",0,"Verificar integridad"),
     ("Verificar integridad",0,"¿Integridad OK?"),("¿Integridad OK?",0,"Buscar solicitudes"),("¿Integridad OK?",1,"Bitácora alerta"),("Bitácora alerta",0,"Fila alerta"),("Fila alerta",0,"Auditar alerta"),
     ("Buscar solicitudes",0,"Preparar metadatos"),("Preparar metadatos",0,"Descargar"),("Descargar",0,"Leer texto"),("Leer texto",0,"Parsear solicitud"),
     ("Parsear solicitud",0,"Mover a EN_PROCESO"),("Mover a EN_PROCESO",0,"Recuperar carga"),("Recuperar carga",0,"Ejecutar gate MC11"),

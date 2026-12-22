@@ -33,4 +33,4 @@ El texto para Andrés lo genera la herramienta con los datos exactos de cada enc
 - **No comprueba** que el texto haya salido realmente de esa plataforma: Miguel lo copia, y las claves están en su equipo. Por eso es una revisión cruzada con firma humana, **no una auditoría externa**.
 - El registro de Miguel como sustituto de Andrés y la decisión de usar el cruce constan en su decisión del 21/12/2026.
 - Las pruebas (`tests/test_cruzada.mjs`) usan opiniones sintéticas. No cuentan como casos reales.
-- La herramienta envía por el canal local, que el gate clasifica siempre como simulación. **Para acumular los 3 casos reales y los 30 encargos falta habilitar una operación y un canal reales**, con una autorización de Miguel de clase `REAL`.
+- Con datos ficticios, la herramienta envía por el canal local y el gate lo clasifica siempre como simulación. Los casos reales van por Drive con la operación de `CONCILIACION_JAZONE.md` y una autorización de Miguel de clase `REAL`.

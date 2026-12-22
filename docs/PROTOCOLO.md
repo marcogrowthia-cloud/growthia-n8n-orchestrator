@@ -17,15 +17,17 @@ Nada que venga de Drive se interpreta como código ni se envía a una IA: solo s
 | proyecto | `A-Z 0-9 -`, 3-32. Debe coincidir con la autorización. |
 | fecha_creacion | ISO 8601 UTC; no futura (>5 min) ni con más de 7 días |
 | objetivo | Texto 15-500 caracteres |
-| workflow | Nombre lógico del registro cerrado. Hoy solo `resumen_ventas` |
+| workflow | Nombre lógico del registro cerrado. `resumen_ventas` o `conciliacion_cobros` |
 | parametros | Esquema estricto del workflow (ver abajo) |
-| alcance | Solo `"datos_ficticios"` en esta fase |
+| alcance | `"datos_ficticios"`. `conciliacion_cobros` admite además `"datos_seudonimizados"`, solo por Drive |
 | criterios_aceptacion | 1-20 textos de 5-300 caracteres |
 | autorizacion | **Solo** `{"auth_id": "..."}`. La aprobación nunca se autodeclara. |
 | costos | `{"monto_estimado": >=0, "moneda": "CLP"|"USD"}` |
 | expira | ISO 8601, futura, máximo 7 días después de fecha_creacion |
 | estado | `"PENDIENTE"` |
 | control | Bloque PRE_EXEC firmado (C01–C07). Sin él la solicitud se rechaza. Ver `CONTROL_Q09.md` |
+
+Parámetros de `conciliacion_cobros`: los genera `control/preparar_conciliacion.mjs`; ver `CONCILIACION_JAZONE.md`.
 
 Parámetros de `resumen_ventas`: `moneda` (CLP/USD), `iva_pct` (0-100, opcional), `items` (1-100 elementos `{sku: A-Z0-9- ≤20, cantidad: entero 1-1e6, precio_unitario: 0-1e9}`, sku sin repetir). `demora_prueba_ms` solo en proyectos `DEMO-` (para pruebas de interrupción).
 

@@ -67,7 +67,7 @@ La forma recomendada de operar estos roles entre Claude y GPT está en `AUDITORI
 Ensayada sobre una instancia con datos: la versión anterior volvió a 20/20 y el canal del revisor quedó bloqueado.
 1. Respaldar con `backup-node.ps1` (o `backup.sh`).
 2. `git checkout ac45cf9` y ejecutar `bootstrap.mjs` con los mismos `--secrets`. Restaura gate, operación y registro de integridad.
-3. Desactivar `GROWTHIA-REVISION-001` en n8n. Las tablas nuevas pueden quedar: la versión anterior no las usa.
+3. Desactivar `GROWTHIA-REVISION-001` y `GROWTHIA-OP-CONCILIACION` en n8n. Las tablas nuevas pueden quedar: la versión anterior no las usa.
 
 Los encargos que estén `EN_REVISION` no se entregan tras revertir. Conviene cerrarlos antes.
 

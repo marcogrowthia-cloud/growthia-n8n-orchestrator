@@ -122,6 +122,7 @@ async function autorizar() {
   const h = N.hashEncargo(s), f = {}; for (const rol of ['orquestador', 'ejecutor']) f[rol] = N.firmar(clave(c[rol].identidad), 'PRE_EXEC', rol.toUpperCase(), s.id_solicitud, h);
   f.contraparte = N.firmar(clave(c.contraparte.identidad), 'PRE_EXEC', 'CONTRAPARTE', s.id_solicitud, N.hashContraparte(h, f)); c.firmas = f;
   guardar(join(d, 'solicitud-firmada.json'), s);
+  if (s.alcance !== 'datos_ficticios') { console.log(`Firmado. Sube ${join(d, 'solicitud-firmada.json')} a la carpeta 01_SOLICITUDES de Drive, sin convertirlo a Google Docs. n8n lo recoge en unos 2 minutos. Después: revisar`); return; }
   const x = await enviar('growthia-orq-pruebas', 'webhook_pruebas.token', { solicitud: s }); guardar(join(d, 'respuesta-ejecucion.json'), x);
   if (x.estado !== 'EN_REVISION') salir(`${x.estado}: ${(x.errores || []).join('; ')}`);
   console.log('Ejecutado. El resultado está retenido. Después: revisar');

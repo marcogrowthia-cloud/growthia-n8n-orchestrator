@@ -8,6 +8,7 @@ Infraestructura reproducible de n8n para GrowthIA: Fase 1 (PoC + MC11) y Fase 2 
 - `tests/`: pruebas del gate, interrupción/recuperación, evasión y MCP OAuth.
 - `evidencias/`: resultados reales de las pruebas.
 - `control/`: núcleo Q09 (PRE_EXEC y PRE_DELIVERY), firma, pruebas y candidato original con sus 70 pruebas. Ver `docs/CONTROL_Q09.md`.
+- `control/preparar_conciliacion.mjs`: primera operación real, conciliar atenciones y cobros de JazOne. Ver `docs/CONCILIACION_JAZONE.md`.
 - `control/cruzada.mjs`: auditoría cruzada entre Claude y GPT con firma de Miguel. Ver `docs/AUDITORIA_CRUZADA.md`.
 - `validacion/`: casos aislados DEMO-JAZONE y DEMO-SERVIA, con datos ficticios.
 - `docs/`: protocolo, seguridad, infraestructura, versiones e instrucciones para Marco.

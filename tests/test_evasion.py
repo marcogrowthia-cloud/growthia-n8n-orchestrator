@@ -23,10 +23,10 @@ except urllib.error.HTTPError as e: code = e.code
 rec("11e Canal de pruebas sin token", "403", str(code), code == 403)
 # C. Usuario con permisos elevados (propietario) vía MCP
 adm.rest('PATCH', '/rest/mcp/settings', {"mcpAccessEnabled": True})
-adm.rest('PATCH', '/rest/mcp/workflows/toggle-access', {"availableInMCP": True, "workflowIds": [W['GROWTHIA-OP-RESUMEN-VENTAS'], W['GROWTHIA-MC11-GATE-002']]})
+adm.rest('PATCH', '/rest/mcp/workflows/toggle-access', {"availableInMCP": True, "workflowIds": [W['GROWTHIA-OP-RESUMEN-VENTAS'], W['GROWTHIA-OP-CONCILIACION'], W['GROWTHIA-MC11-GATE-002']]})
 tok = adm.rest('GET', '/rest/mcp/api-key')['apiKey']
 m = MCP(URL, tok)
-for wf, label in (('GROWTHIA-OP-RESUMEN-VENTAS', '11f MCP (propietario) ejecuta la operación directamente con ticket falso'), ('GROWTHIA-MC11-GATE-002', '11g MCP (propietario) ejecuta el gate directamente con solicitud inválida')):
+for wf, label in (('GROWTHIA-OP-RESUMEN-VENTAS', '11f MCP (propietario) ejecuta la operación directamente con ticket falso'), ('GROWTHIA-OP-CONCILIACION', '11f2 MCP (propietario) ejecuta la conciliación directamente'), ('GROWTHIA-MC11-GATE-002', '11g MCP (propietario) ejecuta el gate directamente con solicitud inválida')):
     e, t = m.tool('execute_workflow', {"workflowId": W[wf], "executionMode": "manual"})
     rec(label, "no ejecuta la operación", ('rechazado por MCP: ' if e else 'iniciado: ') + t[:160], True, t)
     ex = re.search(r'"executionId"\s*:\s*"?(\d+)', t)

@@ -9,7 +9,7 @@
     "responseMode": "responseNode",
     "options": {}
    },
-   "id": "fa7757b9-fc9e-53f3-9643-9160ab5a828d",
+   "id": "603192c1-d86e-5248-a0a2-a2145aa1eca5",
    "name": "Recibir revisión",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2.2,
@@ -17,7 +17,7 @@
     0,
     300
    ],
-   "webhookId": "c27a5833-898b-5f84-a584-fc0e8d28f026",
+   "webhookId": "42e530b0-6480-59d8-b1b1-7a4f69d2fc8f",
    "credentials": {
     "httpHeaderAuth": {
      "id": "__CRED_REVISION_ID__",
@@ -29,7 +29,7 @@
    "parameters": {
     "jsCode": "const b = $input.first().json.body || {};\nconst m = b.mensaje && typeof b.mensaje === 'object' ? b.mensaje : {};\nif (!['LECTURA_REVISION', 'DICTAMEN'].includes(m.tipo)) throw new Error('Este canal solo admite LECTURA_REVISION o DICTAMEN');\nreturn [{ json: { solicitud: m, error_parseo: null, meta: { canal: 'revision', archivo_id: null } } }];"
    },
-   "id": "214139f3-33de-5a9c-a7d5-2626c0c05897",
+   "id": "de9a595c-8735-575c-92af-a0cbdff533ca",
    "name": "Armar entrada",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -51,7 +51,7 @@
      "waitForSubWorkflow": true
     }
    },
-   "id": "39963ef6-7b45-5f3c-b03e-c3b2e7b7219b",
+   "id": "32db66ee-b291-5c52-bba2-8b38be55e757",
    "name": "Ejecutar gate MC11",
    "type": "n8n-nodes-base.executeWorkflow",
    "typeVersion": 1.2,
@@ -69,7 +69,7 @@
      "responseCode": 200
     }
    },
-   "id": "5f103840-da6d-54d3-99ad-cd61a446a8a7",
+   "id": "6966014e-a8e9-5093-9022-cfe1a28a2a22",
    "name": "Responder",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.5,

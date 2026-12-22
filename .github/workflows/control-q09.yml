@@ -28,7 +28,7 @@ jobs:
           node gate_refuerzo_anterior_test.mjs | tail -1
           node gate_original.mjs --self-test | grep -E '"(total|pass)"'
       - name: Pruebas del núcleo
-        run: node --test control/pruebas/nucleo.test.mjs
+        run: node --test control/pruebas/nucleo.test.mjs control/pruebas/conciliacion.test.mjs
       - name: Los workflows publicados coinciden con su fuente
         run: python3 workflows/gen2.py workflows/snippets2.js workflows/fase2 && git diff --exit-code -- workflows
   n8n-aislado:

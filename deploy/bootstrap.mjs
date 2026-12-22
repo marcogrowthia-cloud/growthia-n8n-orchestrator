@@ -97,6 +97,8 @@ async function ensureTables() {
   for (const [name, cols] of Object.entries(TABLES)) {
     const f = existing.find((t) => t.name === name);
     ids[name] = f ? f.id : (await api('POST', '/data-tables', { name, columns: cols.map(([n, type]) => ({ name: n, type })) })).id;
+    // Instalaciones anteriores: añade las columnas que falten (p. ej. clase, sin la cual nada puede contar como caso real)
+    if (f) { const hay = new Set((await api('GET', `/data-tables/${f.id}/columns`)).map((c) => c.name)); for (const [n, type] of cols) if (!hay.has(n)) { await api('POST', `/data-tables/${f.id}/columns`, { name: n, type }); log(`columna ${name}.${n} añadida`); } }
   }
   return ids;
 }
@@ -126,7 +128,7 @@ async function main() {
   await waitHealthy();
   await ownerLogin();
   const state = existsSync(secretFile('state.json')) ? JSON.parse(readFileSync(secretFile('state.json'), 'utf8')) : {};
-  const boot = await createKey('bootstrap-temporal', ['dataTable:create', 'dataTable:list', 'dataTable:read', 'dataTableRow:create', 'dataTableRow:read', 'dataTableRow:update',
+  const boot = await createKey('bootstrap-temporal', ['dataTable:create', 'dataTable:list', 'dataTable:read', 'dataTableColumn:read', 'dataTableColumn:create', 'dataTableRow:create', 'dataTableRow:read', 'dataTableRow:update',
     'workflow:create', 'workflow:read', 'workflow:list', 'workflow:update', 'workflow:activate'], 1);
   apiKey = boot.raw;
   try {
@@ -153,24 +155,26 @@ async function main() {
       __CRED_N8N_ID__: C.n8n, __CRED_GOOGLE_ID__: google || 'SIN_CREDENCIAL_GOOGLE' };
     const existing = (await api('GET', '/workflows?limit=250')).data;
     const W = {};
-    const order = ['fase1/GROWTHIA-POC-001', 'fase1/GROWTHIA-MC11-POC-001', 'fase2/GROWTHIA-OP-RESUMEN-VENTAS', 'fase2/GROWTHIA-MC11-GATE-002', 'fase2/GROWTHIA-ORCHESTRATOR-001', 'fase2/GROWTHIA-ORQ-PRUEBAS-LOCAL', 'fase2/GROWTHIA-REVISION-001'];
+    const order = ['fase1/GROWTHIA-POC-001', 'fase1/GROWTHIA-MC11-POC-001', 'fase2/GROWTHIA-OP-RESUMEN-VENTAS', 'fase2/GROWTHIA-OP-CONCILIACION', 'fase2/GROWTHIA-MC11-GATE-002', 'fase2/GROWTHIA-ORCHESTRATOR-001', 'fase2/GROWTHIA-ORQ-PRUEBAS-LOCAL', 'fase2/GROWTHIA-REVISION-001'];
     // Primera pasada: crear con marcadores de IDs pendientes; segunda pasada: completar referencias cruzadas
     for (let pass = 0; pass < 2; pass++) {
       for (const o of order) {
         const name = o.split('/')[1];
-        const extra = { __W_OP__: W['GROWTHIA-OP-RESUMEN-VENTAS'] || '__W_OP__', __W_GATE__: W['GROWTHIA-MC11-GATE-002'] || '__W_GATE__',
+        const extra = { __W_OP__: W['GROWTHIA-OP-RESUMEN-VENTAS'] || '__W_OP__', __W_CONC__: W['GROWTHIA-OP-CONCILIACION'] || '__W_CONC__', __W_GATE__: W['GROWTHIA-MC11-GATE-002'] || '__W_GATE__',
           __W_CALLERS__: [W['GROWTHIA-ORCHESTRATOR-001'], W['GROWTHIA-ORQ-PRUEBAS-LOCAL'], W['GROWTHIA-REVISION-001']].filter(Boolean).join(',') || '__W_CALLERS__' };
         const { obj, pending } = template(join(WF, o + '.json'), { ...map, ...extra });
         if (pass === 1 && pending.length) throw new Error(`${name}: marcadores sin resolver ${pending}`);
         W[name] = await upsertWorkflow(obj, pass === 0 ? existing : (await api('GET', '/workflows?limit=250')).data);
+        // Un gate ya publicado no admite referencias a operaciones sin publicar: la operación se publica primero
+        if (name.startsWith('GROWTHIA-OP-')) await api('POST', `/workflows/${W[name]}/activate`);
       }
     }
     log('workflows:', Object.keys(W).join(', '));
-    const toActivate = ['GROWTHIA-OP-RESUMEN-VENTAS', 'GROWTHIA-MC11-GATE-002', 'GROWTHIA-POC-001', 'GROWTHIA-MC11-POC-001', 'GROWTHIA-ORQ-PRUEBAS-LOCAL', 'GROWTHIA-REVISION-001', ...(google ? ['GROWTHIA-ORCHESTRATOR-001'] : [])];
+    const toActivate = ['GROWTHIA-OP-RESUMEN-VENTAS', 'GROWTHIA-OP-CONCILIACION', 'GROWTHIA-MC11-GATE-002', 'GROWTHIA-POC-001', 'GROWTHIA-MC11-POC-001', 'GROWTHIA-ORQ-PRUEBAS-LOCAL', 'GROWTHIA-REVISION-001', ...(google ? ['GROWTHIA-ORCHESTRATOR-001'] : [])];
     for (const n of toActivate) { try { await api('POST', `/workflows/${W[n]}/activate`); } catch (e) { log('no se pudo activar', n, e.message.slice(0, 400)); } }
     // Registro de integridad: versiones aprobadas del gate y la operación
     const intRows = (await api('GET', `/data-tables/${T.orq_integridad}/rows?limit=50`)).data;
-    for (const n of ['GROWTHIA-OP-RESUMEN-VENTAS', 'GROWTHIA-MC11-GATE-002']) {
+    for (const n of ['GROWTHIA-OP-RESUMEN-VENTAS', 'GROWTHIA-OP-CONCILIACION', 'GROWTHIA-MC11-GATE-002']) {
       const w = await api('GET', `/workflows/${W[n]}`);
       const row = intRows.find((r) => r.workflow_id === w.id);
       if (row) await api('PATCH', `/data-tables/${T.orq_integridad}/rows/update`, { filter: { type: 'and', filters: [{ columnName: 'workflow_id', condition: 'eq', value: w.id }] }, data: { version_id: w.versionId, nombre: n } });

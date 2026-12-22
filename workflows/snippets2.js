@@ -1,4 +1,4 @@
-//@@ gate_validar +nucleo
+//@@ gate_validar +conciliacion +nucleo
 // GROWTHIA-MC11-GATE-002 · Validación de formato, origen, vigencia y parámetros (sin IA)
 const it = $input.first().json || {};
 const meta = (it.meta && typeof it.meta === 'object') ? it.meta : {};
@@ -32,6 +32,9 @@ const WORKFLOWS = {
     });
   },
 };
+WORKFLOWS.conciliacion_cobros = (p, proyecto, err) => Conciliacion.validarConciliacion(p, err);
+// Alcance por operación: solo la conciliación admite datos reales, sin datos personales y únicamente por el canal real (Drive)
+const ALCANCES = { resumen_ventas: ['datos_ficticios'], conciliacion_cobros: ['datos_ficticios', 'datos_seudonimizados'] };
 // Canal y origen
 if (!CANALES.includes(meta.canal)) e.push(`Canal no permitido: ${meta.canal}`);
 if (meta.canal === 'drive') {
@@ -50,7 +53,8 @@ else {
   else e.push('id_solicitud inválido (formato GRW-AAAAMMDD-XXXX)');
   if (s.proyecto !== undefined && !(typeof s.proyecto === 'string' && /^[A-Z0-9-]{3,32}$/.test(s.proyecto))) e.push('proyecto inválido (A-Z, 0-9, -)');
   if (s.objetivo !== undefined && !str(s.objetivo, 15, 500)) e.push('objetivo debe tener 15-500 caracteres');
-  if (s.alcance !== undefined && s.alcance !== 'datos_ficticios') e.push("alcance no permitido en esta fase (solo 'datos_ficticios')");
+  if (s.alcance !== undefined && !(Object.hasOwn(ALCANCES, s.workflow) ? ALCANCES[s.workflow] : ['datos_ficticios']).includes(s.alcance)) e.push('alcance no permitido para este workflow');
+  else if (s.alcance === 'datos_seudonimizados' && (meta.canal !== 'drive' || String(s.proyecto).startsWith('DEMO-'))) e.push('datos_seudonimizados solo por Drive y fuera de proyectos DEMO-');
   if (s.criterios_aceptacion !== undefined && !(Array.isArray(s.criterios_aceptacion) && s.criterios_aceptacion.length >= 1 && s.criterios_aceptacion.length <= 20 && s.criterios_aceptacion.every((c) => str(c, 5, 300)))) e.push('criterios_aceptacion: 1-20 textos de 5-300 caracteres');
   if (s.autorizacion !== undefined) {
     if (isObj(s.autorizacion) && Object.keys(s.autorizacion).length === 1 && typeof s.autorizacion.auth_id === 'string' && /^[A-Z0-9-]{6,40}$/.test(s.autorizacion.auth_id)) auth_id = s.autorizacion.auth_id;
@@ -61,7 +65,7 @@ else {
   const now = Date.now(), fc = Date.parse(s.fecha_creacion), ex = Date.parse(s.expira);
   if (s.fecha_creacion !== undefined) { if (Number.isNaN(fc)) e.push('fecha_creacion no es ISO'); else if (fc > now + 5 * 60e3) e.push('fecha_creacion en el futuro'); else if (now - fc > 7 * 864e5) e.push('fecha_creacion con más de 7 días'); }
   if (s.expira !== undefined) { if (Number.isNaN(ex)) e.push('expira no es ISO'); else if (ex <= now) e.push('Solicitud EXPIRADA'); else if (!Number.isNaN(fc) && ex - fc > 7 * 864e5) e.push('expira supera 7 días desde la creación'); }
-  if (typeof s.workflow === 'string' && WORKFLOWS[s.workflow]) {
+  if (typeof s.workflow === 'string' && Object.hasOwn(WORKFLOWS, s.workflow)) {
     workflow = s.workflow;
     if (!isObj(s.parametros)) e.push('parametros debe ser un objeto'); else WORKFLOWS[s.workflow](s.parametros, s.proyecto, e);
   } else if (s.workflow !== undefined) e.push(`Workflow no permitido: ${String(s.workflow).slice(0, 60)}`);
@@ -133,8 +137,8 @@ return [{ json: {
 // Construye la llamada al workflow permitido (lista cerrada; nunca un nombre o código recibido)
 const v = $('Validar solicitud').first().json;
 const d = $('Decisión MC11').first().json;
-const MAPA = { resumen_ventas: 'GROWTHIA-OP-RESUMEN-VENTAS' };
-if (!MAPA[v.workflow]) throw new Error('Workflow fuera del mapa permitido');
+const MAPA = { resumen_ventas: 'GROWTHIA-OP-RESUMEN-VENTAS', conciliacion_cobros: 'GROWTHIA-OP-CONCILIACION' };
+if (!Object.hasOwn(MAPA, v.workflow)) throw new Error('Workflow fuera del mapa permitido');
 return [{ json: { id_solicitud: v.id_solicitud, ticket: d.ticket, workflow: v.workflow, proyecto: v.solicitud.proyecto, parametros: v.solicitud.parametros } }];
 //@@ gate_eslabon_pre +nucleo
 // Anota PRE_EXEC en la bitácora encadenada ANTES de ejecutar: si no se puede anotar, no se ejecuta
@@ -246,10 +250,17 @@ const neto = r(lineas.reduce((s, l) => s + l.importe, 0)), iva = r(neto * iva_pc
 const canon = JSON.stringify({ m: p.moneda, i: iva_pct, l: lineas });
 let h = 0x811c9dc5; for (let i = 0; i < canon.length; i++) { h ^= canon.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
 return [{ json: { resultado: { moneda: p.moneda, lineas, unidades_totales: lineas.reduce((s, l) => s + l.cantidad, 0), neto, iva_pct, iva, total: r(neto + iva), sku_mayor_importe: lineas[0].sku, huella: h.toString(16).padStart(8, '0'), motor: 'n8n Code node (sin IA)' } } }];
+//@@ op_conciliacion +conciliacion
+// GROWTHIA-OP-CONCILIACION · Solo ejecuta con un ticket vigente emitido por el gate MC11. Solo lee e informa.
+const inp = $('Entrada').first().json;
+const row = $input.first().json || {};
+if (!row.id || row.estado !== 'EN_PROCESO' || !inp.ticket || row.ticket !== inp.ticket)
+  throw new Error('Ticket MC11 inválido o ausente: ejecución directa no autorizada');
+return [{ json: { resultado: Conciliacion.conciliar(inp.parametros) } }];
 //@@ orq_integridad
 // Verifica que el gate y la operación sean exactamente las versiones aprobadas
 const aprobadas = $('Leer versiones aprobadas').all().map((i) => i.json).filter((r) => r.workflow_id);
-const actuales = [$('Leer gate').first().json, $('Leer operación').first().json];
+const actuales = [$('Leer gate').first().json, $('Leer operación').first().json, $('Leer conciliación').first().json];
 const fallas = [];
 for (const w of actuales) {
   const ap = aprobadas.find((r) => r.workflow_id === w.id);

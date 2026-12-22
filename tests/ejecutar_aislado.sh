@@ -15,6 +15,7 @@ paso() { local n="$1"; shift; echo "== $n"; "$@" > "$EV/$n.txt" 2>&1 || E=1; tai
 paso gate python3 tests/test_gate.py "$U" "$S" "$EV/gate.json"
 paso q09 node tests/test_q09.mjs "$U" "$S" "$EV/q09.json"
 paso cruzada node tests/test_cruzada.mjs "$U" "$S" "$EV/cruzada.json"
+paso conciliacion node tests/test_conciliacion.mjs "$U" "$S" "$EV/conciliacion.json"
 # Interrupción real: n8n muere a mitad de la operación
 python3 tests/test_gate.py "$U" "$S" "$EV/fase2_interrupcion.json" interrupcion > "$EV/interrupcion.txt" 2>&1 & P=$!
 sleep 8; docker restart -t 0 "$N8N_CONTAINER" >/dev/null; INICIO=$(date +%s); wait $P || E=1; grep -E '^(OK|FALLA)' "$EV/interrupcion.txt" || E=1; grep -q '^FALLA' "$EV/interrupcion.txt" && E=1

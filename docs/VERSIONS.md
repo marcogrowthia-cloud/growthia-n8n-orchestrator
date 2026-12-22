@@ -12,6 +12,7 @@
 | GROWTHIA-POC-001 | Fase 1, webhook de prueba | Huella `dacee247` idéntica en instalación nueva |
 | GROWTHIA-MC11-POC-001 | Fase 1, MC11 por webhook | Se conserva por compatibilidad |
 | GROWTHIA-MC11-GATE-002 | Gate MC11 único para todos los canales | Sub-workflow |
+| GROWTHIA-OP-CONCILIACION | Conciliación de atenciones y cobros de JazOne, solo lectura | Solo llamable por el gate, con ticket |
 | GROWTHIA-OP-RESUMEN-VENTAS | Operación permitida | Solo llamable por el gate, con ticket |
 | GROWTHIA-ORCHESTRATOR-001 | Sondeo de Drive, integridad, resultados | Se publica solo si existe la credencial Google |
 | GROWTHIA-REVISION-001 | Canal del revisor por webhook con token propio | Solo 127.0.0.1 |

@@ -40,7 +40,8 @@ if FASE == 'principal':
                            "monto_max": 0, "moneda": "CLP", "usos_max": 20, "usos": 0, "expira": F(2), "estado": "ACTIVA", "aprobado_por": "Miguel", **kw}
     existentes = {r['auth_id'] for r in adm.rows('orq_autorizaciones')}
     seeds = [A("AUT-DEMO-PRUEBAS-01"), A("AUT-DEMO-AGOTADA", usos_max=1, usos=1), A("AUT-DEMO-VENCIDA", expira=F(-1)), A("AUT-DEMO-SUSPENDIDA", estado="SUSPENDIDA"),
-             A("AUT-DEMO-GASTO-5000", monto_max=5000), A("AUT-OTRO-PROYECTO", proyecto="CLIENTE-X"), A("AUT-DEMO-POR-MARCO", aprobado_por="Marco"), A("AUT-DEMO-INTERRUPCION", proyecto="DEMO-INTERRUPCION")]
+             A("AUT-DEMO-GASTO-5000", monto_max=5000), A("AUT-OTRO-PROYECTO", proyecto="CLIENTE-X"), A("AUT-DEMO-POR-MARCO", aprobado_por="Marco"), A("AUT-DEMO-INTERRUPCION", proyecto="DEMO-INTERRUPCION"),
+             A("AUT-DEMO-CONCILIA", proyecto="DEMO-CONCILIA", workflows="conciliacion_cobros", canales="prueba_local", clase="REAL")]
     nuevos = [s for s in seeds if s['auth_id'] not in existentes]
     if nuevos: print('autorizaciones sembradas por el administrador:', adm.insert('orq_autorizaciones', nuevos)[1])
     reg = nodo({"filas": True}); hay = {r['identidad'] for r in adm.rows('orq_identidades')}
