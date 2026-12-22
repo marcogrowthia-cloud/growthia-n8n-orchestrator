@@ -1,0 +1,98 @@
+{
+ "protocolo": "GROWTHIA-ORQ/2",
+ "id_solicitud": "GRW-AAAAMMDD-CODIGO01",
+ "proyecto": "PROYECTO",
+ "fecha_creacion": "AAAA-MM-DDTHH:MM:SSZ",
+ "objetivo": "Qué debe lograrse, en una frase",
+ "workflow": "resumen_ventas",
+ "parametros": {
+  "moneda": "CLP",
+  "iva_pct": 19,
+  "items": [
+   {
+    "sku": "A-001",
+    "cantidad": 3,
+    "precio_unitario": 1500
+   },
+   {
+    "sku": "B-002",
+    "cantidad": 1,
+    "precio_unitario": 9990
+   }
+  ]
+ },
+ "alcance": "datos_ficticios",
+ "criterios_aceptacion": [
+  "Total calculado con IVA 19%",
+  "Resultado registrado"
+ ],
+ "autorizacion": {
+  "auth_id": "AUT que te entregue Miguel"
+ },
+ "costos": {
+  "monto_estimado": 0,
+  "moneda": "CLP"
+ },
+ "expira": "AAAA-MM-DDTHH:MM:SSZ, como máximo 7 días después",
+ "estado": "PENDIENTE",
+ "control": {
+  "clasificacion": {
+   "complejidad": "BAJA",
+   "especialidad": "automatizacion",
+   "justificacion_seleccion": "Cálculo determinista que cubre la especialidad registrada"
+  },
+  "ficha": {
+   "id": "GRW-AAAAMMDD-CODIGO01",
+   "fecha": "AAAA-MM-DDTHH:MM:SSZ",
+   "proyecto": "PROYECTO",
+   "objetivo": "Validar el flujo con datos ficticios",
+   "destinatario": "Prueba interna",
+   "fuentes": "Datos sintéticos del repositorio",
+   "inventario": "Workflows publicados en n8n",
+   "alternativas": "Planilla manual",
+   "herramienta": "n8n",
+   "modelo": "Sin modelo de IA",
+   "metodo": "Nodo Code determinista",
+   "costo": "0 CLP",
+   "criterios": "Los de la solicitud",
+   "evidenciaDisponibilidad": "Workflow publicado y activo",
+   "skillPertinente": false,
+   "activacionRequerida": false,
+   "recursoCriticoDisponible": true,
+   "gastoAdicional": false,
+   "gastoAutorizado": false,
+   "evidenciaAutorizacion": "AUT de la solicitud",
+   "conformidadMarco": true
+  },
+  "metodo": {
+   "nombre": "Cálculo determinista en n8n",
+   "recursos": "n8n local",
+   "alternativas_descartadas": [
+    "Planilla manual: más lenta y sin trazabilidad"
+   ],
+   "costo_adicional": 0,
+   "creditos": {
+    "estado": "ESTIMADO",
+    "estimados": 0
+   }
+  },
+  "referencias": [
+   {
+    "id": "ref_id aprobado de tipo REFERENCIA",
+    "version": "versión aprobada",
+    "sha256": "sha256 aprobado"
+   },
+   {
+    "id": "ref_id aprobado de tipo INSTRUCCIONES",
+    "version": "versión aprobada",
+    "sha256": "sha256 aprobado"
+   },
+   {
+    "id": "ref_id aprobado de tipo RESTRICCIONES",
+    "version": "versión aprobada",
+    "sha256": "sha256 aprobado"
+   }
+  ],
+  "correccion": null
+ }
+}
