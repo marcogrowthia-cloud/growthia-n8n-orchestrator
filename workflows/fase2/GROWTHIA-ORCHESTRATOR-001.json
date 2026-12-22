@@ -12,7 +12,7 @@
      ]
     }
    },
-   "id": "2efbe2ab-3412-45f1-a7d5-26cb3082beb7",
+   "id": "cad85d42-f13a-5110-9061-a0f815c7adf8",
    "name": "Sondeo programado",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1.2,
@@ -32,7 +32,7 @@
     },
     "requestOptions": {}
    },
-   "id": "487ee0ab-94cd-4838-8bfe-8dff5f346fad",
+   "id": "5acdf4fd-db15-5db9-8900-47db2cd5d396",
    "name": "Leer gate",
    "type": "n8n-nodes-base.n8n",
    "typeVersion": 1,
@@ -58,12 +58,38 @@
     },
     "requestOptions": {}
    },
-   "id": "d5e3abf2-dc06-4467-8450-4587a169dc6d",
+   "id": "2f995afd-bf17-5edb-8412-554ef57122b9",
    "name": "Leer operación",
    "type": "n8n-nodes-base.n8n",
    "typeVersion": 1,
    "position": [
     400,
+    300
+   ],
+   "credentials": {
+    "n8nApi": {
+     "id": "__CRED_N8N_ID__",
+     "name": "GROWTHIA n8n API solo lectura (integridad)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "workflow",
+    "operation": "get",
+    "workflowId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__W_CONC__"
+    },
+    "requestOptions": {}
+   },
+   "id": "38eb382a-ae1e-5165-aa9c-5cafe5353e5e",
+   "name": "Leer conciliación",
+   "type": "n8n-nodes-base.n8n",
+   "typeVersion": 1,
+   "position": [
+    500,
     300
    ],
    "credentials": {
@@ -84,7 +110,7 @@
     },
     "returnAll": true
    },
-   "id": "a474f392-081f-4da3-b222-a0a978ab725e",
+   "id": "f7a7b18a-4ee6-5002-ab8d-e5b662e78215",
    "name": "Leer versiones aprobadas",
    "type": "n8n-nodes-base.dataTable",
    "typeVersion": 1.1,
@@ -96,9 +122,9 @@
   },
   {
    "parameters": {
-    "jsCode": "// Verifica que el gate y la operación sean exactamente las versiones aprobadas\nconst aprobadas = $('Leer versiones aprobadas').all().map((i) => i.json).filter((r) => r.workflow_id);\nconst actuales = [$('Leer gate').first().json, $('Leer operación').first().json];\nconst fallas = [];\nfor (const w of actuales) {\n  const ap = aprobadas.find((r) => r.workflow_id === w.id);\n  if (!ap) fallas.push(`${w.name}: sin versión aprobada registrada`);\n  else if (ap.version_id !== w.versionId || (w.activeVersionId && ap.version_id !== w.activeVersionId)) fallas.push(`${w.name}: versión ${w.versionId} distinta de la aprobada ${ap.version_id}`);\n}\nreturn [{ json: { integridad_ok: fallas.length === 0, fallas, fecha: new Date().toISOString(), execution_id: $execution.id } }];\n"
+    "jsCode": "// Verifica que el gate y la operación sean exactamente las versiones aprobadas\nconst aprobadas = $('Leer versiones aprobadas').all().map((i) => i.json).filter((r) => r.workflow_id);\nconst actuales = [$('Leer gate').first().json, $('Leer operación').first().json, $('Leer conciliación').first().json];\nconst fallas = [];\nfor (const w of actuales) {\n  const ap = aprobadas.find((r) => r.workflow_id === w.id);\n  if (!ap) fallas.push(`${w.name}: sin versión aprobada registrada`);\n  else if (ap.version_id !== w.versionId || (w.activeVersionId && ap.version_id !== w.activeVersionId)) fallas.push(`${w.name}: versión ${w.versionId} distinta de la aprobada ${ap.version_id}`);\n}\nreturn [{ json: { integridad_ok: fallas.length === 0, fallas, fecha: new Date().toISOString(), execution_id: $execution.id } }];\n"
    },
-   "id": "bf46baad-8ac0-46a2-a63d-615886be4667",
+   "id": "0fd33cdd-ea74-5c9a-b894-42d2d5adf608",
    "name": "Verificar integridad",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -118,7 +144,7 @@
      },
      "conditions": [
       {
-       "id": "abd3dab2-f27c-480f-9fba-942d39952013",
+       "id": "69ac88b9-0f1c-54ba-9844-34d3b8164d8d",
        "leftValue": "={{ $json.integridad_ok }}",
        "rightValue": "",
        "operator": {
@@ -132,7 +158,7 @@
     },
     "options": {}
    },
-   "id": "e1e48e58-257f-4481-96e3-c68030567b84",
+   "id": "53a6a439-813e-5e61-888d-782bfa6a09fe",
    "name": "¿Integridad OK?",
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
@@ -164,7 +190,7 @@
     },
     "options": {}
    },
-   "id": "6f2cfaff-c3b1-4545-9cd2-d13b2bba3481",
+   "id": "7f283009-e9a1-57ed-9946-884ac587a41e",
    "name": "Bitácora alerta",
    "type": "n8n-nodes-base.dataTable",
    "typeVersion": 1.1,
@@ -177,7 +203,7 @@
    "parameters": {
     "jsCode": "return $input.all().map((i) => ({ json: { fecha: new Date().toISOString(), evento: 'INTEGRIDAD_FALLIDA', id_solicitud: '', archivo_id: '', detalle: $('Verificar integridad').first().json.fallas.join(' | '), execution_id: String($execution.id) } }));"
    },
-   "id": "9848b554-a6d1-423a-9c04-e5365590afa2",
+   "id": "b0645f9e-bf7a-5315-aaa9-e4d133ec9e09",
    "name": "Fila alerta",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -210,7 +236,7 @@
      "handlingExtraData": "ignoreIt"
     }
    },
-   "id": "48442cee-04cf-4fb3-98f4-6d919a36edfd",
+   "id": "a531afe7-f917-586a-8f1e-5658a2038e50",
    "name": "Auditar alerta",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.7,
@@ -244,7 +270,7 @@
      ]
     }
    },
-   "id": "b898d63d-def3-4474-a574-182cf074ceb5",
+   "id": "4b0ddec6-7d49-5850-952d-0dcec08e8edf",
    "name": "Buscar solicitudes",
    "type": "n8n-nodes-base.googleDrive",
    "typeVersion": 3,
@@ -263,7 +289,7 @@
    "parameters": {
     "jsCode": "// Normaliza metadatos de Drive (origen, tipo, carpeta) de cada archivo detectado\nconst F02 = '1kbNruKGtUoankAqFyVetmVc_-iuDtgHt';\nreturn $input.all().filter((i) => i.json.id).map((i) => {\n  const f = i.json;\n  return { json: { meta: {\n    canal: 'drive', archivo_id: f.id, archivo_nombre: f.name, mime: f.mimeType,\n    creado_por: f.owners && f.owners[0] ? f.owners[0].emailAddress : null,\n    modificado_por: f.lastModifyingUser ? f.lastModifyingUser.emailAddress : null,\n    modificado_en: f.modifiedTime, carpeta: (f.parents || []).includes(F02) ? '02_EN_PROCESO' : '01_SOLICITUDES',\n  } } };\n});\n"
    },
-   "id": "10eee906-a2c5-4c79-bc6d-94dff3d5b6e3",
+   "id": "7940a53a-ef74-5804-916f-38baa4296272",
    "name": "Preparar metadatos",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -290,7 +316,7 @@
      }
     }
    },
-   "id": "d0476cf3-8bf0-437b-bb92-1923524290f4",
+   "id": "47441f40-8d62-5264-aabb-ded262cbf0a6",
    "name": "Descargar",
    "type": "n8n-nodes-base.googleDrive",
    "typeVersion": 3,
@@ -312,7 +338,7 @@
     "destinationKey": "texto",
     "options": {}
    },
-   "id": "d3592274-d7b4-4009-bc53-76b5ab099808",
+   "id": "d31535ba-4867-55d1-ab9a-5c770019c0f1",
    "name": "Leer texto",
    "type": "n8n-nodes-base.extractFromFile",
    "typeVersion": 1.2,
@@ -326,7 +352,7 @@
    "parameters": {
     "jsCode": "// Extrae el JSON de la solicitud desde texto (Docs exportado, .json o .txt). Nunca ejecuta su contenido.\nconst metas = $('Preparar metadatos').all();\nreturn $input.all().map((it, idx) => {\n  const meta = metas[idx].json.meta;\n  let solicitud = null, error_parseo = null;\n  try {\n    let t = String(it.json.texto ?? '');\n    if (it.json.error) throw new Error('No se pudo leer el archivo: ' + it.json.error);\n    if (t.length > 20000) throw new Error('Archivo demasiado grande (>20000 caracteres)');\n    t = t.replace(/^﻿/, '').replace(/[“”„]/g, '\"').replace(/[‘’]/g, \"'\").replace(/ /g, ' ');\n    const a = t.indexOf('{'), b = t.lastIndexOf('}');\n    if (a < 0 || b <= a) throw new Error('No contiene un objeto JSON');\n    solicitud = JSON.parse(t.slice(a, b + 1));\n  } catch (err) { error_parseo = err.message; }\n  return { json: { solicitud, error_parseo, meta } };\n});\n"
    },
-   "id": "c9d291aa-9187-433e-8648-480e14318301",
+   "id": "6cb2d0ae-6044-589f-a6ee-de9eec0012cc",
    "name": "Parsear solicitud",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -356,7 +382,7 @@
      "value": "1kbNruKGtUoankAqFyVetmVc_-iuDtgHt"
     }
    },
-   "id": "5c3ef19a-a136-4e50-af38-5c835ecc2c2c",
+   "id": "71fbe316-2fc7-52cb-b80d-492a5461eea2",
    "name": "Mover a EN_PROCESO",
    "type": "n8n-nodes-base.googleDrive",
    "typeVersion": 3,
@@ -375,7 +401,7 @@
    "parameters": {
     "jsCode": "return $('Parsear solicitud').all().map((i) => ({ json: i.json }));"
    },
-   "id": "0a3817c2-1790-4c4b-b322-f033c2829ff6",
+   "id": "e6cd7b5a-a14d-503a-8073-67f204a5a165",
    "name": "Recuperar carga",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -397,7 +423,7 @@
      "waitForSubWorkflow": true
     }
    },
-   "id": "0ce2ebcc-2ade-47ac-ab94-0802f760e8ab",
+   "id": "49488b23-f169-5ebd-8bc9-468aa6cd7652",
    "name": "Ejecutar gate MC11",
    "type": "n8n-nodes-base.executeWorkflow",
    "typeVersion": 1.2,
@@ -409,9 +435,9 @@
   },
   {
    "parameters": {
-    "jsCode": "// Une la respuesta del gate con el archivo y decide el destino en Drive\nconst F03 = '1ilxgWMn0o95SbIOE5Aw0P2PJjbtXNhR3', F04 = '1ByUR3wUd5g5Q7tjyCj0bc1QQeU4kqqdb';\nconst cargas = $('Recuperar carga').all();\nreturn $input.all().map((it, idx) => {\n  const r = it.json, meta = cargas[idx].json.meta;\n  const estado = r.estado || 'ERROR';\n  return { json: {\n    finalizar: estado !== 'EN_CURSO', destino: estado === 'EJECUTADA' ? F03 : F04, archivo_id: meta.archivo_id,\n    fila: {\n      id_solicitud: r.id_solicitud || `SIN-ID (${meta.archivo_nombre})`, fecha_ejecucion: r.fecha_ejecucion || new Date().toISOString(),\n      estado_final: estado, workflow: r.workflow || '', proyecto: r.proyecto || '',\n      resultado_json: r.resultado ? JSON.stringify(r.resultado) : '', evidencias: JSON.stringify({ ...(r.evidencias || {}), orquestador_execution_id: $execution.id, archivo: meta.archivo_nombre }),\n      errores: (r.errores || [r.error || 'sin respuesta del gate']).join(' | '), costo_ia: '0 (sin IA)', costo_infra: 'no medible por ejecución',\n      execution_id: String($execution.id), archivo_solicitud: `https://drive.google.com/file/d/${meta.archivo_id}`,\n    },\n  } };\n});\n"
+    "jsCode": "// Une la respuesta del gate con el archivo y decide el destino en Drive\nconst F03 = '1ilxgWMn0o95SbIOE5Aw0P2PJjbtXNhR3', F04 = '1ByUR3wUd5g5Q7tjyCj0bc1QQeU4kqqdb';\nconst cargas = $('Recuperar carga').all();\nreturn $input.all().map((it, idx) => {\n  const r = it.json, meta = cargas[idx].json.meta;\n  const estado = r.estado || 'ERROR';\n  return { json: {\n    finalizar: estado !== 'EN_CURSO', destino: ['EN_REVISION', 'ENTREGADA'].includes(estado) ? F03 : F04, archivo_id: meta.archivo_id,\n    fila: {\n      id_solicitud: r.id_solicitud || `SIN-ID (${meta.archivo_nombre})`, fecha_ejecucion: r.fecha_ejecucion || new Date().toISOString(),\n      estado_final: estado, workflow: r.workflow || '', proyecto: r.proyecto || '',\n      resultado_json: r.resultado ? JSON.stringify(r.resultado) : '', evidencias: JSON.stringify({ ...(r.evidencias || {}), orquestador_execution_id: $execution.id, archivo: meta.archivo_nombre }),\n      errores: (r.errores || [r.error || 'sin respuesta del gate']).join(' | '), costo_ia: '0 (sin IA)', costo_infra: 'no medible por ejecución',\n      execution_id: String($execution.id), archivo_solicitud: `https://drive.google.com/file/d/${meta.archivo_id}`,\n    },\n  } };\n});\n"
    },
-   "id": "ad729d6a-2cbc-4f6f-a286-015495c16d5d",
+   "id": "dd4d0f4b-f44f-5984-8395-1a4a701195d0",
    "name": "Preparar registro",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -431,7 +457,7 @@
      },
      "conditions": [
       {
-       "id": "abf85d98-b1cc-4ff7-a3f5-07abbd7468d6",
+       "id": "68d5df8f-3c11-56f7-8a2d-8b44e17d4bdc",
        "leftValue": "={{ $json.finalizar }}",
        "rightValue": "",
        "operator": {
@@ -445,7 +471,7 @@
     },
     "options": {}
    },
-   "id": "03231d22-b2bc-4209-8063-7e7bab540a26",
+   "id": "7e6be061-c65f-503e-bbee-99d6162a356a",
    "name": "¿Finalizar?",
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
@@ -475,7 +501,7 @@
      "value": "={{ $json.destino }}"
     }
    },
-   "id": "d82fdfbe-8acb-4304-b3d6-a0c8b153a982",
+   "id": "61a99746-f792-5598-abe5-0dbd25ac5f5c",
    "name": "Mover a destino",
    "type": "n8n-nodes-base.googleDrive",
    "typeVersion": 3,
@@ -494,7 +520,7 @@
    "parameters": {
     "jsCode": "return $('¿Finalizar?').all().map((i) => ({ json: i.json.fila }));"
    },
-   "id": "82f7de72-f6b1-4f9b-97a2-997c3b0772bd",
+   "id": "d8fa1593-e9cf-532a-95e3-0d767e0181d0",
    "name": "Filas de resultado",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -527,7 +553,7 @@
      "handlingExtraData": "ignoreIt"
     }
    },
-   "id": "672b4c33-d4bb-4c07-9661-055327a12416",
+   "id": "abe47b58-4361-5322-a282-622ab2208194",
    "name": "Anotar resultado",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.7,
@@ -549,7 +575,7 @@
    "parameters": {
     "jsCode": "return $('Filas de resultado').all().map((i) => ({ json: { fecha: new Date().toISOString(), evento: 'FINALIZADA_' + i.json.estado_final, id_solicitud: i.json.id_solicitud, archivo_id: i.json.archivo_solicitud, detalle: i.json.errores || 'sin errores', execution_id: String($execution.id) } }));"
    },
-   "id": "9f605eed-d9a4-45d0-aefd-4de3c5ebe380",
+   "id": "c27a5833-898b-5f84-a584-fc0e8d28f026",
    "name": "Filas de auditoría",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -582,7 +608,7 @@
      "handlingExtraData": "ignoreIt"
     }
    },
-   "id": "db45b453-eab1-4625-835d-e95ad8244033",
+   "id": "fa7757b9-fc9e-53f3-9643-9160ab5a828d",
    "name": "Anotar auditoría",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.7,
@@ -625,6 +651,17 @@
    ]
   },
   "Leer operación": {
+   "main": [
+    [
+     {
+      "node": "Leer conciliación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer conciliación": {
    "main": [
     [
      {

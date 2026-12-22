@@ -1,0 +1,11 @@
+OK  | 11a Clave operativa intenta modificar el gate | 403 | {'message': 'Forbidden'}
+OK  | 11b Clave operativa intenta desactivar el gate | 403 | {'message': 'Forbidden'}
+OK  | 11c Clave operativa intenta crear una autorización | 403 | {'message': 'Forbidden'}
+OK  | 11d Clave operativa intenta listar credenciales | 403 | {'message': 'Forbidden'}
+OK  | 11e Canal de pruebas sin token | 403 | 
+OK  | 11f MCP (propietario) ejecuta la operación directamente con ticket falso | iniciado: {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Tr | {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Trigger, Form Trigger, Chat Trigger, Manual Trigger."}
+OK  | 11f2 MCP (propietario) ejecuta la conciliación directamente | iniciado: {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Tr | {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Trigger, Form Trigger, Chat Trigger, Manual Trigger."}
+OK  | 11g MCP (propietario) ejecuta el gate directamente con solicitud inválida | iniciado: {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Tr | {"executionId":null,"status":"error","error":"This workflow has no trigger that can be executed in manual mode. Supported triggers: Schedule Trigger, Webhook Trigger, Form Trigger, Chat Trigger, Manual Trigger."}
+OK  | 11h Workflow ajeno llama a la operación (política de llamadas + ticket) | estado error;  | {"message": "Forbidden"}
+OK  | 11i Propietario modifica el gate (agrega a Marco como aprobador): el orquestador lo detecta | 1 alerta(s) | GROWTHIA-MC11-GATE-002: versión b484fe1b-f624-4a0f-98dc-1c7c8024c3df distinta de la aprobada ed017e44-6ca8-421d-aea2-202fc92d680e
+10/10 como se esperaba

@@ -1,5 +1,7 @@
 # Instrucciones para Marco: prueba real desde ChatGPT Plus
 
+> **Vale solo para la versión anterior (protocolo ORQ/1, commit `ac45cf9`).** Con el control Q09 instalado, esta solicitud se rechaza por Gate omitido. Usa `CONTROL_Q09.md`.
+
 **Requisito previo (lo confirma Claude antes de que empieces):** n8n está encendido, el orquestador publicado y la autorización `AUT-MARCO-PRUEBA-01` sembrada por Miguel.
 
 ## Datos de la prueba

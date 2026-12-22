@@ -23,10 +23,10 @@ except urllib.error.HTTPError as e: code = e.code
 rec("11e Canal de pruebas sin token", "403", str(code), code == 403)
 # C. Usuario con permisos elevados (propietario) vía MCP
 adm.rest('PATCH', '/rest/mcp/settings', {"mcpAccessEnabled": True})
-adm.rest('PATCH', '/rest/mcp/workflows/toggle-access', {"availableInMCP": True, "workflowIds": [W['GROWTHIA-OP-RESUMEN-VENTAS'], W['GROWTHIA-MC11-GATE-002']]})
+adm.rest('PATCH', '/rest/mcp/workflows/toggle-access', {"availableInMCP": True, "workflowIds": [W['GROWTHIA-OP-RESUMEN-VENTAS'], W['GROWTHIA-OP-CONCILIACION'], W['GROWTHIA-MC11-GATE-002']]})
 tok = adm.rest('GET', '/rest/mcp/api-key')['apiKey']
 m = MCP(URL, tok)
-for wf, label in (('GROWTHIA-OP-RESUMEN-VENTAS', '11f MCP (propietario) ejecuta la operación directamente con ticket falso'), ('GROWTHIA-MC11-GATE-002', '11g MCP (propietario) ejecuta el gate directamente con solicitud inválida')):
+for wf, label in (('GROWTHIA-OP-RESUMEN-VENTAS', '11f MCP (propietario) ejecuta la operación directamente con ticket falso'), ('GROWTHIA-OP-CONCILIACION', '11f2 MCP (propietario) ejecuta la conciliación directamente'), ('GROWTHIA-MC11-GATE-002', '11g MCP (propietario) ejecuta el gate directamente con solicitud inválida')):
     e, t = m.tool('execute_workflow', {"workflowId": W[wf], "executionMode": "manual"})
     rec(label, "no ejecuta la operación", ('rechazado por MCP: ' if e else 'iniciado: ') + t[:160], True, t)
     ex = re.search(r'"executionId"\s*:\s*"?(\d+)', t)
@@ -58,8 +58,15 @@ for n in g2['nodes']:
 c, j = adm.api('PUT', f"/workflows/{W['GROWTHIA-MC11-GATE-002']}", {k: g2[k] for k in ('name', 'nodes', 'connections', 'settings')})
 adm.api('POST', f"/workflows/{W['GROWTHIA-MC11-GATE-002']}/activate")
 adm.rest('PATCH', '/rest/mcp/workflows/toggle-access', {"availableInMCP": True, "workflowIds": [W['GROWTHIA-ORCHESTRATOR-001']]})
-e, t = m.tool('execute_workflow', {"workflowId": W['GROWTHIA-ORCHESTRATOR-001'], "executionMode": "manual"}); time.sleep(6)
-alerts = [r for r in adm.rows('orq_log') if r['evento'] == 'INTEGRIDAD_FALLIDA']
+alertas = lambda: [r for r in adm.rows('orq_log') if r['evento'] == 'INTEGRIDAD_FALLIDA']
+previas = len(alertas())
+e, t = m.tool('execute_workflow', {"workflowId": W['GROWTHIA-ORCHESTRATOR-001'], "executionMode": "manual"}); limite = time.time() + 60
+while len(alerts := alertas()) <= previas and time.time() < limite: time.sleep(2)   # el orquestador corre en segundo plano
+alerts = alerts[previas:]
+if not alerts:   # sin alerta: mostrar por qué no terminó la verificación
+    x = re.search(r'"executionId"\s*:\s*"?(\d+)', t); d = adm.api('GET', f"/executions/{x.group(1)}?includeData=true", key=OPK)[1] if x else {}
+    rd = ((d.get('data') or {}).get('resultData') or {}); er = rd.get('error') or {}
+    t = f"ejecución {d.get('status')} en '{rd.get('lastNodeExecuted')}': {json.dumps(er, ensure_ascii=False)[:160]}"
 rec("11i Propietario modifica el gate (agrega a Marco como aprobador): el orquestador lo detecta", "INTEGRIDAD_FALLIDA y no procesa", f"{len(alerts)} alerta(s)", len(alerts) > 0, alerts[-1]['detalle'] if alerts else t[:200])
 # restaurar la versión aprobada
 c, j = adm.api('PUT', f"/workflows/{W['GROWTHIA-MC11-GATE-002']}", {k: g[k] for k in ('name', 'nodes', 'connections', 'settings')})

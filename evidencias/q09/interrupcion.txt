@@ -1,0 +1,2 @@
+OK  | 09 Interrupción durante la ejecución (n8n se reinicia a mitad) | esperado HTTP 0 | obtenido HTTP 0 | Remote end closed connection without response
+1/1 como se esperaba

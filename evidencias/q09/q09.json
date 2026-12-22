@@ -1,0 +1,388 @@
+{
+ "tipo": "pruebas sintéticas con identidades DEMO-; no son casos reales ni revisión independiente",
+ "n8n": "2.49.9",
+ "fecha": "2026-12-22T01:52:17.286Z",
+ "total": 42,
+ "pass": 42,
+ "resultados": [
+  {
+   "prueba": "P1 Encargo conforme: se ejecuta y se retiene",
+   "esperado": "EN_REVISION",
+   "obtenido": "EN_REVISION",
+   "ok": true,
+   "motivos": [],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "P2 El revisor designado lee el resultado",
+   "esperado": "LECTURA_OK",
+   "obtenido": "LECTURA_OK",
+   "ok": true,
+   "motivos": [],
+   "resultado_expuesto": true
+  },
+  {
+   "prueba": "N1 Gate omitido",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC: Gate omitido (falta el bloque control)"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N1b Protocolo anterior sin control (GROWTHIA-ORQ/1)",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC: Gate omitido (falta el bloque control)",
+    "protocolo debe ser GROWTHIA-ORQ/2"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N2 Referencia alterada antes de ejecutar",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC C04: referencia DEMO-REF-MAESTRO ALTERADA: no coincide con la versión aprobada"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N2b Referencia cambiada entre ejecución y entrega",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_DELIVERY C04: referencia DEMO-REF-MAESTRO ALTERADA: no coincide con la versión aprobada"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N3 Revisor designado = ejecutor",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC C05: identidad DEMO-EJECUTOR tiene rol EJECUTOR, se exige REVISOR"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N3b Ejecutor con otro nombre, rol y clave",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC C05: el revisor y el ejecutor tienen el mismo controlador real (demo-entidad-b)"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N3c El ejecutor firma el dictamen",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_DELIVERY C05: firma del revisor ausente o inválida"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N3d Delegación ficticia: el orquestador firma por el ejecutor",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC C02: firma de ejecutor ausente o inválida para este encargo"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N4 Firmas de un encargo anterior en otro nuevo",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC C02: firma de orquestador ausente o inválida para este encargo",
+    "PRE_EXEC C02: firma de ejecutor ausente o inválida para este encargo",
+    "PRE_EXEC C05: firma de contraparte ausente o inválida para este encargo"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N4b Reenvío del mismo encargo aprobado",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "DUPLICADA: ya registrada con estado EN_REVISION"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N6 Cierre sin evidencia",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_DELIVERY C05: CIERRE SIN EVIDENCIA: no hay criterios evaluados"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N6b Evidencia no verificable (hash desconocido)",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_DELIVERY C05: CIERRE SIN EVIDENCIA verificable en: Total calculado con IVA 19%",
+    "PRE_DELIVERY C05: CIERRE SIN EVIDENCIA verificable en: Resultado registrado"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N7 Entrega sin que el revisor haya leído",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_DELIVERY C05: sin acuse de lectura vigente: el revisor no acreditó haber leído el resultado"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N7b Entrega sin decisión de aceptar",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_DELIVERY C05: decision debe ser ACEPTAR o RECHAZAR"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N7c Canal del revisor sin su token",
+   "esperado": "HTTP 403",
+   "obtenido": "HTTP 403",
+   "ok": true,
+   "motivos": [
+    "Authorization data is wrong!"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N8 Gasto no autorizado",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "Gasto no autorizado: 1000 CLP (máximo 0 CLP)",
+    "PRE_EXEC C03: GASTO no autorizado: 1000 supera el presupuesto adicional de 0"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N8b Gasto oculto en el método",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC C03: GASTO: el costo del método no coincide con costos.monto_estimado"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "P3 Entrega con dictamen válido",
+   "esperado": "ENTREGADA",
+   "obtenido": "ENTREGADA",
+   "ok": true,
+   "motivos": [],
+   "resultado_expuesto": true
+  },
+  {
+   "prueba": "N4c Dictamen reutilizado",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_DELIVERY C04: el encargo no está en revisión (estado ENTREGADA)",
+    "PRE_DELIVERY C05: sin acuse de lectura vigente: el revisor no acreditó haber leído el resultado"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N5 Primer fallo",
+   "esperado": "ERROR",
+   "obtenido": "ERROR",
+   "ok": true,
+   "motivos": [
+    "Fallo de prueba: fila 12 sin precio [line 7]",
+    "C07: primer fallo, el reintento exige correccion declarada"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N5b Reintento sin corrección",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261222-Y1TCHEM): declarar correccion con error_previo, causa_raiz y cambio"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N5c Segundo error equivalente (cambia el número de fila)",
+   "esperado": "ERROR",
+   "obtenido": "ERROR",
+   "ok": true,
+   "motivos": [
+    "Fallo de prueba: fila 99 sin precio [line 7]",
+    "C07: segundo fallo equivalente, método BLOQUEADO (2)"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N5d Tercer intento, ya con parámetros sanos",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC C07: método BLOQUEADO por error reincidente (2 veces): Fallo de prueba: fila 99 sin precio [line 7]",
+    "PRE_EXEC C07: correccion declarada sin un fallo previo abierto"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N9 Resultado alterado en la tabla antes de entregar",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_DELIVERY C04: el resultado guardado fue ALTERADO después de la ejecución"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "V1 DEMO-JAZONE: ejecución aislada con datos ficticios",
+   "esperado": "EN_REVISION",
+   "obtenido": "EN_REVISION",
+   "ok": true,
+   "motivos": [],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "V1b DEMO-JAZONE: total esperado 65450",
+   "ok": true,
+   "detalle": "obtenido 65450"
+  },
+  {
+   "prueba": "V1c DEMO-JAZONE: entrega con dictamen",
+   "esperado": "ENTREGADA",
+   "obtenido": "ENTREGADA",
+   "ok": true,
+   "motivos": [],
+   "resultado_expuesto": true
+  },
+  {
+   "prueba": "V1d DEMO-JAZONE: contabilizado como simulación",
+   "ok": true,
+   "detalle": "SIMULACION"
+  },
+  {
+   "prueba": "V2 DEMO-SERVIA: ejecución aislada con datos ficticios",
+   "esperado": "EN_REVISION",
+   "obtenido": "EN_REVISION",
+   "ok": true,
+   "motivos": [],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "V2b DEMO-SERVIA: total esperado 142800",
+   "ok": true,
+   "detalle": "obtenido 142800"
+  },
+  {
+   "prueba": "V2c DEMO-SERVIA: entrega con dictamen",
+   "esperado": "ENTREGADA",
+   "obtenido": "ENTREGADA",
+   "ok": true,
+   "motivos": [],
+   "resultado_expuesto": true
+  },
+  {
+   "prueba": "V2d DEMO-SERVIA: contabilizado como simulación",
+   "ok": true,
+   "detalle": "SIMULACION"
+  },
+  {
+   "prueba": "N10 El revisor rechaza: no hay entrega",
+   "esperado": "RECHAZADA_REVISION",
+   "obtenido": "RECHAZADA_REVISION",
+   "ok": true,
+   "motivos": [
+    "Rechazada por el revisor: El desglose no sirve para el destinatario"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N10b Aceptar después de un rechazo",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_DELIVERY C04: el encargo no está en revisión (estado RECHAZADA_REVISION)",
+    "PRE_DELIVERY C05: sin acuse de lectura vigente: el revisor no acreditó haber leído el resultado"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N10c Nuevo encargo sin corregir lo rechazado",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "PRE_EXEC C07: hay un fallo previo sin corregir (GRW-20261222-Y1TCHEH): declarar correccion con error_previo, causa_raiz y cambio"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "P4 Encargo con corrección declarada",
+   "esperado": "EN_REVISION",
+   "obtenido": "EN_REVISION",
+   "ok": true,
+   "motivos": [],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "N11 Recuperación con autorización suspendida entretanto",
+   "esperado": "RECHAZADA",
+   "obtenido": "RECHAZADA",
+   "ok": true,
+   "motivos": [
+    "Autorización en estado SUSPENDIDA"
+   ],
+   "resultado_expuesto": false
+  },
+  {
+   "prueba": "B1 Bitácora encadenada íntegra",
+   "ok": true,
+   "detalle": "66 eslabones; "
+  },
+  {
+   "prueba": "B2 Orden de transiciones del caso entregado",
+   "ok": true,
+   "detalle": "PRE_EXEC_GO > EJECUTADA_RETENIDA > LECTURA_REVISION > PRE_DELIVERY_NO_GO > PRE_DELIVERY_NO_GO > PRE_EXEC_NO_GO > PRE_DELIVERY_NO_GO > PRE_DELIVERY_NO_GO > PRE_DELIVERY_NO_GO > PRE_DELIVERY_GO > PRE_DELIVERY_NO_GO"
+  },
+  {
+   "prueba": "B3 Casos reales contabilizados",
+   "ok": true,
+   "detalle": "0 (esperado 0: todo es simulación)"
+  }
+ ]
+}

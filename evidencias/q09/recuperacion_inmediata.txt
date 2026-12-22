@@ -1,0 +1,2 @@
+OK  | 10a Reintento inmediato mientras sigue EN_PROCESO (<2 min) | esperado EN_CURSO | obtenido EN_CURSO | Solicitud en curso en otra ejecución
+1/1 como se esperaba

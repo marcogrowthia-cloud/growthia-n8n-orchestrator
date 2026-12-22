@@ -1,0 +1,124 @@
+{
+ "name": "GROWTHIA-REVISION-001",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "growthia-revision",
+    "authentication": "headerAuth",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "603192c1-d86e-5248-a0a2-a2145aa1eca5",
+   "name": "Recibir revisión",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    300
+   ],
+   "webhookId": "42e530b0-6480-59d8-b1b1-7a4f69d2fc8f",
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "__CRED_REVISION_ID__",
+     "name": "GROWTHIA webhook revisor"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nconst m = b.mensaje && typeof b.mensaje === 'object' ? b.mensaje : {};\nif (!['LECTURA_REVISION', 'DICTAMEN'].includes(m.tipo)) throw new Error('Este canal solo admite LECTURA_REVISION o DICTAMEN');\nreturn [{ json: { solicitud: m, error_parseo: null, meta: { canal: 'revision', archivo_id: null } } }];"
+   },
+   "id": "de9a595c-8735-575c-92af-a0cbdff533ca",
+   "name": "Armar entrada",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "__W_GATE__"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "32db66ee-b291-5c52-bba2-8b38be55e757",
+   "name": "Ejecutar gate MC11",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    440,
+    300
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ $json }}",
+    "options": {
+     "responseCode": 200
+    }
+   },
+   "id": "6966014e-a8e9-5093-9022-cfe1a28a2a22",
+   "name": "Responder",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    660,
+    300
+   ]
+  }
+ ],
+ "connections": {
+  "Recibir revisión": {
+   "main": [
+    [
+     {
+      "node": "Armar entrada",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Armar entrada": {
+   "main": [
+    [
+     {
+      "node": "Ejecutar gate MC11",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ejecutar gate MC11": {
+   "main": [
+    [
+     {
+      "node": "Responder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "all",
+  "saveDataErrorExecution": "all",
+  "saveManualExecutions": true,
+  "callerPolicy": "none"
+ }
+}

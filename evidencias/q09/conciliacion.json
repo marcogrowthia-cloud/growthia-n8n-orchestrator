@@ -1,0 +1,42 @@
+[
+ {
+  "prueba": "J1 Preparar borrador desde CSV",
+  "ok": true,
+  "detalle": "GRW-20261222-B151EA80: 4 atenciones y 5 cobros, sin datos personales"
+ },
+ {
+  "prueba": "J2 Encargo en circuito claude",
+  "ok": true,
+  "detalle": "Pega /tmp/concilia-q9Uv9s/casos/GRW-20261222-B151EA80/1-para-andres.txt en el chat de Andrés (openai-gpt) y guarda su respuesta. Después: autorizar"
+ },
+ {
+  "prueba": "J3 Ejecuta en n8n y retiene",
+  "ok": true,
+  "detalle": "GRW-20261222-B151EA80: Conciliar atenciones y cobros de JazOne entre 2026-12-01 y 2026-12-31\nAndrés (DEMO-ANDRES-GPT): GO. Opinión sintética de prueba, recalculada desde los parámetros\nEscribe AUTORIZO para continuar: Ejecutado. El resultado está retenido. Después: revisar"
+ },
+ {
+  "prueba": "J4 Lectura del resultado",
+  "ok": true,
+  "detalle": "Pega /tmp/concilia-q9Uv9s/casos/GRW-20261222-B151EA80/2-para-andres.txt en un chat de Andrés (openai-gpt) y guarda su respuesta. Después: dictaminar"
+ },
+ {
+  "prueba": "J5 Resultado igual al calculado a mano",
+  "ok": true,
+  "detalle": "{\"t\":{\"atenciones\":4,\"cobrado\":53028,\"cobrado_sin_atencion\":5000,\"cobros\":5,\"diferencia\":-52972,\"venta_neta\":106000},\"e\":{\"CONCILIADA\":2,\"DIFERENCIA\":1,\"SIN_COBRO\":1,\"SIN_VENTA\":0},\"alertas\":6}"
+ },
+ {
+  "prueba": "J6 Entrega con firma de Miguel",
+  "ok": true,
+  "detalle": "Resultado:\n{\n \"alertas\": [\n  {\n   \"detalle\": \"el cobro no corresponde a ninguna atención del periodo\",\n   \"id\": \"COB-00000006-0000-4000-8000-000000000000\",\n   \"tipo\": \"COBRO_SIN_ATENCION\"\n  },\n  {\n   \"detalle\": \"atención del 2026-12-20, posterior al corte 2026-12-10\",\n   \"id\": \"ATE-00000004-0000-4000-8000-000000000000\",\n   \"tipo\": \"FECHA_FUTURA\"\n  },\n  {\n   \"detalle\": \"cobro del 2026-12-20, posterior al corte 2026-12-10\",\n   \"id\": \"COB-00000004-0000-4000-8000-000000000000\",\n   \"tipo\": \"FECHA_FUTURA\"\n  },\n  {\n   \"detalle\": \"importe 28 CLP: puede estar escrito en miles\",\n   \"id\": \"COB-00000003-0000-4000-8000-000000000000\",\n   \"tipo\": \"POSIBLE_ERROR_DE_UNIDAD\"\n  },\n  {\n   \"detalle\": \"el cobro no tiene comprobante registrado\",\n   \"id\": \"COB-00000004-0000-4000-8000-000000000000\",\n   \"tipo\": \"SIN_COMPROBANTE\"\n  },\n  {\n   \"detalle\": \"la atención no tiene costo registrado\",\n   \"id\": \"ATE-00000002-0000-4000-8000-000000000000\",\n   \"tipo\": \"SIN_COSTO\"\n  }\n ],\n \"detalle\": [\n  {\n   \"cobrado\": 28000,\n   \"cobros\": 2,\n   \"diferencia\": 0,\n   \"estado\": \"CONCILIADA\",\n   \"fecha\": \"2026-12-01\",\n   \"id\": \"ATE-00000001-0000-4000-8000-000000000000\",\n   \"venta_neta\": 28000\n  },\n  {\n   \"cobrado\": 28,\n   \"cobros\": 1,\n   \"diferencia\": -27972,\n   \"estado\": \"DIFERENCIA\",\n   \"fecha\": \"2026-12-02\",\n   \"id\": \"ATE-00000002-0000-4000-8000-000000000000\",\n   \"venta_neta\": 28000\n  },\n  {\n   \"cobrado\": 0,\n   \"cobros\": 0,\n   \"diferencia\": -30000,\n   \"estado\": \"SIN_COBRO\",\n   \"fecha\": \"2026-12-03\",\n   \"id\": \"ATE-00000003-0000-4000-8000-000000000000\",\n   \"venta_neta\": 30000\n  },\n  {\n   \"cobrado\": 20000,\n   \"cobros\": 1,\n   \"diferencia\": 0,\n   \"estado\": \"CONCILIADA\",\n   \"fecha\": \"2026-12-20\",\n   \"id\": \"ATE-00000004-0000-4000-8000-000000000000\",\n   \"venta_neta\": 20000\n  }\n ],\n \"moneda\": \"CLP\",\n \"motor\": \"n8n Code node (sin IA)\",\n \"nota\": \"Informe de solo lectura. No corrige datos: cada diferencia requiere comprobante y decisión humana.\",\n \"periodo\": {\n  \"corte\": \"2026-12-10\",\n  \"desde\": \"2026-12-01\",\n  \"hasta\": \"2026-12-31\"\n },\n \"por_estado\": {\n  \"CONCILIADA\": 2,\n  \"DIFERENCIA\": 1,\n  \"SIN_COBRO\": 1,\n  \"SIN_VENTA\": 0\n },\n \"totales\": {\n  \"atenciones\": 4,\n  \"cobrado\": 53028,\n  \"cobrado_sin_atencion\": 5000,\n  \"cobros\": 5,\n  \"diferencia\": -52972,\n  \"venta_neta\": 106000\n }\n}\n\nAndrés (DEMO-ANDRES-GPT): GO. Opinión sintética de prueba, recalculada desde los parámetros\nSi no estás de acuerdo, cancela y usa --rechazo \"motivo\".\nEscribe ACEPTO para continuar: ENTREGADA"
+ },
+ {
+  "prueba": "J7 Aun con autorización REAL, queda como SIMULACION",
+  "ok": true,
+  "detalle": "SIMULACION"
+ },
+ {
+  "prueba": "J8 Datos reales por el canal de prueba",
+  "ok": true,
+  "detalle": "datos_seudonimizados solo por Drive y fuera de proyectos DEMO-"
+ }
+]

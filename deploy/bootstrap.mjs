@@ -11,7 +11,7 @@ const URL_ = (args.url || 'http://localhost:5678').replace(/\/$/, '');
 const SEC = resolve(args.secrets || './secrets');
 const WF = resolve(args.workflows || '../workflows');
 const GOOGLE_KEY = args['google-key'] || findGoogleKey();
-const INTERNAL_URL = args['internal-url'] || 'http://localhost:5678'; // URL de n8n vista desde dentro del contenedor
+const INTERNAL_URL = args['internal-url'] || 'http://127.0.0.1:5678'; // vista desde dentro del contenedor; no usar localhost: puede resolver a IPv6 y n8n escucha en IPv4
 mkdirSync(SEC, { recursive: true });
 const log = (...m) => console.log('[bootstrap]', ...m);
 const secretFile = (n) => join(SEC, n);
@@ -78,8 +78,14 @@ const TABLES = {
   growthia_poc_log: [['request_id', 'string'], ['workflow', 'string'], ['status', 'string'], ['reason', 'string'], ['result', 'string'], ['execution_id', 'string']],
   mc11_autorizaciones: [['auth_id', 'string'], ['operacion', 'string'], ['aprobado_por', 'string'], ['monto_max', 'number'], ['expira', 'date'], ['estado', 'string'], ['usada', 'boolean']],
   orq_solicitudes: [['request_id', 'string'], ['archivo_id', 'string'], ['hash', 'string'], ['estado', 'string'], ['intentos', 'number'], ['canal', 'string'], ['ticket', 'string'], ['recibida', 'date'], ['actualizada', 'date'], ['motivo', 'string'], ['resultado', 'string']],
-  orq_autorizaciones: [['auth_id', 'string'], ['proyecto', 'string'], ['workflows', 'string'], ['canales', 'string'], ['alcance', 'string'], ['monto_max', 'number'], ['moneda', 'string'], ['usos_max', 'number'], ['usos', 'number'], ['expira', 'date'], ['estado', 'string'], ['aprobado_por', 'string']],
+  orq_autorizaciones: [['auth_id', 'string'], ['proyecto', 'string'], ['workflows', 'string'], ['canales', 'string'], ['alcance', 'string'], ['monto_max', 'number'], ['moneda', 'string'], ['usos_max', 'number'], ['usos', 'number'], ['expira', 'date'], ['estado', 'string'], ['aprobado_por', 'string'], ['clase', 'string']],
   orq_integridad: [['workflow_id', 'string'], ['nombre', 'string'], ['version_id', 'string']],
+  // Q09: registros que solo escribe un humano (identidades, referencias) y custodia del gate (control, bloqueos, bitácora encadenada)
+  orq_identidades: [['identidad', 'string'], ['rol', 'string'], ['controlador', 'string'], ['especialidades', 'string'], ['clave_publica', 'string'], ['estado', 'string'], ['registrada_por', 'string']],
+  orq_referencias: [['ref_id', 'string'], ['tipo', 'string'], ['version', 'string'], ['sha256', 'string'], ['estado', 'string'], ['aprobada_por', 'string']],
+  orq_control: [['request_id', 'string'], ['encargo_hash', 'string'], ['solicitud_json', 'string'], ['huella_revisor', 'string'], ['orquestador', 'string'], ['ejecutor', 'string'], ['contraparte', 'string'], ['revisor', 'string'], ['clase', 'string'], ['resultado_hash', 'string'], ['acuse', 'string'], ['lectura_emitida', 'string'], ['dictamen_json', 'string']],
+  orq_bloqueos: [['clave', 'string'], ['proyecto', 'string'], ['workflow', 'string'], ['huella_error', 'string'], ['cuenta', 'number'], ['estado', 'string'], ['ultimo_error', 'string'], ['ultima_solicitud', 'string'], ['actualizada', 'date'], ['liberado_por', 'string']],
+  orq_ledger: [['seq', 'number'], ['request_id', 'string'], ['transicion', 'string'], ['actor', 'string'], ['sesion', 'string'], ['datos_hash', 'string'], ['previo', 'string'], ['execution_id', 'string'], ['fecha', 'string'], ['hash', 'string']],
   orq_log: [['request_id', 'string'], ['evento', 'string'], ['detalle', 'string'], ['canal', 'string'], ['execution_id', 'string']],
 };
 
@@ -91,6 +97,8 @@ async function ensureTables() {
   for (const [name, cols] of Object.entries(TABLES)) {
     const f = existing.find((t) => t.name === name);
     ids[name] = f ? f.id : (await api('POST', '/data-tables', { name, columns: cols.map(([n, type]) => ({ name: n, type })) })).id;
+    // Instalaciones anteriores: añade las columnas que falten (p. ej. clase, sin la cual nada puede contar como caso real)
+    if (f) { const hay = new Set((await api('GET', `/data-tables/${f.id}/columns`)).map((c) => c.name)); for (const [n, type] of cols) if (!hay.has(n)) { await api('POST', `/data-tables/${f.id}/columns`, { name: n, type }); log(`columna ${name}.${n} añadida`); } }
   }
   return ids;
 }
@@ -120,17 +128,18 @@ async function main() {
   await waitHealthy();
   await ownerLogin();
   const state = existsSync(secretFile('state.json')) ? JSON.parse(readFileSync(secretFile('state.json'), 'utf8')) : {};
-  const boot = await createKey('bootstrap-temporal', ['dataTable:create', 'dataTable:list', 'dataTable:read', 'dataTableRow:create', 'dataTableRow:read', 'dataTableRow:update',
+  const boot = await createKey('bootstrap-temporal', ['dataTable:create', 'dataTable:list', 'dataTable:read', 'dataTableColumn:read', 'dataTableColumn:create', 'dataTableRow:create', 'dataTableRow:read', 'dataTableRow:update',
     'workflow:create', 'workflow:read', 'workflow:list', 'workflow:update', 'workflow:activate'], 1);
   apiKey = boot.raw;
   try {
     const T = await ensureTables();
     log('tablas de datos:', Object.keys(T).join(', '));
-    for (const n of ['webhook_poc.token', 'webhook_mc11.token', 'webhook_pruebas.token']) if (!readSecret(n)) saveSecret(n, gen());
+    for (const n of ['webhook_poc.token', 'webhook_mc11.token', 'webhook_pruebas.token', 'webhook_revision.token']) if (!readSecret(n)) saveSecret(n, gen());
     const C = {
       poc: await ensureCredential('GROWTHIA webhook auth poc', 'httpHeaderAuth', { name: 'X-GrowthIA-Token', value: readSecret('webhook_poc.token') }),
       mc11: await ensureCredential('GROWTHIA webhook auth mc11', 'httpHeaderAuth', { name: 'X-GrowthIA-Token', value: readSecret('webhook_mc11.token') }),
       pruebas: await ensureCredential('GROWTHIA webhook pruebas orquestador', 'httpHeaderAuth', { name: 'X-GrowthIA-Token', value: readSecret('webhook_pruebas.token') }),
+      revision: await ensureCredential('GROWTHIA webhook revisor', 'httpHeaderAuth', { name: 'X-GrowthIA-Token', value: readSecret('webhook_revision.token') }),
     };
     if (!state.integrityKeyId) { const k = await createKey('integridad-solo-lectura', ['workflow:read'], 365); state.integrityKeyId = k.id; C.n8n = await ensureCredential('GROWTHIA n8n API solo lectura (integridad)', 'n8nApi', { apiKey: k.raw, baseUrl: INTERNAL_URL + '/api/v1' }); }
     else C.n8n = await ensureCredential('GROWTHIA n8n API solo lectura (integridad)', 'n8nApi', {});
@@ -141,28 +150,31 @@ async function main() {
       log('credencial Google creada para', sa.client_email.replace(/^[^@]{0,4}/, '****'));
     } else log('AVISO: no hay clave de cuenta de servicio de Google; el orquestador quedará inactivo');
     const map = { __DT_LOG__: T.growthia_poc_log, __DT_MC11AUTH__: T.mc11_autorizaciones, __DT_SOL__: T.orq_solicitudes, __DT_AUT__: T.orq_autorizaciones,
-      __DT_INT__: T.orq_integridad, __DT_LOG2__: T.orq_log, __CRED_POC_ID__: C.poc, __CRED_MC11_ID__: C.mc11, __CRED_HARNESS_ID__: C.pruebas,
+      __DT_INT__: T.orq_integridad, __DT_LOG2__: T.orq_log, __CRED_POC_ID__: C.poc, __CRED_MC11_ID__: C.mc11, __CRED_HARNESS_ID__: C.pruebas, __CRED_REVISION_ID__: C.revision,
+      __DT_IDE__: T.orq_identidades, __DT_REF__: T.orq_referencias, __DT_CTL__: T.orq_control, __DT_BLO__: T.orq_bloqueos, __DT_LED__: T.orq_ledger,
       __CRED_N8N_ID__: C.n8n, __CRED_GOOGLE_ID__: google || 'SIN_CREDENCIAL_GOOGLE' };
     const existing = (await api('GET', '/workflows?limit=250')).data;
     const W = {};
-    const order = ['fase1/GROWTHIA-POC-001', 'fase1/GROWTHIA-MC11-POC-001', 'fase2/GROWTHIA-OP-RESUMEN-VENTAS', 'fase2/GROWTHIA-MC11-GATE-002', 'fase2/GROWTHIA-ORCHESTRATOR-001', 'fase2/GROWTHIA-ORQ-PRUEBAS-LOCAL'];
+    const order = ['fase1/GROWTHIA-POC-001', 'fase1/GROWTHIA-MC11-POC-001', 'fase2/GROWTHIA-OP-RESUMEN-VENTAS', 'fase2/GROWTHIA-OP-CONCILIACION', 'fase2/GROWTHIA-MC11-GATE-002', 'fase2/GROWTHIA-ORCHESTRATOR-001', 'fase2/GROWTHIA-ORQ-PRUEBAS-LOCAL', 'fase2/GROWTHIA-REVISION-001'];
     // Primera pasada: crear con marcadores de IDs pendientes; segunda pasada: completar referencias cruzadas
     for (let pass = 0; pass < 2; pass++) {
       for (const o of order) {
         const name = o.split('/')[1];
-        const extra = { __W_OP__: W['GROWTHIA-OP-RESUMEN-VENTAS'] || '__W_OP__', __W_GATE__: W['GROWTHIA-MC11-GATE-002'] || '__W_GATE__',
-          __W_CALLERS__: [W['GROWTHIA-ORCHESTRATOR-001'], W['GROWTHIA-ORQ-PRUEBAS-LOCAL']].filter(Boolean).join(',') || '__W_CALLERS__' };
+        const extra = { __W_OP__: W['GROWTHIA-OP-RESUMEN-VENTAS'] || '__W_OP__', __W_CONC__: W['GROWTHIA-OP-CONCILIACION'] || '__W_CONC__', __W_GATE__: W['GROWTHIA-MC11-GATE-002'] || '__W_GATE__',
+          __W_CALLERS__: [W['GROWTHIA-ORCHESTRATOR-001'], W['GROWTHIA-ORQ-PRUEBAS-LOCAL'], W['GROWTHIA-REVISION-001']].filter(Boolean).join(',') || '__W_CALLERS__' };
         const { obj, pending } = template(join(WF, o + '.json'), { ...map, ...extra });
         if (pass === 1 && pending.length) throw new Error(`${name}: marcadores sin resolver ${pending}`);
         W[name] = await upsertWorkflow(obj, pass === 0 ? existing : (await api('GET', '/workflows?limit=250')).data);
+        // Un gate ya publicado no admite referencias a operaciones sin publicar: la operación se publica primero
+        if (name.startsWith('GROWTHIA-OP-')) await api('POST', `/workflows/${W[name]}/activate`);
       }
     }
     log('workflows:', Object.keys(W).join(', '));
-    const toActivate = ['GROWTHIA-OP-RESUMEN-VENTAS', 'GROWTHIA-MC11-GATE-002', 'GROWTHIA-POC-001', 'GROWTHIA-MC11-POC-001', 'GROWTHIA-ORQ-PRUEBAS-LOCAL', ...(google ? ['GROWTHIA-ORCHESTRATOR-001'] : [])];
+    const toActivate = ['GROWTHIA-OP-RESUMEN-VENTAS', 'GROWTHIA-OP-CONCILIACION', 'GROWTHIA-MC11-GATE-002', 'GROWTHIA-POC-001', 'GROWTHIA-MC11-POC-001', 'GROWTHIA-ORQ-PRUEBAS-LOCAL', 'GROWTHIA-REVISION-001', ...(google ? ['GROWTHIA-ORCHESTRATOR-001'] : [])];
     for (const n of toActivate) { try { await api('POST', `/workflows/${W[n]}/activate`); } catch (e) { log('no se pudo activar', n, e.message.slice(0, 400)); } }
     // Registro de integridad: versiones aprobadas del gate y la operación
     const intRows = (await api('GET', `/data-tables/${T.orq_integridad}/rows?limit=50`)).data;
-    for (const n of ['GROWTHIA-OP-RESUMEN-VENTAS', 'GROWTHIA-MC11-GATE-002']) {
+    for (const n of ['GROWTHIA-OP-RESUMEN-VENTAS', 'GROWTHIA-OP-CONCILIACION', 'GROWTHIA-MC11-GATE-002']) {
       const w = await api('GET', `/workflows/${W[n]}`);
       const row = intRows.find((r) => r.workflow_id === w.id);
       if (row) await api('PATCH', `/data-tables/${T.orq_integridad}/rows/update`, { filter: { type: 'and', filters: [{ columnName: 'workflow_id', condition: 'eq', value: w.id }] }, data: { version_id: w.versionId, nombre: n } });

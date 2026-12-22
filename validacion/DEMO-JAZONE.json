@@ -1,0 +1,9 @@
+{
+ "nota": "Caso aislado con datos ficticios. No usa la base, los clientes ni las cifras de JazOne. No cuenta como caso real.",
+ "total_esperado": 65450,
+ "solicitud": {
+  "objetivo": "Cuadratura ficticia de atenciones de un salón para ensayar el flujo JazOne",
+  "criterios_aceptacion": ["El total con IVA 19% coincide con el recálculo del revisor", "Cada servicio aparece una sola vez"],
+  "parametros": { "moneda": "CLP", "iva_pct": 19, "items": [{ "sku": "SERV-CORTE", "cantidad": 2, "precio_unitario": 15000 }, { "sku": "SERV-COLOR", "cantidad": 1, "precio_unitario": 25000 }] }
+ }
+}

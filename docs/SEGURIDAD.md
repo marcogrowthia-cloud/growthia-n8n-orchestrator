@@ -1,5 +1,7 @@
 # Seguridad MC11 (Fase 2)
 
+> Desde Q09, PRE_EXEC y PRE_DELIVERY son obligatorios: ver `CONTROL_Q09.md`, que también lista sus límites.
+
 ## Hallazgos de la Fase 1 y corrección
 | Hallazgo | Corrección | Evidencia |
 |---|---|---|
